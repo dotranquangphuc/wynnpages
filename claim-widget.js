@@ -249,8 +249,8 @@
       if (navigator.sendBeacon) {
         if (navigator.sendBeacon(ep, new Blob([payload], { type: 'application/json' }))) return;
       }
-      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
-    } catch (_) {}
+      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () { });
+    } catch (_) { }
   }
 
   function mount() {
@@ -283,7 +283,7 @@
           hdrBookBtn.insertBefore(phoneSpan, hdrBookBtn.firstChild);
         }
       }
-    } catch (_) {}
+    } catch (_) { }
 
     restoreTab.addEventListener('click', function () {
       setBarCollapsed(false, 'user-expand');
@@ -345,18 +345,18 @@
             renderBarHtml(false, true);
           }
         })
-        .catch(function () {});
+        .catch(function () { });
     }
 
     var ssKey = 'wynn_dv_ss_' + (clientSlug || cid);
     var tracked = false;
-    try { tracked = Boolean(window.sessionStorage && window.sessionStorage.getItem(ssKey)); } catch (_) {}
+    try { tracked = Boolean(window.sessionStorage && window.sessionStorage.getItem(ssKey)); } catch (_) { }
     var delayReady = false;
     var humanInteracted = false;
     function tryHumanTrack() {
       if (tracked || !delayReady || !humanInteracted) return;
       tracked = true;
-      try { if (window.sessionStorage) window.sessionStorage.setItem(ssKey, String(Date.now())); } catch (_) {}
+      try { if (window.sessionStorage) window.sessionStorage.setItem(ssKey, String(Date.now())); } catch (_) { }
       sendWynnTrack('demo_view');
     }
     if (!tracked) {
