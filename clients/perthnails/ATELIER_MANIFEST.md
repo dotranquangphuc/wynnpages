@@ -11,7 +11,7 @@
 - **Business Name:** `Perth Nails`
 - **Subtitle:** `Nail, Lash & Beauty Sanctuary`
 - **Monogram:** `P`
-- **24K Gold-Leaf Logo:** `/assets/perth-logo.svg?v=20261130pn1` (Fallback: `/assets/logo.svg?v=20261130pn1`)
+- **24K Gold-Leaf Logo:** `/assets/perth-logo.svg?v=20261130pn2` (Fallback: `/assets/logo.svg?v=20261130pn2`)
 - **Favicon:** `/favicon.svg` & `/favicon.png` (24K Gold-Leaf `"P"` Wax Seal)
 - **Palette:** `01` — *Sunlit Limestone, Champagne Gold & Terracotta*
 - **Suburb & State:** `Northbridge, WA`
@@ -28,8 +28,8 @@
 - **Sunday:** `Closed`
 
 ## 3. Living Oil-Painting Hero & Custom Assets (`clients/perthnails/assets/`)
-- **Living Hero Base (Clean Plate):** `/assets/client-photo-hero-clean.jpg?v=20261130pn1` (Sunlit Australian atelier arch with 3D brushed 24K gold `"Perth / NAILS & BEAUTY"` wall signage)
-- **Static Hero Fallback:** `/assets/client-photo-hero.jpg?v=20261130pn1`
+- **Living Hero Base (Clean Plate):** `/assets/client-photo-hero-clean.jpg?v=20261130pn2` (Sunlit Australian atelier arch with 3D brushed 24K gold `"Perth / NAILS & BEAUTY"` wall signage)
+- **Static Hero Fallback:** `/assets/client-photo-hero.jpg?v=20261130pn2`
 - **Animated WebP Layers:**
   - `/assets/client-photo-hero-curtain-l.webp`
   - `/assets/client-photo-hero-curtain-r.webp`
