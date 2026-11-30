@@ -11690,20 +11690,6 @@ export default {
         });
         await Promise.allSettled(enrichPromises);
 
-        // Auto-discover Facebook / Instagram from Google Maps Web Results for top leads still missing Facebook
-        const missingFbLeads = newProcessed.filter((l) => !l.facebook).slice(0, 6);
-        for (const lead of missingFbLeads) {
-          try {
-            const disc = await discoverSalonFacebookUrl({
-              bizName: lead.name,
-              address: lead.address,
-              websiteUrl: lead.website
-            });
-            if (disc.facebookUrl && !lead.facebook) lead.facebook = disc.facebookUrl;
-            if (disc.instagramUrl && !lead.instagram) lead.instagram = disc.instagramUrl;
-          } catch (_) {}
-        }
-
         // Filter by min rating
         const filteredNew = minRating > 0
           ? newProcessed.filter((item) => item.rating >= minRating)
