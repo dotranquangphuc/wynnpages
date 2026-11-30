@@ -492,9 +492,24 @@ async function main() {
 }
 
 async function syncSingleClient(cmd, rawTarget, flags = {}) {
-  const remote = await fetchRemoteBundle(rawTarget).catch(() => null);
+  let remote = await fetchRemoteBundle(rawTarget).catch(() => null);
+  if (cmd === 'pull' && (!remote || !remote.client)) {
+    const cleanQ = slugify(rawTarget);
+    if (cleanQ.length >= 4) {
+      const allClients = await fetchAllRemoteClients().catch(() => []);
+      const matched = allClients.find(c => {
+        const cs = slugify(c.demoSlug || c.businessName || c.name);
+        return cs && (cs === cleanQ || cs.startsWith(cleanQ) || cleanQ.startsWith(cs));
+      });
+      if (matched && matched.demoSlug) {
+        console.log(`Resolved "${rawTarget}" -> CRM client "${matched.businessName || matched.name}" (slug: "${matched.demoSlug}")`);
+        remote = await fetchRemoteBundle(matched.demoSlug).catch(() => null);
+        rawTarget = matched.demoSlug;
+      }
+    }
+  }
   const client = remote && remote.client ? remote.client : (flags.name ? { businessName: flags.name } : null);
-  const slug = slugify((remote && remote.slug) || rawTarget);
+  const slug = slugify((remote && remote.client && remote.client.demoSlug) || (remote && remote.slug) || rawTarget);
   const clientDir = path.join(CLIENTS_DIR, slug);
   fs.mkdirSync(clientDir, { recursive: true });
 

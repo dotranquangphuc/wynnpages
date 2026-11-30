@@ -3745,7 +3745,10 @@ async function findCustomerBySlugOrId(slugOrId, stripeSecretKey) {
     slugifyName(c.businessName) === cleanSlug ||
     slugifyName(c.name) === cleanSlug ||
     c.id.toLowerCase() === slugOrId.toLowerCase()
-  ) || null;
+  ) || (cleanSlug.length >= 6 ? list.find(c => {
+    const cs = c.demoSlug || slugifyName(c.businessName);
+    return cs && (cs.startsWith(cleanSlug) || cleanSlug.startsWith(cs));
+  }) : null) || null;
 }
 
 function extractCleanHost(rawUrlOrDomain) {
@@ -6104,7 +6107,10 @@ async function serveClientSpecialSeoOrAsset({ slug, client, reqPath, url, reques
       const dbCheck = getD1(env);
       if (dbCheck) {
         await ensureD1Schema(env);
-        const d1Row = await dbCheck.prepare('SELECT * FROM clients WHERE LOWER(demo_slug) = LOWER(?) LIMIT 1').bind(cleanSlug).first().catch(() => null);
+        let d1Row = await dbCheck.prepare('SELECT * FROM clients WHERE LOWER(demo_slug) = LOWER(?) LIMIT 1').bind(cleanSlug).first().catch(() => null);
+        if (!d1Row && cleanSlug.length >= 6) {
+          d1Row = await dbCheck.prepare('SELECT * FROM clients WHERE LOWER(demo_slug) LIKE LOWER(?) LIMIT 1').bind(`${cleanSlug}%`).first().catch(() => null);
+        }
         if (d1Row) {
           let parsedMeta = {};
           if (d1Row.metadata_json) {
