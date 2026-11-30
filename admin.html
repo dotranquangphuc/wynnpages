@@ -1867,26 +1867,65 @@
           Lên Sóng</button>
       </div>
 
+      <div id="fb-combo-sms-banner"
+        class="hidden p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-xs text-emerald-950 flex items-start gap-2.5 shadow-2xs">
+        <span class="text-base shrink-0">✅</span>
+        <div class="leading-snug">
+          <strong class="font-extrabold text-emerald-900">Đã bắn SMS + Email thành công!</strong>
+          <span>Lời chào Facebook chống Spam đã được <strong>tự động Copy sẵn</strong> — bấm nút <strong>"Copy &amp; Mở Hộp Chat FB"</strong> bên dưới rồi nhấn <code>Cmd + V</code> để gửi song song 2 kênh luôn!</span>
+        </div>
+      </div>
+
       <div class="space-y-3 text-xs">
         <div>
-          <label class="text-[11px] font-bold text-stone-700 block mb-1">Link Trang Facebook hoặc Messenger của
-            tiệm:</label>
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <label class="text-[11px] font-bold text-stone-700 block">Link Trang Facebook hoặc Messenger của tiệm:</label>
+            <span id="fb-discover-status" class="text-[10.5px] font-bold text-[#1877f2]"></span>
+          </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <input type="url" id="fb-modal-url"
-              placeholder="VD: https://facebook.com/tiemnails hoặc https://m.me/tiemnails"
+              placeholder="VD: https://www.facebook.com/pearlnailsmooloolaba/"
               class="w-full sm:flex-1 min-w-0 atelier-input rounded-xl px-3.5 py-2 text-xs font-mono bg-stone-50">
-            <a id="btn-visit-fb-page" href="#" target="_blank"
-              class="px-3 py-2.5 sm:py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1877f2] font-bold text-xs shrink-0 transition-colors inline-flex items-center justify-center gap-1">
-              <span>Mở FB ↗</span>
+            <button type="button" id="btn-auto-discover-fb"
+              class="px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-[11px] shrink-0 transition-colors inline-flex items-center justify-center gap-1 cursor-pointer"
+              title="Tự động quét tìm link Fanpage Facebook của tiệm trên Google Maps Web Results">
+              <span>🔎 Tự Dò FB</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+            <a id="btn-google-find-fb" href="#" target="_blank" rel="noopener"
+              class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-800 font-bold text-[11px] transition-colors inline-flex items-center gap-1"
+              title="Mở kết quả Google Search đúng tên tiệm + khu vực (giống mục Web results dưới đáy Google Maps)">
+              <span>🌐 Tìm FB Trên Google (Đúng Suburb) ↗</span>
+            </a>
+            <a id="btn-visit-fb-messenger" href="#" target="_blank" rel="noopener"
+              class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold text-[11px] transition-colors inline-flex items-center gap-1"
+              title="Nhảy thẳng vào khung chat Messenger của Fanpage (m.me)">
+              <span>⚡ Mở Thẳng Khung Chat (m.me) ↗</span>
+            </a>
+            <a id="btn-visit-fb-page" href="#" target="_blank" rel="noopener"
+              class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1877f2] font-bold text-[11px] transition-colors inline-flex items-center gap-1">
+              <span>Mở Trang FB ↗</span>
             </a>
           </div>
         </div>
 
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-            <label id="fb-modal-body-label" class="text-[11px] font-bold text-stone-700 block">Nội dung tin nhắn chuẩn
-              Australian English:</label>
-            <span class="text-[10px] text-stone-400 font-mono" id="fb-modal-char-count"></span>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+            <label id="fb-modal-body-label" class="text-[11px] font-bold text-stone-700 block">Nội dung tin nhắn chuẩn Australian English:</label>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" id="btn-rotate-fb-variant"
+                class="px-2 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-300 text-purple-900 text-[10.5px] font-extrabold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                title="Đổi cấu trúc câu chữ tự nhiên để mỗi tiệm có 1 văn phong khác nhau — chống bộ lọc Spam trùng lặp của Meta">
+                <span id="fb-variant-label">🎲 Đổi Văn Phong (Mẫu 1/5 • Chống Spam)</span>
+              </button>
+              <button type="button" id="btn-copy-fb-opener"
+                class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-[10.5px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                title="Copy câu chào 1 dòng không chứa link để gửi mở lời trước (Nhịp 1), sau đó dán tin chính (Nhịp 2) — an toàn 100% cho FB cá nhân">
+                <span>🛡️ Copy Câu Mở Lời (Không Link)</span>
+              </button>
+              <span class="text-[10px] text-stone-400 font-mono" id="fb-modal-char-count"></span>
+            </div>
           </div>
           <textarea id="fb-modal-body" rows="7"
             class="w-full atelier-input rounded-xl p-3 text-xs font-sans leading-relaxed bg-[#fcfbf9] text-stone-800 border border-[#dfd5c3]"></textarea>
@@ -1895,9 +1934,8 @@
 
       <div id="fb-modal-hint-box"
         class="p-3 rounded-2xl bg-blue-50/70 border border-blue-200/80 text-[11px] text-blue-950 flex items-start gap-2">
-        <span class="shrink-0">💡</span>
-        <span>Bấm nút xanh bên dưới để <strong>tự động Copy nội dung, mở Facebook của khách và đánh dấu "✅ Đã gửi
-            FB"</strong> cho bước này!</span>
+        <span class="shrink-0">🛡️</span>
+        <span><strong>Mẹo chống Spam FB cá nhân:</strong> Hệ thống đã tự động xoay vòng 5 mẫu câu khác nhau cho từng tiệm. Khi nhắn vào <strong>Fanpage của tiệm</strong>, tin nhắn sẽ vào thẳng Hộp thư chính (Meta Business Suite) của chủ tiệm.</span>
       </div>
 
       <div
@@ -2931,7 +2969,7 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                 <div class="flex flex-wrap items-center justify-between gap-1 font-extrabold text-[11.5px] leading-snug">
                   <span>👋 1. Chào Hàng</span>
                   ${step1Done
-            ? `<span class="${isFbMode ? 'text-[#1877f2]' : 'text-emerald-700'} text-[10px] font-black shrink-0">${isFbMode ? '✅ Đã gửi FB' : '✅ Đã gửi SMS'}</span>`
+            ? `<span class="${isFbMode ? 'text-[#1877f2]' : 'text-emerald-700'} text-[10px] font-black shrink-0">${(Boolean(c.lastSmsLog && c.lastSmsLog.startsWith('OK')) && Boolean(c.fbPitchedAt)) ? '✅ Đã gửi SMS + FB' : (isFbMode ? '✅ Đã gửi FB' : '✅ Đã gửi SMS')}</span>`
             : `<span class="text-[#96432b] text-[10px] font-black shrink-0">${isTurbo ? '⏱ T+0p' : '👆 Mở màn'}</span>`
           }
                 </div>
@@ -3447,9 +3485,14 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
           const step2Done = Boolean(c.step2SentAt) || c.nurtureStep === 'day3_reminder' || c.nurtureStep === 'aussie_followup_views' || c.nurtureStep === 'followup_views';
           const step3Done = Boolean(c.step3SentAt) || (isDealActive && !isFbMode) || c.nurtureStep === 'day7_deal_active' || c.nurtureStep === 'aussie_flash_deal_299';
           const step4Done = Boolean(c.step4SentAt) || c.nurtureStep === 'day9_warning';
-          const sentChannelLabel = isFbMode
-            ? 'Facebook'
-            : (smsSentOk && emailSentOk ? 'SMS + Email' : (smsSentOk ? 'SMS' : (emailSentOk ? 'Email' : (hasPhone ? 'SMS' : 'Email'))));
+          const fbPitchedOk = Boolean(c.fbPitchedAt);
+          const activeChannels = [];
+          if (smsSentOk) activeChannels.push('SMS');
+          if (emailSentOk) activeChannels.push('Email');
+          if (fbPitchedOk) activeChannels.push('FB');
+          const sentChannelLabel = activeChannels.length > 0
+            ? activeChannels.join(' + ')
+            : (isFbMode ? 'Facebook' : (hasPhone ? 'SMS' : 'Email'));
           const dueAction = (!isPaid && !isLaunched) ? getClientDueAction(c) : null;
 
           const titleName = c.businessName
@@ -3579,11 +3622,16 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
               : `<span class="text-amber-700 font-semibold">📱 Chưa có SĐT (Bấm "✏️ Hồ Sơ" để thêm SĐT bắn SMS)</span>`
             }
                     ${c.facebookUrl ? `
-                      <a href="${escapeHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#1877F2] font-semibold hover:underline shrink-0" title="Mở Facebook của tiệm">
-                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        <span>Facebook</span>
-                      </a>
-                    ` : ''}
+                      <span class="inline-flex items-center gap-1.5 shrink-0">
+                        <a href="${escapeHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#1877F2] font-semibold hover:underline" title="Mở Facebook của tiệm">
+                          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                          <span>Facebook</span>
+                        </a>
+                        ${fbPitchedOk ? `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-[#1877f2] border border-blue-300 text-[10px] font-extrabold font-sans">✓ Đã nhắn FB</span>` : ''}
+                      </span>
+                    ` : (fbPitchedOk ? `
+                      <span class="px-1.5 py-0.5 rounded bg-blue-100 text-[#1877f2] border border-blue-300 text-[10px] font-extrabold font-sans">💬 ✓ Đã nhắn FB</span>
+                    ` : '')}
                     ${c.instagramUrl ? `
                       <a href="${escapeHtml(c.instagramUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#e1306c] font-semibold hover:underline shrink-0" title="Mở Instagram của tiệm">
                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -4457,7 +4505,9 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
               applyFiltersAndRender();
               showToast(res.skippedDealSms
                 ? `📱 Khách 0 lượt xem — Đã bỏ qua SMS Deal 50% và gửi tin nhắc nhẹ cho "${biz}".`
-                : `⚡ Đã kích hoạt Deal 50% ($299 AUD) cho "${biz}"!`);
+                : `⚡ Đã kích hoạt Deal 50% ($299 AUD) & gửi SMS cho "${biz}"! Đang mở khung Gửi Kèm Facebook...`);
+              const demoUrl = res.client.brandedDemoUrl || `https://${res.client.demoSlug || res.client.id}.wynnpages.com.au`;
+              openFacebookPitchModal(res.client, res.client.facebookUrl || '', demoUrl, 'day6', { fromSmsCombo: true });
             }
           });
         });
@@ -4634,7 +4684,10 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
             if (res && res.client) {
               upsertClientInCache(res.client);
               applyFiltersAndRender();
-              showToast(`📩 Đã gửi ${tplName} thành công tới ${targetDest}!`);
+              showToast(`📩 Đã gửi ${tplName} tới ${targetDest}! Đang mở khung Gửi Kèm Facebook...`);
+              const fbStepMap = { aussie_pitch: 'day1', day3_reminder: 'day3', day9_warning: 'day9' };
+              const demoUrl = res.client.brandedDemoUrl || `https://${res.client.demoSlug || res.client.id}.wynnpages.com.au`;
+              openFacebookPitchModal(res.client, res.client.facebookUrl || '', demoUrl, fbStepMap[tpl] || 'day1', { fromSmsCombo: true });
             }
           });
         });
@@ -6770,12 +6823,20 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
       // SMART COPY & SEND MODAL (FACEBOOK ASSISTED AUTOMATION)
       // ========================================================
       const modalFbPitch = document.getElementById('modal-facebook-pitch');
+      const fbComboSmsBanner = document.getElementById('fb-combo-sms-banner');
+      const fbDiscoverStatus = document.getElementById('fb-discover-status');
       const fbModalTitle = document.getElementById('fb-modal-title');
       const fbModalSubtitle = document.getElementById('fb-modal-subtitle');
       const fbModalBodyLabel = document.getElementById('fb-modal-body-label');
       const btnCloseFbModal = document.getElementById('btn-close-fb-modal');
       const fbModalUrl = document.getElementById('fb-modal-url');
+      const btnAutoDiscoverFb = document.getElementById('btn-auto-discover-fb');
+      const btnGoogleFindFb = document.getElementById('btn-google-find-fb');
+      const btnVisitFbMessenger = document.getElementById('btn-visit-fb-messenger');
       const btnVisitFbPage = document.getElementById('btn-visit-fb-page');
+      const btnRotateFbVariant = document.getElementById('btn-rotate-fb-variant');
+      const fbVariantLabel = document.getElementById('fb-variant-label');
+      const btnCopyFbOpener = document.getElementById('btn-copy-fb-opener');
       const fbModalBody = document.getElementById('fb-modal-body');
       const fbModalCharCount = document.getElementById('fb-modal-char-count');
       const btnCopyFbBody = document.getElementById('btn-copy-fb-body');
@@ -6783,33 +6844,106 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
       let currentFbClient = null;
       let currentFbStepKey = 'day1';
       let currentFbDemoUrl = '';
+      let currentFbVariantIdx = 0;
 
-      function getTargetFbHref(url, bizName) {
+      function extractCleanSuburbForSearch(address) {
+        const addr = String(address || '').trim();
+        const m = addr.match(/,\s*([A-Za-z\s]+?\s+(?:QLD|NSW|VIC|WA|SA|TAS|ACT|NT))(?:\s+\d{4})?/i);
+        if (m && m[1]) return m[1].trim();
+        return addr.replace(/,\s*Australia/i, '').split(',').slice(-2).join(' ').replace(/\b\d{4}\b/g, '').trim();
+      }
+
+      function buildGoogleFbSearchHref(client) {
+        const rawBiz = (client && (client.businessName || client.name)) || '';
+        const cleanBiz = rawBiz.replace(/\s*[-–|•].*$/, '').trim();
+        const suburb = extractCleanSuburbForSearch(client && client.businessAddress);
+        return `https://www.google.com/search?q=${encodeURIComponent(`${cleanBiz} ${suburb} facebook`.trim())}`;
+      }
+
+      function deriveMessengerDirectHref(fbUrl) {
+        const s = String(fbUrl || '').trim();
+        if (!s) return '';
+        try {
+          const u = new URL(s.startsWith('http') ? s : `https://${s}`);
+          if (/m\.me/i.test(u.hostname)) return u.href;
+          if (!/facebook\.com|fb\.com/i.test(u.hostname)) return '';
+          const parts = u.pathname.split('/').filter(Boolean);
+          if (!parts.length) return '';
+          if (parts[0] === 'profile.php') {
+            const id = u.searchParams.get('id');
+            return id ? `https://www.facebook.com/messages/t/${encodeURIComponent(id)}` : '';
+          }
+          if (parts[0] === 'p' && parts[1]) {
+            const numMatch = parts[1].match(/(\d{10,})$/);
+            return numMatch ? `https://www.facebook.com/messages/t/${numMatch[1]}` : `https://www.facebook.com/p/${parts[1]}/`;
+          }
+          if (parts[0] === 'messages' && parts[1] === 't' && parts[2]) {
+            return u.href;
+          }
+          return `https://m.me/${parts[0]}`;
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function getTargetFbHref(url, bizName, client) {
         const trimmed = (url || '').trim();
         if (trimmed.startsWith('http')) return trimmed;
         if (trimmed) return `https://${trimmed}`;
-        return `https://www.facebook.com/search/top?q=${encodeURIComponent(bizName || '')}`;
+        return buildGoogleFbSearchHref(client || { businessName: bizName });
       }
 
-      function updateFbVisitLink(url, bizName) {
-        if (!btnVisitFbPage) return;
-        btnVisitFbPage.href = getTargetFbHref(url, bizName);
+      function updateFbVisitLink(url, bizName, client) {
+        const targetClient = client || currentFbClient || { businessName: bizName };
+        if (btnGoogleFindFb) {
+          btnGoogleFindFb.href = buildGoogleFbSearchHref(targetClient);
+        }
+        const trimmed = (url || '').trim();
+        const mHref = deriveMessengerDirectHref(trimmed);
+        if (btnVisitFbMessenger) {
+          if (mHref) {
+            btnVisitFbMessenger.href = mHref;
+            btnVisitFbMessenger.classList.remove('hidden');
+          } else {
+            btnVisitFbMessenger.classList.add('hidden');
+          }
+        }
+        if (btnVisitFbPage) {
+          btnVisitFbPage.href = getTargetFbHref(trimmed, bizName, targetClient);
+          btnVisitFbPage.innerHTML = trimmed ? '<span>Mở Trang FB ↗</span>' : '<span>🔎 Tìm FB Trên Google ↗</span>';
+        }
       }
 
       function formatCleanBizTitle(raw) {
-        const s = String(raw || '').trim();
+        const s = String(raw || '').replace(/\s*[-–|•].*$/, '').trim();
         if (!s) return 'Boutique';
         return s === s.toLowerCase() ? s.replace(/\b([a-z])/g, (_, c) => c.toUpperCase()) : s;
       }
 
-      function buildFbStepTemplate(client, stepKey, demoUrl) {
+      function buildFbOpenerOnly(client) {
         const bizName = formatCleanBizTitle((client && (client.businessName || client.name)) || 'Boutique');
+        const suburb = extractCleanSuburbForSearch(client && client.businessAddress).split(/\s+(?:QLD|NSW|VIC|WA|SA|TAS|ACT|NT)/i)[0] || 'your area';
+        const openers = [
+          `Hi ${bizName} team! 🌿 Quick note from a local Aussie web designer if you have a quiet moment?`,
+          `Hey ${bizName} team! Hope you're having a lovely week in ${suburb} — quick question from a local web designer here in Australia!`,
+          `Hi there ${bizName}! 🌿 Wynn here from WynnPages Studio — just put together a custom website preview for your salon and wanted to share it with you!`
+        ];
+        return openers[currentFbVariantIdx % openers.length];
+      }
+
+      function buildFbStepTemplate(client, stepKey, demoUrl, variantIdx = 0) {
+        const bizName = formatCleanBizTitle((client && (client.businessName || client.name)) || 'Boutique');
+        const suburbRaw = extractCleanSuburbForSearch(client && client.businessAddress);
+        const suburbShort = suburbRaw.replace(/\s+(?:QLD|NSW|VIC|WA|SA|TAS|ACT|NT).*$/i, '').trim();
+        const locPhrase = suburbShort ? ` in ${suburbShort}` : '';
         const views = Number((client && client.demoViewCount) || 0);
+        const v = Math.abs(Number(variantIdx) || 0) % 5;
+
         if (stepKey === 'day3' || stepKey === 'step2') {
           if (views >= 2) {
-            return `Hi ${bizName}! 🌿\n\nIt's Wynn here from WynnPages Studio — noticed you had a look at the custom website preview I put together for your business:\n👉 ${demoUrl}\n\nQuick reminder that the current photos and prices are sample placeholders to show the layout. Once claimed, our Customisation Portal lets you upload your real photos, logo, exact menu & connect your .com.au domain ($599 AUD one-off, $0/month forever).\n\nLet me know anytime if you'd like any tweaks!\n\nWarmly,\nWynn — WynnPages Studio`;
+            return `Hi ${bizName}! 🌿\n\nIt's Wynn here from WynnPages Studio — noticed you had a browse through the custom website preview I built for your salon:\n👉 ${demoUrl}\n\nJust a quick note that the current photos and prices are sample placeholders to show the layout. Once claimed, our Customisation Portal lets you upload your real photos, logo, exact menu & connect your .com.au domain ($599 AUD one-off, $0/month forever).\n\nLet me know anytime if you'd like any tweaks!\n\nWarmly,\nWynn — WynnPages Studio`;
           }
-          return `Hi ${bizName}! 🌿\n\nHope your week is going well! It's Wynn here from WynnPages Studio — just popping the custom website preview I built for you back to the top in case my earlier message got buried:\n👉 ${demoUrl}\n\nAll sample photos & prices are personally replaced with your real photos, logo, menu & .com.au domain once claimed ($599 AUD one-off, $0/month forever). Have a browse whenever you get a quiet cuppa!\n\nWarmly,\nWynn — WynnPages Studio`;
+          return `Hi ${bizName}! 🌿\n\nHope your week${locPhrase} is going well! It's Wynn here from WynnPages Studio — just popping the custom website preview I built for you back to the top in case my earlier message got buried:\n👉 ${demoUrl}\n\nAll sample photos & prices are personally replaced with your real photos, logo, menu & .com.au domain once claimed ($599 AUD one-off, $0/month forever). Have a browse whenever you get a quiet cuppa!\n\nWarmly,\nWynn — WynnPages Studio`;
         }
         if (stepKey === 'day6' || stepKey === 'step3') {
           return `Hi ${bizName}! 🌿\n\nSince I've already poured the time into hand-crafting a custom website preview for ${bizName}, I'd genuinely much rather see you using it than archiving it in my studio folder.\n\nFor the next 72 hours, I'm offering 50% OFF — just $299 AUD all-up (normally $599 AUD, save $300 AUD, still $0/month forever):\n👉 ${demoUrl}\n\nClaiming on the preview page unlocks your private Customisation Portal where I personally swap in your real photos, logo, exact menu & connect your .com.au domain for free. Would love to make it yours!\n\nWarmly,\nWynn — WynnPages Studio`;
@@ -6822,7 +6956,16 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
           const liveHref = rawLive ? (rawLive.startsWith('http') ? rawLive : `https://${rawLive}`) : demoUrl;
           return `Congratulations ${bizName}! 🎉🍾\n\nIt's Wynn here — your bespoke website is now officially LIVE on your custom domain:\n👉 ${liveHref}\n\n• 100% owned by you with $0 ongoing monthly fees.\n• Hosted on our Australian High-Speed Network with full SSL security.\n\nThank you so much for trusting me with your business's digital home!\n\nWarmly,\nWynn — WynnPages Studio`;
         }
-        return `Hi ${bizName}! 🌿\n\nIt's Wynn here — an independent web designer here in Australia. I came across ${bizName} recently and loved your local reputation, so I hand-crafted a custom website concept just for you:\n👉 ${demoUrl}\n\n• Current photos & prices are sample placeholders — once claimed, you'll unlock our Customisation Portal where I personally swap in your real photos, logo, menu & connect your .com.au domain.\n• Flat $599 AUD one-off build ($0 ongoing monthly fees forever).\n\nNo pressure at all — have a look whenever you get a quiet moment!\n\nWarmly,\nWynn — WynnPages Studio`;
+
+        // 5 Anti-Spam Rotated Australian English Day 1 Pitch Variations (Unique text hash per salon!)
+        const pitchVariants = [
+          `Hi ${bizName}! 🌿\n\nIt's Wynn here — an independent web designer here in Australia. I came across ${bizName}${locPhrase} recently and loved your local reputation, so I hand-crafted a custom website concept just for you:\n👉 ${demoUrl}\n\n• Current photos & prices are sample placeholders — once claimed, you'll unlock our Customisation Portal where I personally swap in your real photos, logo, menu & connect your .com.au domain.\n• Flat $599 AUD one-off build ($0 ongoing monthly fees forever).\n\nNo pressure at all — have a look whenever you get a quiet moment!\n\nWarmly,\nWynn — WynnPages Studio`,
+          `Hey ${bizName} team! ✨\n\nHope you're having a lovely week${locPhrase}! I'm Wynn from WynnPages Studio here in Australia. I saw your wonderful Google reviews and mocked up a bespoke website preview tailored around ${bizName}:\n👉 ${demoUrl}\n\n• Everything on the preview (sample photos, menu & pricing) is 100% tailored with your real salon photos, price list & .com.au domain once claimed.\n• One-off $599 AUD fee with zero monthly retainers forever.\n\nWould love to hear what you think whenever you get a spare minute!\n\nBest wishes,\nWynn — WynnPages Studio`,
+          `Hi there ${bizName}! 🌿\n\nWynn here from WynnPages Studio (Australian Digital Atelier). I noticed ${bizName}${locPhrase} didn't have a dedicated boutique website yet, so I designed a live interactive concept for your salon:\n👉 ${demoUrl}\n\n• Once claimed, our Customisation Portal lets you send through your real photos, logo & menu so I can tailor it 100% for you and link your .com.au domain.\n• $599 AUD flat fee — 100% yours with $0 monthly fees.\n\nNo obligation at all, just thought you'd enjoy seeing how it looks!\n\nWarm regards,\nWynn — WynnPages Studio`,
+          `Good day ${bizName} team! 🌿\n\nIt's Wynn here from WynnPages Studio. I love supporting local Australian nail & beauty boutiques${locPhrase}, so I put together a custom website preview specifically for ${bizName}:\n👉 ${demoUrl}\n\n• The current images & menu items are samples to show the design — I replace everything with your real salon photos, exact service prices & .com.au domain once claimed.\n• Simple $599 AUD one-off build, no ongoing subscription fees.\n\nHave a browse on your phone or computer whenever you're free!\n\nCheers,\nWynn — WynnPages Studio`,
+          `Hi ${bizName}! ✨\n\nWynn here — an Australian web designer at WynnPages Studio. I recently sent a quick text to your salon mobile as well, just sharing the private website preview I hand-crafted for ${bizName}${locPhrase}:\n👉 ${demoUrl}\n\n• Sample photos & prices are swapped 100% with your real photos, logo, menu & .com.au domain via our Customisation Portal once claimed.\n• Flat $599 AUD all-up with $0/month forever.\n\nFeel free to message me back right here if you'd like any custom tweaks!\n\nWarmly,\nWynn — WynnPages Studio`
+        ];
+        return pitchVariants[v];
       }
 
       function selectFbStepTab(stepKey) {
@@ -6831,25 +6974,28 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
         const bizName = currentFbClient.businessName || currentFbClient.name || 'Boutique';
         const views = Number(currentFbClient.demoViewCount || 0);
         const titles = {
-          day1: 'Bước 1: Chào Hàng Qua Facebook (Khởi động 10 ngày)',
+          day1: 'Bước 1: Chào Hàng Qua Facebook (Combo SMS + FB)',
           day3: `Bước 2: Hỏi Thăm Ngày 3 (${views >= 2 ? `Khách đã xem ${views} lần` : 'Mẫu nhắc xem nhẹ'})`,
           day6: 'Bước 3: Gửi Deal $299 AUD (50% OFF • 72h)',
           day9: 'Bước 4: Cảnh Báo 24h Cuối Trước Khi Khoá Demo',
           launched: '🚀 Báo Lên Sóng Chính Thức Qua Facebook (Bước 4 Live)'
         };
         if (fbModalTitle) fbModalTitle.textContent = titles[currentFbStepKey] || titles.day1;
-        if (fbModalSubtitle) fbModalSubtitle.textContent = `Tiệm "${bizName}" • Kênh Facebook Assisted`;
+        if (fbModalSubtitle) fbModalSubtitle.textContent = `Tiệm "${bizName}" • Gửi từ FB cá nhân vào Fanpage tiệm (0% Spam)`;
         if (fbModalBodyLabel) {
           fbModalBodyLabel.textContent = currentFbStepKey === 'day3'
             ? `Nội dung Ngày 3 (${views >= 2 ? `Tự động khớp khách đã xem ${views} lần` : 'Tự động khớp khách chưa xem đủ 2 lần'}):`
             : 'Nội dung tin nhắn chuẩn Australian English:';
+        }
+        if (fbVariantLabel) {
+          fbVariantLabel.textContent = `🎲 Đổi Văn Phong (Mẫu ${(currentFbVariantIdx % 5) + 1}/5 • Chống Spam)`;
         }
         document.querySelectorAll('.fb-step-tab').forEach((tab) => {
           const isMatch = tab.getAttribute('data-fb-step') === currentFbStepKey;
           tab.className = `fb-step-tab px-2.5 py-1.5 rounded-xl transition-all cursor-pointer text-center ${isMatch ? 'bg-[#1877f2] text-white shadow-xs font-extrabold' : 'text-stone-600 hover:bg-stone-200/70'
             }`;
         });
-        const msg = buildFbStepTemplate(currentFbClient, currentFbStepKey, currentFbDemoUrl);
+        const msg = buildFbStepTemplate(currentFbClient, currentFbStepKey, currentFbDemoUrl, currentFbVariantIdx);
         if (fbModalBody) {
           fbModalBody.value = msg;
           if (fbModalCharCount) fbModalCharCount.textContent = `${msg.length} ký tự`;
@@ -6862,7 +7008,62 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
         });
       });
 
-      function openFacebookPitchModal(client, explicitFb, explicitDemo, stepKey = 'day1') {
+      async function triggerAutoDiscoverFb(client, { silent = false } = {}) {
+        if (!client || !client.id) return;
+        if (fbDiscoverStatus) {
+          fbDiscoverStatus.textContent = '⏳ Đang tự dò link FB từ Google Maps...';
+        }
+        if (btnAutoDiscoverFb) {
+          btnAutoDiscoverFb.disabled = true;
+          btnAutoDiscoverFb.innerHTML = '<span class="wynn-spin"></span><span>Đang dò...</span>';
+        }
+        try {
+          const res = await fetch('/api/admin/action', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Admin-Key': adminKey },
+            body: JSON.stringify({
+              action: 'discover_facebook_url',
+              customerId: client.id,
+              businessName: client.businessName || client.name || '',
+              businessAddress: client.businessAddress || '',
+              websiteUrl: client.googleWebsiteUri || client.vibeLinks || client.socialLinks || ''
+            })
+          }).then(r => r.json()).catch(() => null);
+
+          if (res && res.found && res.facebookUrl) {
+            if (res.client) {
+              upsertClientInCache(res.client);
+              currentFbClient = res.client;
+              applyFiltersAndRender();
+            } else if (currentFbClient) {
+              currentFbClient.facebookUrl = res.facebookUrl;
+            }
+            if (fbModalUrl) {
+              fbModalUrl.value = res.facebookUrl;
+              updateFbVisitLink(res.facebookUrl, client.businessName || client.name, currentFbClient);
+            }
+            if (fbDiscoverStatus) {
+              fbDiscoverStatus.textContent = '✅ Đã tự tìm thấy Fanpage FB của tiệm!';
+            }
+            if (!silent) showToast(`✅ Đã tìm thấy link Facebook: ${res.facebookUrl}`);
+          } else {
+            if (fbDiscoverStatus) {
+              fbDiscoverStatus.textContent = 'ℹ️ Bấm "🌐 Tìm FB Trên Google" ở dưới để lấy link trong 1 giây';
+            }
+            if (!silent) {
+              window.open(buildGoogleFbSearchHref(client), '_blank', 'noopener');
+              showToast('Đã mở tab Google Search đúng tên tiệm + Suburb để bạn click lấy Fanpage!');
+            }
+          }
+        } finally {
+          if (btnAutoDiscoverFb) {
+            btnAutoDiscoverFb.disabled = false;
+            btnAutoDiscoverFb.innerHTML = '<span>🔎 Tự Dò FB</span>';
+          }
+        }
+      }
+
+      function openFacebookPitchModal(client, explicitFb, explicitDemo, stepKey = 'day1', opts = {}) {
         currentFbClient = client;
         if (!modalFbPitch || !client) return;
         const bizName = client.businessName || client.name || 'Boutique';
@@ -6870,9 +7071,23 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
         currentFbDemoUrl = explicitDemo || client.brandedDemoUrl || `https://${slug}.wynnpages.com.au`;
         const fbUrl = explicitFb || client.facebookUrl || '';
 
+        // Deterministic initial variant per client ID + if fromSmsCombo use variant 4 (mentions text sent!) or rotated hash
+        const idStr = String(client.id || slug || '');
+        let hash = 0;
+        for (let i = 0; i < idStr.length; i++) hash = (hash * 31 + idStr.charCodeAt(i)) % 1000;
+        currentFbVariantIdx = opts.fromSmsCombo ? 4 : (hash % 5);
+
+        if (fbComboSmsBanner) {
+          if (opts.fromSmsCombo) fbComboSmsBanner.classList.remove('hidden');
+          else fbComboSmsBanner.classList.add('hidden');
+        }
+        if (fbDiscoverStatus) {
+          fbDiscoverStatus.textContent = fbUrl ? '✅ Đã có sẵn link FB của tiệm' : '';
+        }
+
         if (fbModalUrl) {
           fbModalUrl.value = fbUrl;
-          updateFbVisitLink(fbUrl, bizName);
+          updateFbVisitLink(fbUrl, bizName, client);
         }
 
         selectFbStepTab(stepKey || 'day1');
@@ -6880,6 +7095,11 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
           navigator.clipboard.writeText(fbModalBody.value).catch(() => { });
         }
         modalFbPitch.classList.remove('hidden');
+
+        // Automatically discover Facebook URL in background if not yet saved
+        if (!fbUrl) {
+          triggerAutoDiscoverFb(client, { silent: true });
+        }
       }
 
       function closeFacebookPitchModal() {
@@ -6896,7 +7116,29 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
       if (fbModalUrl) {
         fbModalUrl.addEventListener('input', () => {
           const biz = (currentFbClient && (currentFbClient.businessName || currentFbClient.name)) || '';
-          updateFbVisitLink(fbModalUrl.value, biz);
+          updateFbVisitLink(fbModalUrl.value, biz, currentFbClient);
+        });
+      }
+      if (btnAutoDiscoverFb) {
+        btnAutoDiscoverFb.addEventListener('click', () => {
+          if (currentFbClient) triggerAutoDiscoverFb(currentFbClient, { silent: false });
+        });
+      }
+      if (btnRotateFbVariant) {
+        btnRotateFbVariant.addEventListener('click', () => {
+          currentFbVariantIdx = (currentFbVariantIdx + 1) % 5;
+          selectFbStepTab(currentFbStepKey);
+          if (fbModalBody && fbModalBody.value) {
+            copyToClipboard(fbModalBody.value, `🎲 Đã đổi sang Mẫu ${(currentFbVariantIdx % 5) + 1}/5 & tự động Copy!`);
+          }
+        });
+      }
+      if (btnCopyFbOpener) {
+        btnCopyFbOpener.addEventListener('click', () => {
+          if (!currentFbClient) return;
+          const opener = buildFbOpenerOnly(currentFbClient);
+          copyToClipboard(opener, '🛡️ Đã copy Câu Mở Lời Ngắn (Không Link) — Dán gửi trước rồi copy tin chính gửi sau!');
+          flashCopySuccess(btnCopyFbOpener, 'Đã Copy Câu Mở Lời!');
         });
       }
       if (fbModalBody) {
@@ -6922,18 +7164,22 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
           if (textToCopy) {
             navigator.clipboard.writeText(textToCopy).catch(() => { });
           }
-          const targetHref = getTargetFbHref(fbUrl, bizName);
+          // Prefer direct Messenger m.me link if we have a clean Facebook page handle, otherwise open FB page or Google Suburb FB search
+          const directMessenger = deriveMessengerDirectHref(fbUrl);
+          const targetHref = directMessenger || getTargetFbHref(fbUrl, bizName, currentFbClient);
           window.open(targetHref, '_blank', 'noopener');
 
           const origHtml = btnMarkFbSent.innerHTML;
           btnMarkFbSent.disabled = true;
           btnMarkFbSent.innerHTML = '<span class="wynn-spin"></span><span>Đang ghi nhận...</span>';
           try {
+            const hasSmsAlready = Boolean(currentFbClient.lastSmsLog && currentFbClient.lastSmsLog.startsWith('OK'));
             const res = await runAdminAction({
               action: 'log_fb_step',
               customerId: cid,
               stepKey: currentFbStepKey,
-              facebookUrl: fbUrl
+              facebookUrl: fbUrl,
+              keepSmsChannel: hasSmsAlready
             }, { busyText: 'Đang đánh dấu Đã gửi FB...', skipReload: true });
 
             if (res && res.client) {

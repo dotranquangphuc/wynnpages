@@ -3919,9 +3919,10 @@ async function extractSocialAndContactFromWebsite(websiteUrl) {
       instagram = `https://instagram.com/${igMatch[1]}`;
     }
 
-    const fbMatch = text.match(/https?:\/\/(?:www\.)?facebook\.com\/([a-zA-Z0-9_.]{3,50})/i);
-    if (fbMatch && !['sharer', 'share', 'policies', 'dialog', 'privacy'].includes(fbMatch[1].toLowerCase())) {
-      facebook = `https://facebook.com/${fbMatch[1]}`;
+    const fbMatch = text.match(/https?:\/\/(?:www\.)?facebook\.com\/(?:p\/)?([a-zA-Z0-9_.-]{3,70})/i);
+    if (fbMatch && !['sharer', 'share', 'policies', 'dialog', 'privacy', 'tr', 'plugins', 'flx', 'l.php', 'login', 'help', 'groups', 'events', 'watch', 'marketplace', 'gaming', 'public'].includes(fbMatch[1].toLowerCase())) {
+      const fullFb = fbMatch[0].replace(/\/+(?:about|photos|reviews|videos|posts).*$/i, '');
+      facebook = fullFb.startsWith('http') ? fullFb : `https://${fullFb}`;
     }
 
     const mailtoMatch = text.match(/mailto:([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i);
@@ -3950,6 +3951,99 @@ async function extractSocialAndContactFromWebsite(websiteUrl) {
   } catch (_) {
     return {};
   }
+}
+
+function cleanFacebookPageUrl(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return '';
+  try {
+    const u = new URL(s.startsWith('http') ? s : `https://${s}`);
+    if (!/facebook\.com|fb\.com|m\.me/i.test(u.hostname)) return '';
+    const badFirst = ['sharer', 'share', 'policies', 'dialog', 'privacy', 'tr', 'plugins', 'flx', 'l.php', 'login', 'help', 'groups', 'events', 'watch', 'marketplace', 'gaming', 'public', 'hashtag', 'search', 'story.php', 'permalink.php', 'photo.php'];
+    const parts = u.pathname.split('/').filter(Boolean);
+    if (!parts.length) return '';
+    const first = parts[0].toLowerCase();
+    if (badFirst.includes(first)) return '';
+    if (first === 'profile.php') {
+      const id = u.searchParams.get('id');
+      return id ? `https://www.facebook.com/profile.php?id=${encodeURIComponent(id)}` : '';
+    }
+    if (first === 'p' && parts[1]) {
+      return `https://www.facebook.com/p/${parts[1]}/`;
+    }
+    if (first === 'pages' && parts[1] && parts[2]) {
+      return `https://www.facebook.com/pages/${parts[1]}/${parts[2]}/`;
+    }
+    return `https://www.facebook.com/${parts[0]}/`;
+  } catch (_) {
+    return '';
+  }
+}
+
+async function discoverSalonFacebookUrl({ bizName = '', address = '', websiteUrl = '' } = {}) {
+  const cleanBiz = String(bizName || '').replace(/\s*[-–|•].*$/, '').trim();
+  let suburbLoc = '';
+  const auSubMatch = String(address || '').match(/,\s*([A-Za-z\s]+?\s+(?:QLD|NSW|VIC|WA|SA|TAS|ACT|NT))(?:\s+\d{4})?/i);
+  if (auSubMatch && auSubMatch[1]) {
+    suburbLoc = auSubMatch[1].trim();
+  } else {
+    suburbLoc = String(address || '').replace(/,\s*Australia/i, '').split(',').slice(-2).join(' ').replace(/\b\d{4}\b/g, '').trim();
+  }
+  const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(`${cleanBiz} ${suburbLoc} facebook`.trim())}`;
+
+  // 1. Check if websiteUrl itself is Facebook or contains an embedded Facebook link
+  if (websiteUrl) {
+    if (/facebook\.com|fb\.com/i.test(websiteUrl)) {
+      const directFb = cleanFacebookPageUrl(websiteUrl);
+      if (directFb) return { facebookUrl: directFb, instagramUrl: '', source: 'direct', googleSearchUrl };
+    } else if (websiteUrl.startsWith('http')) {
+      const scraped = await extractSocialAndContactFromWebsite(websiteUrl).catch(() => ({}));
+      const scrapedFb = cleanFacebookPageUrl(scraped.facebook || '');
+      if (scrapedFb) {
+        return { facebookUrl: scrapedFb, instagramUrl: scraped.instagram || '', source: 'website_scrape', googleSearchUrl };
+      }
+    }
+  }
+
+  // 2. Query DuckDuckGo HTML web results (mirrors Google Maps "Web results" card)
+  if (!cleanBiz) return { facebookUrl: '', instagramUrl: '', source: 'none', googleSearchUrl };
+  const queryStr = `${cleanBiz} ${suburbLoc} facebook Australia`.replace(/\s+/g, ' ').trim();
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const ddgRes = await fetch(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(queryStr)}`, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'Accept-Language': 'en-AU,en;q=0.9'
+      }
+    });
+    clearTimeout(timer);
+    if (ddgRes.ok) {
+      const html = await ddgRes.text();
+      const rawUrls = [
+        ...[...html.matchAll(/uddg=([^"&]+)/gi)].map((m) => { try { return decodeURIComponent(m[1]); } catch (_) { return ''; } }),
+        ...[...html.matchAll(/https?:\/\/(?:www\.)?facebook\.com\/[^\s"'<>]+/gi)].map((m) => m[0])
+      ].filter(Boolean);
+      let foundFb = '';
+      let foundIg = '';
+      for (const u of rawUrls) {
+        if (!foundFb && /facebook\.com/i.test(u)) {
+          const cleaned = cleanFacebookPageUrl(u);
+          if (cleaned) foundFb = cleaned;
+        }
+        if (!foundIg && /instagram\.com\/([a-zA-Z0-9._]{3,40})/i.test(u) && !/instagram\.com\/(?:p|reel|explore|stories)\//i.test(u)) {
+          const igM = u.match(/instagram\.com\/([a-zA-Z0-9._]{3,40})/i);
+          if (igM) foundIg = `https://www.instagram.com/${igM[1]}/`;
+        }
+      }
+      if (foundFb || foundIg) {
+        return { facebookUrl: foundFb, instagramUrl: foundIg, source: 'web_results', googleSearchUrl };
+      }
+    }
+  } catch (_) {}
+
+  return { facebookUrl: '', instagramUrl: '', source: 'none', googleSearchUrl };
 }
 
 function buildExpiredDemoHtml(client) {
@@ -11582,9 +11676,9 @@ export default {
           };
         });
 
-        // Enrich custom websites concurrently with social & contact scraping
+        // Enrich custom websites & booking pages concurrently with social & contact scraping
         const enrichPromises = newProcessed.map(async (lead) => {
-          if (lead.website && !socialRegex.test(lead.website)) {
+          if (lead.website && !/facebook\.com/i.test(lead.website)) {
             try {
               const scraped = await extractSocialAndContactFromWebsite(lead.website);
               if (scraped.instagram && !lead.instagram) lead.instagram = scraped.instagram;
@@ -12345,36 +12439,100 @@ export default {
           }), { status: 200, headers: corsHeaders });
         }
 
+        // Action: Auto-Discover Salon Facebook Page from Google Maps Web Results / Booking Page
+        if (action === 'discover_facebook_url' && customerId) {
+          let existingCust = null;
+          if (effectiveCfg.stripeSecretKey && customerId.startsWith('cus_')) {
+            const getRes = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(customerId)}`, {
+              headers: { 'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}` }
+            }).catch(() => null);
+            if (getRes && getRes.ok) existingCust = await getRes.json().catch(() => null);
+          }
+          const formatted = existingCust ? formatCustomerRecord(existingCust) : {};
+          const bizName = body.businessName || formatted.businessName || formatted.name || '';
+          const address = body.businessAddress || formatted.businessAddress || '';
+          const websiteUrl = body.websiteUrl || formatted.googleWebsiteUri || formatted.vibeLinks || formatted.socialLinks || '';
+
+          const discovered = await discoverSalonFacebookUrl({ bizName, address, websiteUrl });
+          let updatedCust = formatted;
+          if (discovered.facebookUrl && effectiveCfg.stripeSecretKey && customerId.startsWith('cus_')) {
+            const uP = new URLSearchParams();
+            uP.append('metadata[facebook_url]', discovered.facebookUrl);
+            if (discovered.instagramUrl && !formatted.instagramUrl) {
+              uP.append('metadata[instagram_url]', discovered.instagramUrl);
+            }
+            const patchRes = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(customerId)}`, {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}`,
+                'Content-Type': 'application/x-www-form-urlencoded'
+              },
+              body: uP.toString()
+            }).catch(() => null);
+            if (patchRes && patchRes.ok) {
+              updatedCust = formatCustomerRecord(await patchRes.json());
+              await upsertD1Client(env, updatedCust);
+              runInBg(ctx, syncClientsKvSnapshot(env));
+            }
+          }
+          return new Response(JSON.stringify({
+            ok: true,
+            found: Boolean(discovered.facebookUrl),
+            facebookUrl: discovered.facebookUrl || formatted.facebookUrl || '',
+            instagramUrl: discovered.instagramUrl || formatted.instagramUrl || '',
+            source: discovered.source,
+            googleSearchUrl: discovered.googleSearchUrl,
+            client: updatedCust
+          }), { status: 200, headers: corsHeaders });
+        }
+
         // Action: Log Facebook Pitch / Assisted Step Sent (Step 1 Day 1, Step 2 Day 3, Step 3 Day 6, Step 4 Day 9)
         if ((action === 'log_fb_pitch' || action === 'log_fb_step') && customerId) {
           const now = new Date().toISOString();
-          const fbUrl = (body.facebookUrl || '').trim();
+          const fbUrl = cleanFacebookPageUrl(body.facebookUrl || '') || (body.facebookUrl || '').trim();
           const stepKey = (body.stepKey || 'day1').trim();
+          let existingMeta = {};
+          if (effectiveCfg.stripeSecretKey && customerId.startsWith('cus_')) {
+            const getRes = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(customerId)}`, {
+              headers: { 'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}` }
+            }).catch(() => null);
+            if (getRes && getRes.ok) {
+              const cJson = await getRes.json().catch(() => null);
+              existingMeta = (cJson && cJson.metadata) || {};
+            }
+          }
+          const alreadyHasSms = Boolean(existingMeta.last_sms_log && String(existingMeta.last_sms_log).startsWith('OK')) || body.keepSmsChannel === true;
           const uP = new URLSearchParams();
-          uP.append('metadata[channel_mode]', 'facebook');
+          // Preserve automated SMS channel if SMS was already sent for this client (Omni-channel SMS + FB Combo!)
+          uP.append('metadata[channel_mode]', alreadyHasSms ? 'sms' : 'facebook');
           uP.append('metadata[fb_due_step]', '');
           if (fbUrl) {
             uP.append('metadata[facebook_url]', fbUrl);
           }
           if (stepKey === 'day1' || stepKey === 'step1') {
             uP.append('metadata[fb_pitched_at]', now);
-            uP.append('metadata[sequence_started_at]', now);
-            uP.append('metadata[step1_sent_at]', now);
+            if (!existingMeta.sequence_started_at) uP.append('metadata[sequence_started_at]', now);
+            if (!existingMeta.step1_sent_at) uP.append('metadata[step1_sent_at]', now);
             uP.append('metadata[stage]', 'outbound_pitched');
-            uP.append('metadata[nurture_step]', 'aussie_pitch');
+            if (!existingMeta.nurture_step) uP.append('metadata[nurture_step]', 'aussie_pitch');
             uP.append('metadata[nurture_auto_enabled]', 'true');
           } else if (stepKey === 'day3' || stepKey === 'step2') {
-            uP.append('metadata[step2_sent_at]', now);
-            uP.append('metadata[nurture_step]', 'day3_reminder');
+            uP.append('metadata[fb_pitched_at]', existingMeta.fb_pitched_at || now);
+            if (!existingMeta.step2_sent_at) uP.append('metadata[step2_sent_at]', now);
+            if (!alreadyHasSms) uP.append('metadata[nurture_step]', 'day3_reminder');
           } else if (stepKey === 'day6' || stepKey === 'step3') {
-            uP.append('metadata[step3_sent_at]', now);
-            uP.append('metadata[nurture_step]', 'day7_deal_active');
-            uP.append('metadata[deal_status]', 'flash_deal');
-            uP.append('metadata[deal_activated_at]', now);
-            uP.append('metadata[deal_expires_at]', new Date(Date.now() + 72 * 3600 * 1000).toISOString());
+            uP.append('metadata[fb_pitched_at]', existingMeta.fb_pitched_at || now);
+            if (!existingMeta.step3_sent_at) uP.append('metadata[step3_sent_at]', now);
+            if (!alreadyHasSms) {
+              uP.append('metadata[nurture_step]', 'day7_deal_active');
+              uP.append('metadata[deal_status]', 'flash_deal');
+              uP.append('metadata[deal_activated_at]', now);
+              uP.append('metadata[deal_expires_at]', new Date(Date.now() + 72 * 3600 * 1000).toISOString());
+            }
           } else if (stepKey === 'day9' || stepKey === 'step4') {
-            uP.append('metadata[step4_sent_at]', now);
-            uP.append('metadata[nurture_step]', 'day9_warning');
+            uP.append('metadata[fb_pitched_at]', existingMeta.fb_pitched_at || now);
+            if (!existingMeta.step4_sent_at) uP.append('metadata[step4_sent_at]', now);
+            if (!alreadyHasSms) uP.append('metadata[nurture_step]', 'day9_warning');
           } else if (stepKey === 'launched' || stepKey === 'site_launched') {
             uP.append('metadata[stage]', 'launched');
             uP.append('metadata[launched_at]', now);
