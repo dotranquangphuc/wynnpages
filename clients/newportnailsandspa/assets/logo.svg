@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 2 628 172" width="820" height="224" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" fill="none">
+  <defs>
+    <!-- 24K Gold-Leaf Foil Multi-Stop Metallic Gradient -->
+    <linearGradient id="goldLeafBody" x1="5%" y1="4%" x2="95%" y2="96%">
+      <stop offset="0%" stop-color="#9E6812"/>
+      <stop offset="15%" stop-color="#E7BA4C"/>
+      <stop offset="30%" stop-color="#FFF2C4"/>
+      <stop offset="46%" stop-color="#D49B28"/>
+      <stop offset="62%" stop-color="#9B6510"/>
+      <stop offset="78%" stop-color="#F7DC88"/>
+      <stop offset="91%" stop-color="#C88A1E"/>
+      <stop offset="100%" stop-color="#8C580A"/>
+    </linearGradient>
+
+    <!-- Brushed Gold Specular Bevel Highlight -->
+    <linearGradient id="goldLeafSheen" x1="0%" y1="0%" x2="100%" y2="90%">
+      <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.84"/>
+      <stop offset="38%" stop-color="#FBE8A4" stop-opacity="0.54"/>
+      <stop offset="70%" stop-color="#D49B28" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFF9E2" stop-opacity="0.62"/>
+    </linearGradient>
+
+    <!-- Deep Antique Bronze 3D Extrusion -->
+    <linearGradient id="goldBronzeDepth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5C3A08"/>
+      <stop offset="55%" stop-color="#744A0C"/>
+      <stop offset="100%" stop-color="#4A2E05"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- LAYER 0: Pure-Vector Ambient Drop Shadow (Safari/iOS Retina Crisp, Zero Bitmap Filter) -->
+    <g transform="translate(-2.0, 3.6)" stroke="#2B1E0D" stroke-opacity="0.16">
+      <path d="M 30 112 C 18 110, 18 130, 36 128 C 58 126, 86 64, 108 18 C 113 58, 118 98, 121 124 C 142 82, 168 30, 188 20 C 204 12, 214 26, 202 36 C 193 43, 182 35, 189 27" stroke-width="11.2"/>
+      <path d="M 164 106 C 180 105, 194 94, 188 86 C 181 78, 162 88, 160 107 C 158 124, 186 128, 214 114 C 228 107, 238 98, 244 91 C 239 108, 238 123, 247 124 C 256 125, 266 111, 272 96 C 269 111, 272 124, 283 123 C 294 122, 302 108, 301 95 C 299 88, 293 95, 303 102 C 314 109, 336 106, 353 96 C 345 122, 337 149, 333 162 C 338 140, 347 110, 357 96 C 367 83, 384 85, 383 98 C 382 110, 365 114, 353 109 C 374 115, 405 110, 428 96" stroke-width="10.2"/>
+      <path d="M 454 90 C 440 84, 424 98, 423 113 C 422 124, 437 126, 449 114 C 459 104, 461 91, 452 88 C 444 85, 443 97, 456 101 C 472 105, 492 98, 506 82 C 512 73, 503 68, 499 76 C 495 84, 508 89, 520 86 C 514 104, 515 121, 530 123 C 548 125, 570 108, 586 84 C 600 54, 610 26, 603 22 C 596 18, 583 52, 577 96 C 573 120, 588 127, 609 114" stroke-width="10.2"/>
+      <path d="M 552 67 C 574 66, 598 65, 616 64" stroke-width="9.4"/>
+    </g>
+
+    <!-- LAYER 1: 3D Extruded Antique Bronze Backing -->
+    <g transform="translate(-1.2, 2.0)" stroke="url(#goldBronzeDepth)">
+      <path d="M 30 112 C 18 110, 18 130, 36 128 C 58 126, 86 64, 108 18 C 113 58, 118 98, 121 124 C 142 82, 168 30, 188 20 C 204 12, 214 26, 202 36 C 193 43, 182 35, 189 27" stroke-width="10.2"/>
+      <path d="M 164 106 C 180 105, 194 94, 188 86 C 181 78, 162 88, 160 107 C 158 124, 186 128, 214 114 C 228 107, 238 98, 244 91 C 239 108, 238 123, 247 124 C 256 125, 266 111, 272 96 C 269 111, 272 124, 283 123 C 294 122, 302 108, 301 95 C 299 88, 293 95, 303 102 C 314 109, 336 106, 353 96 C 345 122, 337 149, 333 162 C 338 140, 347 110, 357 96 C 367 83, 384 85, 383 98 C 382 110, 365 114, 353 109 C 374 115, 405 110, 428 96" stroke-width="9.2"/>
+      <path d="M 454 90 C 440 84, 424 98, 423 113 C 422 124, 437 126, 449 114 C 459 104, 461 91, 452 88 C 444 85, 443 97, 456 101 C 472 105, 492 98, 506 82 C 512 73, 503 68, 499 76 C 495 84, 508 89, 520 86 C 514 104, 515 121, 530 123 C 548 125, 570 108, 586 84 C 600 54, 610 26, 603 22 C 596 18, 583 52, 577 96 C 573 120, 588 127, 609 114" stroke-width="9.2"/>
+      <path d="M 552 67 C 574 66, 598 65, 616 64" stroke-width="8.4"/>
+    </g>
+
+    <!-- LAYER 2: 24K Gold-Leaf Foil Body -->
+    <g stroke="url(#goldLeafBody)">
+      <path d="M 30 112 C 18 110, 18 130, 36 128 C 58 126, 86 64, 108 18 C 113 58, 118 98, 121 124 C 142 82, 168 30, 188 20 C 204 12, 214 26, 202 36 C 193 43, 182 35, 189 27" stroke-width="9.2"/>
+      <path d="M 164 106 C 180 105, 194 94, 188 86 C 181 78, 162 88, 160 107 C 158 124, 186 128, 214 114 C 228 107, 238 98, 244 91 C 239 108, 238 123, 247 124 C 256 125, 266 111, 272 96 C 269 111, 272 124, 283 123 C 294 122, 302 108, 301 95 C 299 88, 293 95, 303 102 C 314 109, 336 106, 353 96 C 345 122, 337 149, 333 162 C 338 140, 347 110, 357 96 C 367 83, 384 85, 383 98 C 382 110, 365 114, 353 109 C 374 115, 405 110, 428 96" stroke-width="8.2"/>
+      <path d="M 454 90 C 440 84, 424 98, 423 113 C 422 124, 437 126, 449 114 C 459 104, 461 91, 452 88 C 444 85, 443 97, 456 101 C 472 105, 492 98, 506 82 C 512 73, 503 68, 499 76 C 495 84, 508 89, 520 86 C 514 104, 515 121, 530 123 C 548 125, 570 108, 586 84 C 600 54, 610 26, 603 22 C 596 18, 583 52, 577 96 C 573 120, 588 127, 609 114" stroke-width="8.2"/>
+      <path d="M 552 67 C 574 66, 598 65, 616 64" stroke-width="7.4"/>
+    </g>
+
+    <!-- LAYER 3: Specular Gold-Leaf Foil Highlight Ridge -->
+    <g transform="translate(0.3, -0.7)" stroke="url(#goldLeafSheen)">
+      <path d="M 30 112 C 18 110, 18 130, 36 128 C 58 126, 86 64, 108 18 C 113 58, 118 98, 121 124 C 142 82, 168 30, 188 20 C 204 12, 214 26, 202 36 C 193 43, 182 35, 189 27" stroke-width="2.0"/>
+      <path d="M 164 106 C 180 105, 194 94, 188 86 C 181 78, 162 88, 160 107 C 158 124, 186 128, 214 114 C 228 107, 238 98, 244 91 C 239 108, 238 123, 247 124 C 256 125, 266 111, 272 96 C 269 111, 272 124, 283 123 C 294 122, 302 108, 301 95 C 299 88, 293 95, 303 102 C 314 109, 336 106, 353 96 C 345 122, 337 149, 333 162 C 338 140, 347 110, 357 96 C 367 83, 384 85, 383 98 C 382 110, 365 114, 353 109 C 374 115, 405 110, 428 96" stroke-width="1.8"/>
+      <path d="M 454 90 C 440 84, 424 98, 423 113 C 422 124, 437 126, 449 114 C 459 104, 461 91, 452 88 C 444 85, 443 97, 456 101 C 472 105, 492 98, 506 82 C 512 73, 503 68, 499 76 C 495 84, 508 89, 520 86 C 514 104, 515 121, 530 123 C 548 125, 570 108, 586 84 C 600 54, 610 26, 603 22 C 596 18, 583 52, 577 96 C 573 120, 588 127, 609 114" stroke-width="1.8"/>
+      <path d="M 552 67 C 574 66, 598 65, 616 64" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>
