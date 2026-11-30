@@ -11690,6 +11690,20 @@ export default {
         });
         await Promise.allSettled(enrichPromises);
 
+        // Auto-discover Facebook / Instagram from Google Maps Web Results for top leads still missing Facebook
+        const missingFbLeads = newProcessed.filter((l) => !l.facebook).slice(0, 6);
+        for (const lead of missingFbLeads) {
+          try {
+            const disc = await discoverSalonFacebookUrl({
+              bizName: lead.name,
+              address: lead.address,
+              websiteUrl: lead.website
+            });
+            if (disc.facebookUrl && !lead.facebook) lead.facebook = disc.facebookUrl;
+            if (disc.instagramUrl && !lead.instagram) lead.instagram = disc.instagramUrl;
+          } catch (_) {}
+        }
+
         // Filter by min rating
         const filteredNew = minRating > 0
           ? newProcessed.filter((item) => item.rating >= minRating)
@@ -13072,8 +13086,21 @@ export default {
           if (body.dealActivatedAt !== undefined) uParams.append('metadata[deal_activated_at]', String(body.dealActivatedAt).slice(0, 50));
           if (body.dealExpiresAt !== undefined) uParams.append('metadata[deal_expires_at]', String(body.dealExpiresAt).slice(0, 50));
           if (body.nurtureStep !== undefined) uParams.append('metadata[nurture_step]', String(body.nurtureStep).slice(0, 50));
-          if (body.instagramUrl !== undefined) uParams.append('metadata[instagram_url]', String(body.instagramUrl).slice(0, 300));
-          if (body.facebookUrl !== undefined) uParams.append('metadata[facebook_url]', String(body.facebookUrl).slice(0, 300));
+          let resolvedIgUrl = body.instagramUrl !== undefined ? String(body.instagramUrl).trim() : ((cust && cust.metadata && cust.metadata.instagram_url) || '');
+          let resolvedFbUrl = body.facebookUrl !== undefined ? String(body.facebookUrl).trim() : ((cust && cust.metadata && cust.metadata.facebook_url) || '');
+          if (!resolvedFbUrl && action === 'save_client' && candidateBizName && candidateBizName !== 'demo') {
+            try {
+              const disc = await discoverSalonFacebookUrl({
+                bizName: candidateBizName,
+                address: body.businessAddress || (cust && cust.metadata && cust.metadata.business_address) || '',
+                websiteUrl: body.googleWebsiteUri || body.socialLinks || (cust && cust.metadata && cust.metadata.google_website_uri) || ''
+              });
+              if (disc.facebookUrl) resolvedFbUrl = disc.facebookUrl;
+              if (disc.instagramUrl && !resolvedIgUrl) resolvedIgUrl = disc.instagramUrl;
+            } catch (_) {}
+          }
+          if (body.instagramUrl !== undefined || resolvedIgUrl) uParams.append('metadata[instagram_url]', String(resolvedIgUrl).slice(0, 300));
+          if (body.facebookUrl !== undefined || resolvedFbUrl) uParams.append('metadata[facebook_url]', String(resolvedFbUrl).slice(0, 300));
           if (body.parkingInfo !== undefined) uParams.append('metadata[parking_info]', String(body.parkingInfo).slice(0, 300));
           if (body.editorialSummary !== undefined) uParams.append('metadata[editorial_summary]', String(body.editorialSummary).slice(0, 480));
           if (body.placesPhotos !== undefined) {
