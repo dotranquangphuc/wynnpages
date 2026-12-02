@@ -10287,6 +10287,10 @@ export default {
       const envStripeKey = String((env && env.STRIPE_SECRET_KEY) || '').trim();
       if (envStripeKey && isValidStripeSecretKey(envStripeKey) && envStripeKey !== cfg.stripeSecretKey && !filterEmail) {
         try {
+          const deletedLegacyList = (env && env.WYNN_KV)
+            ? (await env.WYNN_KV.get('deleted_legacy_slugs', 'json').catch(() => null))
+            : null;
+          const deletedLegacySet = new Set(Array.isArray(deletedLegacyList) ? deletedLegacyList.map(x => String(x || '').toLowerCase()) : []);
           const legacyRes = await fetch('https://api.stripe.com/v1/customers?limit=100', {
             headers: { 'Authorization': `Bearer ${envStripeKey}` }
           }).catch(() => null);
@@ -10297,6 +10301,9 @@ export default {
             for (const oldC of legacyCustomers) {
               const oldFormatted = formatCustomerRecord(oldC);
               const oldSlug = slugifyName(oldFormatted.demoSlug || oldFormatted.businessName || oldFormatted.name || '');
+              if (deletedLegacySet.has(oldSlug) || deletedLegacySet.has(String(oldFormatted.id || '').toLowerCase())) {
+                continue;
+              }
               if (oldSlug && !activeSlugs.has(oldSlug)) {
                 await upsertD1Client(env, oldFormatted);
                 const migrated = await ensureStripeCustomerMigrated(env, oldFormatted.id, cfg.stripeSecretKey).catch(() => null);
@@ -11926,12 +11933,50 @@ export default {
             } catch (_) { }
           }
 
-          // Delete primary customer record in Stripe, then completely purge KV, D1, and Worker Domains
+          // Delete primary customer record in Stripe, then completely purge KV, D1, legacy Stripe, and Worker Domains
           const delRes = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(customerId)}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}` }
           });
           const delData = await delRes.json().catch(() => ({}));
+
+          const cleanSlugTombstone = slugifyName(String(slugToClean || '').replace(/\.wynnpages\.com\.au$/i, ''));
+
+          // Record tombstone in KV so legacy Stripe auto-migration never resurrects deleted clients
+          if (env && env.WYNN_KV && (cleanSlugTombstone || customerId)) {
+            try {
+              const existingTomb = await env.WYNN_KV.get('deleted_legacy_slugs', 'json').catch(() => null);
+              const tombSet = new Set(Array.isArray(existingTomb) ? existingTomb.map(x => String(x || '').toLowerCase()) : []);
+              if (cleanSlugTombstone) tombSet.add(cleanSlugTombstone);
+              if (customerId) tombSet.add(String(customerId).toLowerCase());
+              await env.WYNN_KV.put('deleted_legacy_slugs', JSON.stringify(Array.from(tombSet)));
+            } catch (_) {}
+          }
+
+          // Also delete matching customer from legacy env.STRIPE_SECRET_KEY (e.g. sk_test_) if configured separately
+          const legacyKeyDel = String((env && env.STRIPE_SECRET_KEY) || '').trim();
+          let legacyDeletedIds = [];
+          if (legacyKeyDel && isValidStripeSecretKey(legacyKeyDel) && legacyKeyDel !== effectiveCfg.stripeSecretKey) {
+            try {
+              const legListRes = await fetch('https://api.stripe.com/v1/customers?limit=100', {
+                headers: { 'Authorization': `Bearer ${legacyKeyDel}` }
+              }).catch(() => null);
+              if (legListRes && legListRes.ok) {
+                const legJson = await legListRes.json().catch(() => ({}));
+                const legItems = Array.isArray(legJson.data) ? legJson.data.filter(x => x && !x.deleted) : [];
+                for (const lc of legItems) {
+                  const lcSlug = slugifyName((lc.metadata && lc.metadata.demo_slug) || (lc.metadata && lc.metadata.business_name) || lc.name || '');
+                  if (lc.id === customerId || (cleanSlugTombstone && lcSlug === cleanSlugTombstone)) {
+                    const ld = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(lc.id)}`, {
+                      method: 'DELETE',
+                      headers: { 'Authorization': `Bearer ${legacyKeyDel}` }
+                    }).catch(() => null);
+                    if (ld && ld.ok) legacyDeletedIds.push(lc.id);
+                  }
+                }
+              }
+            } catch (_) {}
+          }
 
           await Promise.all([
             purgeDemoSiteAssetsFromKv(env, slugToClean, customerId).catch(() => {}),
@@ -11944,7 +11989,7 @@ export default {
           ]);
           runInBg(ctx, syncClientsKvSnapshot(env));
 
-          return new Response(JSON.stringify({ ok: delRes.ok || true, customerId, slugPurged: slugToClean, deleted: delData }), { status: 200, headers: corsHeaders });
+          return new Response(JSON.stringify({ ok: delRes.ok || true, customerId, slugPurged: slugToClean, legacyDeletedIds, deleted: delData }), { status: 200, headers: corsHeaders });
         }
 
         // Action: Toggle 10-Day Nurture Automation Per Client
