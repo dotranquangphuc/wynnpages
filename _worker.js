@@ -6143,16 +6143,18 @@ async function serveClientSpecialSeoOrAsset({ slug, client, reqPath, url, reques
       });
     }
     if (rawHtml) {
+      const STUDIO_SHOWCASE_SLUGS = new Set(['alderstone']);
+      const isStudioShowcase = STUDIO_SHOWCASE_SLUGS.has(cleanSlug);
 
       // CRITICAL PROTECTION: Never serve orphaned demo HTML if the client was deleted from CRM & Stripe
-      if (!isLiveDomain && !resolvedClient) {
+      if (!isLiveDomain && !resolvedClient && !isStudioShowcase) {
         runInBg(ctx, purgeDemoSiteAssetsFromKv(env, cleanSlug));
         return null;
       }
 
-      const isPaid = resolvedClient && (resolvedClient.paymentStatus === 'paid' || resolvedClient.stage === 'launched');
+      const isPaid = isStudioShowcase || (resolvedClient && (resolvedClient.paymentStatus === 'paid' || resolvedClient.stage === 'launched'));
       const bypass = url.searchParams.get('preview') || url.searchParams.get('admin') || url.searchParams.get('unlocked');
-      const isDealExpired = resolvedClient && (resolvedClient.dealStatus === 'expired' || resolvedClient.dealStatus === 'purged');
+      const isDealExpired = !isStudioShowcase && resolvedClient && (resolvedClient.dealStatus === 'expired' || resolvedClient.dealStatus === 'purged');
       if (!isLiveDomain && !isPaid && isDealExpired && !bypass) {
         return new Response(buildExpiredDemoHtml(resolvedClient), {
           status: 403,
@@ -6167,7 +6169,7 @@ async function serveClientSpecialSeoOrAsset({ slug, client, reqPath, url, reques
       }
 
       let finalHtml = ensureClientHtmlSeoTags(rawHtml, resolvedClient, url, isPathDemo, cleanSlug);
-      if (!isLiveDomain && (!resolvedClient || resolvedClient.stage !== 'launched' || forceBar)) {
+      if (!isLiveDomain && (!isStudioShowcase || forceBar) && (!resolvedClient || resolvedClient.stage !== 'launched' || forceBar)) {
         finalHtml = injectClaimBarIntoHtml(finalHtml, resolvedClient || { businessName: slug, demoSlug: cleanSlug });
       }
       return new Response(finalHtml, {
