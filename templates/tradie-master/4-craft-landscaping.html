@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Alder &amp; Stone Landscapes | Bespoke Structural Landscaping &amp; Outdoor Living</title>
+  <meta name="description" content="Architectural Australian structural landscaping, poolside travertine sanctuaries, Spotted Gum decks &amp; pergolas, and native botanical gardens. Licensed, insured, fixed-price contracts.">
+  <meta name="theme-color" content="#F4F5F0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #F4F5F0;
+      --canvas-warm: #EDEFE7;
+      --card-glass: rgba(252, 253, 250, 0.88);
+      --card-solid: #FCFDF9;
+      --ink: #1E2621;
+      --ink-muted: #55645B;
+      --ink-soft: #75847B;
+      --accent: #466052;
+      --accent-deep: #31463B;
+      --brass: #B59461;
+      --brass-light: #D6B984;
+      --pill-tint: #DCE6DF;
+      --pill-warm: #EFE9DC;
+      --border-hairline: rgba(30, 38, 33, 0.10);
+      --border-pearl: rgba(255, 255, 255, 0.92);
+      --shadow-soft: 0 24px 60px -18px rgba(30, 38, 33, 0.12), 0 4px 16px rgba(30, 38, 33, 0.05);
+      --shadow-card: 0 18px 44px -16px rgba(30, 38, 33, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--canvas); color: var(--ink); }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Tactile cotton-rag paper grain overlay */
+    .bg-paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      background-image:
+        radial-gradient(rgba(70, 96, 82, 0.055) 1px, transparent 0),
+        radial-gradient(rgba(181, 148, 97, 0.05) 1px, transparent 0);
+      background-size: 26px 26px, 42px 42px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    .ambient-wash-1, .ambient-wash-2 {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(110px);
+    }
+    .ambient-wash-1 {
+      top: -160px; right: -120px; width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(181, 148, 97, 0.16) 0%, transparent 72%);
+    }
+    .ambient-wash-2 {
+      bottom: -180px; left: -140px; width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(70, 96, 82, 0.14) 0%, transparent 72%);
+    }
+
+    main, header, footer { position: relative; z-index: 1; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Editorial Typography */
+    h1, h2, h3, .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    h1 em, h2 em, h3 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--pill-tint);
+      border: 1px solid rgba(70, 96, 82, 0.22);
+      color: var(--accent-deep);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+    .eyebrow-pill.warm {
+      background: var(--pill-warm);
+      border-color: rgba(181, 148, 97, 0.34);
+      color: #6B532C;
+    }
+
+    /* Buttons: Shimmer & Apple Spring */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 26px;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.32s var(--ease-apple), box-shadow 0.32s var(--ease-apple), background-color 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+      color: #F9FAF7;
+      border-color: rgba(214, 185, 132, 0.35);
+      box-shadow: 0 14px 32px -10px rgba(49, 70, 59, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -130%;
+      width: 65%; height: 200%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.22) 50%, transparent 80%);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn-primary::after {
+        animation: atelier-sheen 5.2s ease-in-out infinite;
+      }
+      .btn-primary:hover { transform: translateY(-2px) scale(1.015); }
+      .btn-secondary:hover { transform: translateY(-2px); }
+    }
+    @keyframes atelier-sheen {
+      0%, 66% { left: -130%; opacity: 0; }
+      72% { opacity: 1; }
+      88% { left: 165%; opacity: 0.9; }
+      92%, 100% { left: 165%; opacity: 0; }
+    }
+    .btn-primary:hover {
+      box-shadow: 0 18px 38px -10px rgba(49, 70, 59, 0.56), 0 0 0 1px rgba(181, 148, 97, 0.45);
+    }
+    .btn-secondary {
+      background: var(--card-glass);
+      color: var(--ink);
+      border-color: rgba(30, 38, 33, 0.14);
+      box-shadow: 0 8px 20px -10px rgba(30, 38, 33, 0.12), inset 0 1px 0 var(--border-pearl);
+      backdrop-filter: blur(12px);
+    }
+    .btn-secondary:hover {
+      background: #FFFFFF;
+      border-color: rgba(70, 96, 82, 0.35);
+    }
+
+    /* Sticky Glass Pill Header */
+    #atelier-header {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 0 16px;
+      margin-top: 14px;
+    }
+    #atelier-nav-shell {
+      max-width: 1168px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 14px 10px 16px;
+      border-radius: 9999px;
+      background: rgba(252, 253, 250, 0.86);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border-pearl);
+      box-shadow: 0 16px 40px -16px rgba(30, 38, 33, 0.14), 0 1px 3px rgba(30, 38, 33, 0.06);
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .brand-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 28%, #D9BF8E 0%, #B59461 55%, #84683B 100%);
+      color: #FCFDF9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px -4px rgba(132, 104, 59, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+    .brand-meta { min-width: 0; }
+    #nav-salon-name {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-salon-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--accent-deep); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nav-phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9999px;
+      background: var(--pill-warm);
+      border: 1px solid rgba(181, 148, 97, 0.32);
+      color: #5E4825;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background-color 0.2s ease;
+    }
+    .nav-phone-pill:hover { background: #E7DFCE; }
+    .btn-nav-cta {
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+    #btn-mobile-menu {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 46px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .hero-title {
+      font-size: clamp(44px, 5.4vw, 68px);
+      line-height: 1.03;
+      max-width: 14ch;
+    }
+    .hero-subtitle {
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+    .hero-rating-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .stars-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--brass);
+    }
+    .hero-trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .trust-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .trust-mini strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .trust-mini span {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Hero Arch Art Frame */
+    .hero-art-wrap {
+      position: relative;
+      max-width: 510px;
+      width: 100%;
+      margin-left: auto;
+    }
+    .hero-arch-frame {
+      position: relative;
+      border-radius: 260px 260px 32px 32px;
+      overflow: hidden;
+      background: #EAECE4;
+      border: 1.5px solid var(--border-pearl);
+      box-shadow: var(--shadow-soft);
+      aspect-ratio: 3 / 4;
+      isolation: isolate;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+    }
+    .hero-arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-float-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: rgba(252, 253, 250, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-pearl);
+      box-shadow: 0 14px 32px -10px rgba(30, 38, 33, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-float-caption small {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .hero-float-caption p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .hero-caption-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: var(--pill-warm);
+      border: 1px solid rgba(181, 148, 97, 0.45);
+      color: #6B532C;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    /* Credentials Ribbon */
+    .credentials-strip {
+      padding: 20px 0 56px;
+    }
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .credential-card {
+      background: var(--card-glass);
+      border: 1px solid var(--border-pearl);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .credential-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--pill-tint);
+      color: var(--accent-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .credential-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .credential-card p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* Section Header */
+    .section-block {
+      padding: 68px 0;
+    }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+    .section-head.centered {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .section-title {
+      font-size: clamp(34px, 4.2vw, 52px);
+      line-height: 1.08;
+      margin-top: 14px;
+    }
+    .section-desc {
+      margin-top: 12px;
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    /* Interactive Before / After Transformation */
+    .ba-shell {
+      background: var(--card-glass);
+      border: 1px solid var(--border-pearl);
+      border-radius: 32px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .ba-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #E5E7DE;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .ba-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-after-layer {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 48%);
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 48%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 18px rgba(30, 38, 33, 0.35);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 48%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 9999px;
+      background: rgba(252, 253, 250, 0.95);
+      border: 1.5px solid var(--brass);
+      color: var(--accent-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(30, 38, 33, 0.25);
+      cursor: ew-resize;
+      z-index: 4;
+    }
+    .ba-badge {
+      position: absolute;
+      top: 16px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .ba-badge.before {
+      left: 16px;
+      background: rgba(30, 38, 33, 0.72);
+      color: #F4F5F0;
+    }
+    .ba-badge.after {
+      right: 16px;
+      background: rgba(252, 253, 250, 0.92);
+      color: var(--accent-deep);
+      border: 1px solid rgba(181, 148, 97, 0.45);
+    }
+    .ba-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 8px 4px;
+    }
+    .ba-meta-bar h3 {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .ba-meta-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .ba-meta-specs span {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: var(--canvas);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Materiality Feature Split */
+    .craft-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .craft-art-card {
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-pearl);
+      box-shadow: var(--shadow-soft);
+      background: #E8EAE2;
+      aspect-ratio: 4 / 3;
+    }
+    .craft-art-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .material-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .material-item {
+      background: var(--card-glass);
+      border: 1px solid var(--border-pearl);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .material-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .material-item p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Services & Investment Guide Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--card-glass);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-apple);
+    }
+    .tab-btn:hover {
+      border-color: rgba(70, 96, 82, 0.35);
+      color: var(--ink);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: #FCFDF9;
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px -8px rgba(49, 70, 59, 0.45);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--card-glass);
+      border: 1px solid var(--border-pearl);
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.28s var(--ease-apple), border-color 0.25s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(181, 148, 97, 0.55);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .service-card:hover { transform: translateY(-3px); }
+    }
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .service-card h3 {
+      font-size: 25px;
+      line-height: 1.15;
+    }
+    .service-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-deep);
+      background: var(--pill-tint);
+      border: 1px solid rgba(70, 96, 82, 0.22);
+      padding: 5px 12px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .service-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .service-enquire {
+      background: none;
+      border: none;
+      color: var(--accent-deep);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .service-enquire:hover { color: var(--brass); }
+
+    /* Process 4-Step Cards */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .process-card {
+      background: var(--card-glass);
+      border: 1px solid var(--border-pearl);
+      border-radius: 24px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .process-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--brass);
+      margin-bottom: 12px;
+    }
+    .process-card h3 {
+      font-size: 23px;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+    .process-card p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    /* Homeowner Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .review-card {
+      background: var(--card-glass);
+      border: 1px solid var(--border-pearl);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .review-quote {
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+    .review-author {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .review-author strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .review-author span {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Final CTA Panel */
+    .cta-panel {
+      background: linear-gradient(135deg, #27382F 0%, #1C2922 100%);
+      color: #F4F5F0;
+      border-radius: 34px;
+      padding: 54px 44px;
+      border: 1px solid rgba(214, 185, 132, 0.32);
+      box-shadow: 0 28px 64px -18px rgba(24, 34, 29, 0.45);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) auto;
+      gap: 32px;
+      align-items: center;
+    }
+    .cta-panel h2 {
+      color: #F4F5F0;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.08;
+      margin-top: 12px;
+    }
+    .cta-panel h2 em { color: var(--brass-light); }
+    .cta-panel p {
+      color: rgba(244, 245, 240, 0.78);
+      margin-top: 12px;
+      max-width: 54ch;
+      font-size: 15px;
+    }
+    .cta-panel-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 240px;
+    }
+    .btn-brass {
+      background: linear-gradient(135deg, #D9BF8E 0%, #B59461 100%);
+      color: #1A221D;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 14px 32px -10px rgba(181, 148, 97, 0.55);
+    }
+    .btn-brass:hover { filter: brightness(1.06); }
+
+    /* Service Suburbs & Footer */
+    .suburbs-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .suburb-pill {
+      padding: 6px 13px;
+      border-radius: 9999px;
+      background: var(--card-glass);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      padding: 56px 0 44px;
+      border-top: 1px solid var(--border-hairline);
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+    }
+    .footer-col h4 {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .footer-col p, .footer-col a {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+    .footer-col a:hover { color: var(--ink); }
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    /* Native Light-Dismiss Dialog (Modern Web Guidance) */
+    dialog.atelier-dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-pearl);
+      border-radius: 28px;
+      background: #FCFDF9;
+      color: var(--ink);
+      width: min(540px, calc(100% - 28px));
+      max-height: 90dvh;
+      overflow-y: auto;
+      box-shadow: 0 32px 80px -20px rgba(24, 34, 29, 0.42);
+    }
+    dialog.atelier-dialog::backdrop {
+      background: rgba(24, 34, 29, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .dialog-inner {
+      padding: 28px 26px 26px;
+    }
+    .dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .dialog-head h2 {
+      font-size: 32px;
+      line-height: 1.08;
+    }
+    .dialog-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--canvas);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(30, 38, 33, 0.16);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      outline: 2px solid rgba(70, 96, 82, 0.35);
+      border-color: var(--accent);
+    }
+    .quote-success {
+      display: none;
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--pill-tint);
+      border: 1px solid rgba(70, 96, 82, 0.3);
+      color: var(--accent-deep);
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .quote-success.visible { display: block; }
+
+    /* Mobile Drawer Dialog */
+    dialog.mobile-nav-dialog {
+      margin: 16px 14px auto auto;
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--border-pearl);
+      background: #FCFDF9;
+      width: min(300px, calc(100% - 28px));
+      box-shadow: 0 24px 60px rgba(24, 34, 29, 0.28);
+    }
+    dialog.mobile-nav-dialog::backdrop {
+      background: rgba(24, 34, 29, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .mobile-nav-list a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--canvas);
+    }
+
+    /* Gentle Scroll Reveals (safe default when reduced-motion is set) */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal-item {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.65s var(--ease-apple), transform 0.65s var(--ease-apple);
+      }
+      .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid, .craft-split, .cta-panel {
+        grid-template-columns: 1fr;
+      }
+      .hero-art-wrap { margin: 0 auto; max-width: 460px; }
+      .credentials-grid, .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .nav-links, .nav-phone-pill { display: none; }
+      #btn-mobile-menu { display: inline-flex; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .hero-section { padding: 26px 0 44px; }
+      .hero-title { font-size: 40px; }
+      .hero-cta-row { width: 100%; }
+      .hero-cta-row .btn { width: 100%; }
+      .hero-trust-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .credentials-grid, .services-grid, .process-grid, .material-list, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .ba-shell { padding: 12px; border-radius: 24px; }
+      .ba-stage { aspect-ratio: 4 / 3; }
+      .cta-panel { padding: 34px 22px; border-radius: 26px; }
+      .section-block { padding: 48px 0; }
+      .btn-nav-cta { padding: 9px 14px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-paper-grain" aria-hidden="true"></div>
+  <div class="ambient-wash-1" aria-hidden="true"></div>
+  <div class="ambient-wash-2" aria-hidden="true"></div>
+
+  <header id="atelier-header">
+    <nav id="atelier-nav-shell" aria-label="Primary">
+      <a href="#top" class="brand-link">
+        <span class="brand-monogram">A</span>
+        <div class="brand-meta">
+          <span id="nav-salon-name">Alder &amp; Stone Landscapes</span>
+          <span id="nav-salon-sub">BRISBANE &amp; SURROUNDS, QLD</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#transformation">Transformation</a>
+        <a href="#craft">Materiality</a>
+        <a href="#services">Services &amp; Guide</a>
+        <a href="#process">Process</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="tel:1300999999" class="nav-phone-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>1300 999 999</span>
+        </a>
+        <button type="button" class="btn btn-primary btn-nav-cta" data-open-booking>
+          <span>Site Quote</span>
+        </button>
+        <button type="button" id="btn-mobile-menu" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              <span>Brisbane &bull; Structural Landscaping &amp; Outdoor Living</span>
+            </span>
+
+            <h1 class="hero-title">Outdoor sanctuaries crafted in <em>stone &amp; timber.</em></h1>
+
+            <p class="hero-subtitle">
+              Bespoke poolside travertine courtyards, Spotted Gum hardwood pergolas, and climate-resilient Australian native gardens—built end-to-end by our in-house licensed carpenters and stonemasons across Queensland.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-open-booking>
+                <span>Book On-Site Consultation</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+              <a href="#services" class="btn btn-secondary">
+                <span>Explore Investment Guide</span>
+              </a>
+            </div>
+
+            <div class="hero-rating-row">
+              <span class="stars-group" aria-label="4.9 out of 5 stars">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </span>
+              <strong>4.9 Google Rating</strong>
+              <span>(140+ Local Homeowners) &bull; Fixed-Price Contracts</span>
+            </div>
+
+            <div class="hero-trust-grid">
+              <div class="trust-mini">
+                <strong>QBCC #1508429</strong>
+                <span>Structural Licence</span>
+              </div>
+              <div class="trust-mini">
+                <strong>$20M Insured</strong>
+                <span>Public Liability Cover</span>
+              </div>
+              <div class="trust-mini">
+                <strong>6.5-Year Warranty</strong>
+                <span>Structural Workmanship</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-art-wrap">
+            <div class="hero-arch-frame">
+              <img
+                src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg"
+                alt="Architectural Australian backyard sanctuary with honed travertine steps, turquoise mineral plunge pool, and Spotted Gum timber pergola"
+                fetchpriority="high"
+                width="960"
+                height="1280"
+              >
+              <div class="hero-float-caption">
+                <div>
+                  <small>Signature Craft</small>
+                  <p>Honed Travertine &amp; Spotted Gum</p>
+                </div>
+                <a href="#transformation" class="hero-caption-arrow" aria-label="View backyard transformation">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trade Credentials Strip -->
+    <section class="credentials-strip" aria-label="Trade credentials and guarantees">
+      <div class="container">
+        <div class="credentials-grid">
+          <div class="credential-card reveal-item">
+            <span class="credential-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <h3>Fixed-Price Contracts</h3>
+              <p>Itemised scope &amp; transparent AUD pricing with zero hidden variations.</p>
+            </div>
+          </div>
+          <div class="credential-card reveal-item">
+            <span class="credential-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </span>
+            <div>
+              <h3>In-House Artisans</h3>
+              <p>Dedicated licensed carpenters, stonemasons &amp; horticulturalists—no guesswork.</p>
+            </div>
+          </div>
+          <div class="credential-card reveal-item">
+            <span class="credential-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </span>
+            <div>
+              <h3>On-Time Handover</h3>
+              <p>Clear weekly build schedules and spotless daily site clean-ups.</p>
+            </div>
+          </div>
+          <div class="credential-card reveal-item">
+            <span class="credential-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <h3>Council &amp; Pool Ready</h3>
+              <p>Drainage, retaining walls &amp; pool surrounds built to Australian Standards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before / After Backyard Transformation -->
+    <section id="transformation" class="section-block">
+      <div class="container">
+        <div class="section-head centered reveal-item">
+          <span class="eyebrow-pill warm">Interactive Transformation</span>
+          <h2 class="section-title">From unloved block to <em>architectural retreat.</em></h2>
+          <p class="section-desc">Drag the brass handle to compare an overgrown suburban yard before excavation with the finished travertine courtyard, Spotted Gum pergola, and sunken firepit lounge.</p>
+        </div>
+
+        <div class="ba-shell reveal-item">
+          <div class="ba-stage" id="ba-stage" role="slider" tabindex="0" aria-label="Before and after backyard landscaping comparison" aria-valuemin="8" aria-valuemax="92" aria-valuenow="48">
+            <img
+              src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/before-yard.jpg"
+              alt="Unrenovated overgrown Australian suburban backyard before structural landscaping"
+              loading="lazy"
+              width="1200"
+              height="900"
+            >
+            <div class="ba-after-layer" id="ba-after-layer">
+              <img
+                src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/after-yard.jpg"
+                alt="Completed Australian backyard sanctuary with honed travertine paving, timber pergola, and sunken sandstone firepit"
+                loading="lazy"
+                width="1200"
+                height="900"
+              >
+            </div>
+            <span class="ba-badge before">Before</span>
+            <span class="ba-badge after">After &bull; 5 Weeks</span>
+            <div class="ba-divider" id="ba-divider" aria-hidden="true"></div>
+            <div class="ba-handle" id="ba-handle" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+            </div>
+          </div>
+
+          <div class="ba-meta-bar">
+            <div>
+              <h3>The Paddington Courtyard Sanctuary</h3>
+              <p style="font-size:13px;color:var(--ink-muted);">Complete excavation, drainage, travertine tiers, Spotted Gum pergola &amp; sunken firepit.</p>
+            </div>
+            <div class="ba-meta-specs">
+              <span>Area: 95 m&sup2;</span>
+              <span>Timeline: 5 Weeks</span>
+              <span>Turnkey Build</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Materiality & Craftsmanship -->
+    <section id="craft" class="section-block">
+      <div class="container">
+        <div class="craft-split">
+          <div class="craft-art-card reveal-item">
+            <img
+              src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/craft-timber-stone.jpg"
+              alt="Detail of crazy-paving travertine stone, Spotted Gum bench, antique brass outdoor shower, and olive foliage"
+              loading="lazy"
+              width="1200"
+              height="900"
+            >
+          </div>
+          <div class="reveal-item">
+            <span class="eyebrow-pill">Built for the Australian Climate</span>
+            <h2 class="section-title">Honest materials that age with <em>quiet grace.</em></h2>
+            <p class="section-desc">
+              We specify enduring coastal and subtropical materials engineered to withstand intense UV, summer downpours, and barefoot family entertaining for decades.
+            </p>
+            <div class="material-list">
+              <div class="material-item">
+                <strong>Honed Natural Travertine</strong>
+                <p>Cool underfoot in summer, slip-rated for poolside surrounds and stepped garden paths.</p>
+              </div>
+              <div class="material-item">
+                <strong>Class 1 Spotted Gum</strong>
+                <p>Sustainably sourced Australian hardwood for decks, slatted pergolas, and built-in bench seating.</p>
+              </div>
+              <div class="material-item">
+                <strong>Coastal Native Planting</strong>
+                <p>Sculpted olive trees, silver eucalyptus, rosemary, and low-water grasses tailored to your soil.</p>
+              </div>
+              <div class="material-item">
+                <strong>12V Brass Garden Lighting</strong>
+                <p>Warm architectural uplighting and subtle step illumination controlled from your phone.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Investment Guide -->
+    <section id="services" class="section-block">
+      <div class="container">
+        <div class="section-head centered reveal-item">
+          <span class="eyebrow-pill">Services &amp; Investment Guide</span>
+          <h2 class="section-title">Transparent scopes for every <em>outdoor vision.</em></h2>
+          <p class="section-desc">Explore our core structural landscaping disciplines and typical Australian investment ranges. Every project receives an exact fixed-price quote after on-site inspection.</p>
+        </div>
+
+        <div class="tabs-bar" id="service-tabs" role="tablist" aria-label="Landscaping service categories"></div>
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4-Step Process -->
+    <section id="process" class="section-block">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <span class="eyebrow-pill warm">How We Build</span>
+          <h2 class="section-title">Four unhurried steps from <em>sketch to handover.</em></h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card reveal-item">
+            <div class="process-num">01</div>
+            <h3>On-Site Walkthrough</h3>
+            <p>We visit your property, assess levels, drainage, sunlight, and how your family actually uses the yard.</p>
+          </article>
+          <article class="process-card reveal-item">
+            <div class="process-num">02</div>
+            <h3>Concept &amp; Fixed Quote</h3>
+            <p>Receive a clear material palette, layout plan, and itemised fixed-price AUD proposal with a firm start date.</p>
+          </article>
+          <article class="process-card reveal-item">
+            <div class="process-num">03</div>
+            <h3>Structural Craft</h3>
+            <p>Our licensed team manages earthworks, stonework, carpentry, lighting, and planting with weekly photo updates.</p>
+          </article>
+          <article class="process-card reveal-item">
+            <div class="process-num">04</div>
+            <h3>Handover &amp; Care</h3>
+            <p>Final walkthrough, irrigation commissioning, seasonal planting care guide, and your 6.5-year structural warranty.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Homeowner Reviews -->
+    <section id="reviews" class="section-block">
+      <div class="container">
+        <div class="section-head centered reveal-item">
+          <span class="eyebrow-pill">Verified Local Reviews</span>
+          <h2 class="section-title">Trusted by homeowners who <em>value craft.</em></h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal-item">
+            <p class="review-quote">"The team turned our sloping, unusable backyard into a travertine poolside sanctuary that feels like a boutique resort. Every mitered corner on the Spotted Gum pergola is flawless, and they finished two days ahead of schedule."</p>
+            <div class="review-author">
+              <div>
+                <strong>Claire &amp; Lachlan M.</strong>
+                <span>Newstead, QLD &bull; Poolside &amp; Pergola</span>
+              </div>
+              <span class="stars-group" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+          </article>
+          <article class="review-card reveal-item">
+            <p class="review-quote">"Zero surprises on the invoice and communication was miles ahead of any trade we have worked with. Our sunken firepit and olive garden is now where we spend every Friday evening."</p>
+            <div class="review-author">
+              <div>
+                <strong>David T.</strong>
+                <span>Paddington, QLD &bull; Complete Backyard Build</span>
+              </div>
+              <span class="stars-group" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+          </article>
+          <article class="review-card reveal-item">
+            <p class="review-quote">"From drainage engineering to the brushed brass outdoor shower, their eye for detail is extraordinary. They left our driveway spotless at the end of every single day."</p>
+            <div class="review-author">
+              <div>
+                <strong>Sarah &amp; Ben H.</strong>
+                <span>Bulimba, QLD &bull; Courtyard &amp; Crazy Paving</span>
+              </div>
+              <span class="stars-group" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section-block" style="padding-top:20px;">
+      <div class="container">
+        <div class="cta-panel reveal-item">
+          <div>
+            <span class="eyebrow-pill warm">Booking Next Month&rsquo;s Build Slots</span>
+            <h2>Ready to transform your <em>outdoor sanctuary?</em></h2>
+            <p>We take on a curated number of builds each month so every stone cut, timber joint, and garden bed receives our personal attention. Book your complimentary on-site walkthrough today.</p>
+          </div>
+          <div class="cta-panel-actions">
+            <button type="button" class="btn btn-brass" data-open-booking>
+              <span>Book Site Consultation</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <a href="tel:1300999999" class="btn btn-secondary" style="background:rgba(255,255,255,0.08);color:#F4F5F0;border-color:rgba(244,245,240,0.22);">
+              <span>Call 1300 999 999</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="suburbs-wrap" aria-label="Service areas">
+          <span class="suburb-pill">Brisbane Inner &amp; Bayside</span>
+          <span class="suburb-pill">Newstead &amp; Teneriffe</span>
+          <span class="suburb-pill">Paddington &amp; Ashgrove</span>
+          <span class="suburb-pill">Bulimba &amp; Hawthorne</span>
+          <span class="suburb-pill">Ascot &amp; Hamilton</span>
+          <span class="suburb-pill">Sunshine Coast &amp; Gold Coast</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-link" style="margin-bottom:12px;">
+            <span class="brand-monogram">A</span>
+            <div class="brand-meta">
+              <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;font-weight:700;display:block;">Alder &amp; Stone Landscapes</span>
+              <span style="font-size:10.5px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:var(--ink-muted);">Structural Landscaping &amp; Outdoor Living</span>
+            </div>
+          </div>
+          <p style="max-width:38ch;">Handcrafted Australian courtyards, poolside stonework, hardwood decks, and native gardens built to endure.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Direct Contact</h4>
+          <a href="tel:1300999999">Phone: 1300 999 999</a>
+          <p>Mon &ndash; Fri: 7:00 am &ndash; 5:00 pm</p>
+          <p>Sat: By On-Site Appointment</p>
+          <p>Serving homeowners across Queensland</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Credentials</h4>
+          <p>QBCC Structural Licence: #1508429</p>
+          <p>$20M Public Liability Insurance</p>
+          <p>6.5-Year Structural Workmanship Warranty</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="copyright-year">2026</span> Alder &amp; Stone Landscapes. All rights reserved.</span>
+        <span>Crafted in Australia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Light-Dismiss Consultation Dialog -->
+  <dialog id="quote-dialog" class="atelier-dialog" closedby="any" aria-labelledby="quote-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow-pill" style="margin-bottom:8px;">Complimentary Walkthrough</span>
+          <h2 id="quote-dialog-title">Book your on-site <em>consultation.</em></h2>
+        </div>
+        <button type="button" class="dialog-close" id="btn-close-quote" aria-label="Close consultation dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="quote-form" class="form-grid">
+        <div class="form-field">
+          <label for="q-name">Your Name</label>
+          <input id="q-name" name="name" type="text" required placeholder="e.g. Claire Mitchell" autocomplete="name">
+        </div>
+        <div class="form-field">
+          <label for="q-phone">Australian Mobile</label>
+          <input id="q-phone" name="phone" type="tel" required placeholder="e.g. 0412 345 678" autocomplete="tel">
+        </div>
+        <div class="form-field">
+          <label for="q-suburb">Property Suburb</label>
+          <input id="q-suburb" name="suburb" type="text" required placeholder="e.g. Paddington, QLD">
+        </div>
+        <div class="form-field">
+          <label for="q-budget">Estimated Investment</label>
+          <select id="q-budget" name="budget">
+            <option value="$15k – $30k AUD">$15,000 &ndash; $30,000 AUD</option>
+            <option value="$30k – $60k AUD" selected>$30,000 &ndash; $60,000 AUD</option>
+            <option value="$60k – $120k+ AUD">$60,000 &ndash; $120,000+ AUD</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="q-scope">Primary Project Focus</label>
+          <input id="q-scope" name="scope" type="text" placeholder="e.g. Poolside travertine, Spotted Gum pergola &amp; native garden">
+        </div>
+        <div class="form-field full">
+          <label for="q-notes">Brief Project Notes (Optional)</label>
+          <textarea id="q-notes" name="notes" rows="3" placeholder="Tell us about your block, desired timeline, or any inspiration..."></textarea>
+        </div>
+        <div class="form-field full" style="margin-top:4px;">
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <span>Request On-Site Consultation</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <div id="quote-success" class="quote-success" role="status" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- Mobile Navigation Dialog -->
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Mobile navigation">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <strong style="font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;">Navigation</strong>
+      <button type="button" class="dialog-close" id="btn-close-mobile-nav" aria-label="Close navigation menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mobile-nav-list">
+      <a href="#transformation" class="mob-nav-link">Transformation</a>
+      <a href="#craft" class="mob-nav-link">Materiality</a>
+      <a href="#services" class="mob-nav-link">Services &amp; Guide</a>
+      <a href="#process" class="mob-nav-link">Process</a>
+      <a href="#reviews" class="mob-nav-link">Reviews</a>
+      <a href="tel:1300999999" style="background:var(--pill-warm);color:#5E4825;">Call 1300 999 999</a>
+    </div>
+  </dialog>
+
+  <script id="atelier-tradie-data">
+    window.ATELIER_CONFIG = {
+      businessName: 'Alder & Stone Landscapes',
+      monogram: 'A',
+      suburb: 'Brisbane & Surrounds',
+      state: 'QLD',
+      displayPhone: '1300 999 999',
+      smsPhone: '1300999999',
+      licenceNo: 'QBCC #1508429',
+      palette: '03'
+    };
+
+    window.TRADIE_SERVICES_DATA = [
+      {
+        id: 'poolside',
+        label: 'Poolside & Stone',
+        items: [
+          {
+            title: 'Poolside Travertine Surrounds',
+            price: 'From $18,500 AUD',
+            duration: '2–3 Weeks',
+            desc: 'Slip-rated honed travertine or limestone coping, precision wet-bed paving, concealed strip drainage, and pool-fence compliant glazing integration.'
+          },
+          {
+            title: 'Architectural Crazy Paving & Steps',
+            price: 'From $12,000 AUD',
+            duration: '1–2 Weeks',
+            desc: 'Hand-dressed organic stone crazy paving for courtyards, side passages, and floating entry steppers laid over reinforced concrete slabs.'
+          },
+          {
+            title: 'Sunken Sandstone Firepit Lounge',
+            price: 'From $16,500 AUD',
+            duration: '2 Weeks',
+            desc: 'Curved masonry or sandstone bench seating with drainage-engineered hearth pit, warm LED under-lip lighting, and custom weather-resistant upholstery.'
+          },
+          {
+            title: 'Structural Retaining & Render Walls',
+            price: 'From $14,000 AUD',
+            duration: '2 Weeks',
+            desc: 'Engineered core-filled blockwork, limewash render finishes, or natural dry-stack stone walls designed for sloping Australian blocks.'
+          }
+        ]
+      },
+      {
+        id: 'timber',
+        label: 'Decks & Pergolas',
+        items: [
+          {
+            title: 'Spotted Gum Architectural Pergola',
+            price: 'From $14,500 AUD',
+            duration: '1–2 Weeks',
+            desc: 'Custom Class 1 Australian hardwood pergola with concealed stainless fixings, slatted sun-filtering battens, and integrated outdoor drapery tracks.'
+          },
+          {
+            title: 'Hardwood Entertaining Deck',
+            price: 'From $11,500 AUD',
+            duration: '1–2 Weeks',
+            desc: 'Precision-spaced Spotted Gum or Blackbutt decking over treated sub-framing, complete with picture-frame borders and flush step lighting.'
+          },
+          {
+            title: 'Outdoor Kitchen & Brass Shower Zone',
+            price: 'From $19,000 AUD',
+            duration: '2–3 Weeks',
+            desc: 'Built-in stone benchtops, hardwood cabinetry, integrated BBQ framing, and solid antique-brass coastal outdoor showers.'
+          },
+          {
+            title: 'Privacy Screens & Slat Fencing',
+            price: 'From $7,500 AUD',
+            duration: '3–5 Days',
+            desc: 'Architectural vertical batten boundary screening and custom entry gates that frame greenery while creating complete backyard privacy.'
+          }
+        ]
+      },
+      {
+        id: 'botanical',
+        label: 'Botanical Gardens',
+        items: [
+          {
+            title: 'Mediterranean & Native Softscaping',
+            price: 'From $9,500 AUD',
+            duration: '1 Week',
+            desc: 'Curated mature olive trees, silver eucalyptus, Westringia, rosemary, and layered ornamental grasses suited to Queensland sun and soil.'
+          },
+          {
+            title: 'Smart Irrigation & Soil Conditioning',
+            price: 'From $4,800 AUD',
+            duration: '2–3 Days',
+            desc: 'App-controlled multi-zone subsurface drip irrigation, organic compost blending, and river-pebble or aged bark mulching.'
+          },
+          {
+            title: '12V Architectural Garden Lighting',
+            price: 'From $4,200 AUD',
+            duration: '2 Days',
+            desc: 'Solid antique brass uplights for feature trees, recessed step wash lights, and dusk-to-dawn automated timers.'
+          },
+          {
+            title: 'Front Entry & Street Appeal Makeover',
+            price: 'From $13,500 AUD',
+            duration: '1–2 Weeks',
+            desc: 'Welcoming stone entry paths, architectural letterbox monolith, evergreen hedging, and warm facade lighting.'
+          }
+        ]
+      },
+      {
+        id: 'turnkey',
+        label: 'Complete Design & Build',
+        items: [
+          {
+            title: 'Full Backyard Sanctuary Transformation',
+            price: 'From $48,000 AUD',
+            duration: '4–6 Weeks',
+            desc: 'End-to-end excavation, structural stonework, pergola, planting, irrigation, and lighting delivered under one fixed-price contract.'
+          },
+          {
+            title: 'Resort Poolside & Alfresco Masterplan',
+            price: 'From $75,000 AUD',
+            duration: '6–8 Weeks',
+            desc: 'Seamless architectural integration around new or existing pools—uniting travertine terraces, pavilion dining, outdoor kitchen, and lush screening.'
+          }
+        ]
+      }
+    ];
+  </script>
+
+  <script>
+    (function () {
+      // 1. Dynamic year
+      const yr = document.getElementById('copyright-year');
+      if (yr) yr.textContent = String(new Date().getFullYear());
+
+      // 2. Interactive Services Tabs
+      const tabsEl = document.getElementById('service-tabs');
+      const gridEl = document.getElementById('services-grid');
+      const cats = Array.isArray(window.TRADIE_SERVICES_DATA) ? window.TRADIE_SERVICES_DATA : [];
+      let activeCatId = cats[0] ? cats[0].id : '';
+
+      function renderServices() {
+        if (!tabsEl || !gridEl || !cats.length) return;
+        tabsEl.innerHTML = cats.map((cat) => `
+          <button type="button" class="tab-btn" role="tab" aria-selected="${cat.id === activeCatId ? 'true' : 'false'}" data-cat="${cat.id}">
+            ${cat.label}
+          </button>
+        `).join('');
+
+        const current = cats.find((c) => c.id === activeCatId) || cats[0];
+        gridEl.innerHTML = current.items.map((item) => `
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <h3>${item.title}</h3>
+                <span class="service-price">${item.price}</span>
+              </div>
+              <p class="service-desc" style="margin-top:10px;">${item.desc}</p>
+            </div>
+            <div class="service-footer">
+              <span>Typical build: ${item.duration}</span>
+              <button type="button" class="service-enquire" data-scope="${item.title.replace(/"/g, '&quot;')}">
+                <span>Enquire About Scope</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        tabsEl.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCatId = btn.getAttribute('data-cat') || activeCatId;
+            renderServices();
+          });
+        });
+
+        gridEl.querySelectorAll('.service-enquire').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openQuoteDialog(btn.getAttribute('data-scope') || '');
+          });
+        });
+      }
+      renderServices();
+
+      // 3. Before / After Interactive Slider (Mouse, Touch & Keyboard)
+      const baStage = document.getElementById('ba-stage');
+      const baAfter = document.getElementById('ba-after-layer');
+      const baDivider = document.getElementById('ba-divider');
+      const baHandle = document.getElementById('ba-handle');
+      let baPct = 48;
+      let dragging = false;
+
+      function setBaPosition(pct) {
+        baPct = Math.max(8, Math.min(92, pct));
+        if (baAfter) baAfter.style.clipPath = `inset(0 0 0 ${baPct}%)`;
+        if (baDivider) baDivider.style.left = `${baPct}%`;
+        if (baHandle) baHandle.style.left = `${baPct}%`;
+        if (baStage) baStage.setAttribute('aria-valuenow', String(Math.round(baPct)));
+      }
+      function updateFromClientX(clientX) {
+        if (!baStage) return;
+        const rect = baStage.getBoundingClientRect();
+        if (!rect.width) return;
+        setBaPosition(((clientX - rect.left) / rect.width) * 100);
+      }
+      if (baStage) {
+        baStage.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          baStage.setPointerCapture(e.pointerId);
+          updateFromClientX(e.clientX);
+        });
+        baStage.addEventListener('pointermove', (e) => {
+          if (dragging) updateFromClientX(e.clientX);
+        });
+        baStage.addEventListener('pointerup', () => { dragging = false; });
+        baStage.addEventListener('pointercancel', () => { dragging = false; });
+        baStage.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); setBaPosition(baPct - 4); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); setBaPosition(baPct + 4); }
+        });
+      }
+
+      // 4. Native Light-Dismiss Dialogs + Safari Fallback (Modern Web Guidance)
+      function attachSafariLightDismiss(dialogEl) {
+        if (!dialogEl || ('closedBy' in HTMLDialogElement.prototype)) return;
+        dialogEl.addEventListener('click', (event) => {
+          if (event.target !== dialogEl) return;
+          const rect = dialogEl.getBoundingClientRect();
+          const inside = (
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width
+          );
+          if (!inside) dialogEl.close();
+        });
+      }
+
+      const quoteDialog = document.getElementById('quote-dialog');
+      const quoteForm = document.getElementById('quote-form');
+      const quoteScopeInput = document.getElementById('q-scope');
+      const quoteSuccess = document.getElementById('quote-success');
+      const btnCloseQuote = document.getElementById('btn-close-quote');
+
+      attachSafariLightDismiss(quoteDialog);
+
+      function openQuoteDialog(prefillScope) {
+        if (!quoteDialog) return;
+        if (quoteSuccess) quoteSuccess.classList.remove('visible');
+        if (quoteScopeInput && prefillScope) quoteScopeInput.value = prefillScope;
+        quoteDialog.showModal();
+      }
+
+      document.querySelectorAll('[data-open-booking]').forEach((btn) => {
+        btn.addEventListener('click', () => openQuoteDialog(''));
+      });
+      if (btnCloseQuote && quoteDialog) {
+        btnCloseQuote.addEventListener('click', () => quoteDialog.close());
+      }
+      if (quoteForm && quoteSuccess) {
+        quoteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (document.getElementById('q-name')?.value || '').trim();
+          const suburb = (document.getElementById('q-suburb')?.value || '').trim();
+          const budget = (document.getElementById('q-budget')?.value || '').trim();
+          quoteSuccess.innerHTML = `<strong>Thank you, ${name.replace(/</g, '&lt;')}.</strong> Your consultation request for <strong>${suburb.replace(/</g, '&lt;')}</strong> (${budget.replace(/</g, '&lt;')}) has been received. Our lead landscaper will call you within one business day to confirm your on-site walkthrough.`;
+          quoteSuccess.classList.add('visible');
+          quoteForm.reset();
+        });
+      }
+
+      // Mobile Navigation Dialog
+      const mobDialog = document.getElementById('mobile-nav-dialog');
+      const btnMobMenu = document.getElementById('btn-mobile-menu');
+      const btnCloseMob = document.getElementById('btn-close-mobile-nav');
+      attachSafariLightDismiss(mobDialog);
+      if (btnMobMenu && mobDialog) {
+        btnMobMenu.addEventListener('click', () => mobDialog.showModal());
+      }
+      if (btnCloseMob && mobDialog) {
+        btnCloseMob.addEventListener('click', () => mobDialog.close());
+      }
+      document.querySelectorAll('.mob-nav-link').forEach((link) => {
+        link.addEventListener('click', () => { if (mobDialog && mobDialog.open) mobDialog.close(); });
+      });
+
+      // 5. Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>

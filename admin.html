@@ -736,7 +736,8 @@
                 <option value="nails-04">Nails • 04 Espresso Cashmere (Tự dựng ngay)</option>
                 <option value="nails-05">Nails • 05 Coastal Pearl (Tự dựng ngay)</option>
               </optgroup>
-              <optgroup label="🔧 Ngành Tradie (Xây Dựng, Điện, Nước, B2B)">
+              <optgroup label="🔧 Ngành Tradie (Xây Dựng, Cảnh Quan, Điện, Nước, B2B)">
+                <option value="tradie-craft-landscaping">🌿 Tradie • 04 Craft Landscaping &amp; Outdoor (Sơn Dầu Atelier)</option>
                 <option value="tradie-emergency">🚨 Tradie • 01 Thợ Nước / Điện 24/7 (Tự dựng ngay)</option>
                 <option value="tradie-luxury">🏡 Tradie • 02 Luxury Custom Builder (Tự dựng ngay)</option>
                 <option value="tradie-b2b">🏗️ Tradie • 03 Nhà Thầu B2B / Tiling (Tự dựng ngay)</option>
@@ -1575,6 +1576,7 @@
             <select id="atelier-template-type"
               class="w-full atelier-input rounded-xl px-3 py-2.5 text-xs font-bold text-[#96432b] mb-3">
               <option value="nails-atelier">💅 Nails Atelier (Sơn Dầu & Ánh Kim)</option>
+              <option value="tradie-craft-landscaping">🌿 Tradie Craft: Landscaping &amp; Outdoor (Sơn Dầu Atelier)</option>
               <option value="tradie-emergency">🚨 Tradie: Thợ Nước/Điện (Khẩn Cấp)</option>
               <option value="tradie-luxury">🏡 Tradie: Builder (Luxury/Thẩm Mỹ)</option>
               <option value="tradie-b2b">🏗️ Tradie: Nhà Thầu B2B (Kỹ Thuật)</option>
@@ -2707,7 +2709,8 @@
         const tradieTemplates = [
           { id: 'tradie-emergency', name: '🚨 01 Thợ Nước/Điện 24/7', dot: '#EF4444' },
           { id: 'tradie-luxury', name: '🏡 02 Luxury Builder', dot: '#D4AF37' },
-          { id: 'tradie-b2b', name: '🏗️ 03 Nhà Thầu B2B', dot: '#1EA33A' }
+          { id: 'tradie-b2b', name: '🏗️ 03 Nhà Thầu B2B', dot: '#1EA33A' },
+          { id: 'tradie-craft-landscaping', name: '🌿 04 Craft Landscaping', dot: '#466052' }
         ];
 
         return `
@@ -2771,6 +2774,8 @@
               <a href="/templates/tradie-master/2-luxury-builder.html" target="_blank" class="text-[11px] font-bold text-[#96432b] hover:underline">Xem mẫu 02 ↗</a>
               <span class="text-stone-300">•</span>
               <a href="/templates/tradie-master/3-b2b-contractor.html" target="_blank" class="text-[11px] font-bold text-[#96432b] hover:underline">Xem mẫu 03 ↗</a>
+              <span class="text-stone-300">•</span>
+              <a href="/templates/tradie-master/4-craft-landscaping.html" target="_blank" class="text-[11px] font-bold text-emerald-800 hover:underline">Xem mẫu 04 (Craft) ↗</a>
             </div>
           </div>
         `;
@@ -5151,7 +5156,8 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
         const templatePaths = {
           'tradie-emergency': '1-emergency-plumber',
           'tradie-luxury': '2-luxury-builder',
-          'tradie-b2b': '3-b2b-contractor'
+          'tradie-b2b': '3-b2b-contractor',
+          'tradie-craft-landscaping': '4-craft-landscaping'
         };
         const tplSlug = templatePaths[tradieKey] || '1-emergency-plumber';
         let tplRes = await fetch(`/templates/tradie-master/${tplSlug}`, { cache: 'no-cache', redirect: 'follow' }).catch(() => null);
@@ -5172,7 +5178,7 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
 
         html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeBiz} | Official Website</title>`);
         html = html.replace(/<span class="brand-monogram">A<\/span>/g, `<span class="brand-monogram">${initial}</span>`);
-        html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS/g, safeBiz);
+        html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS|Alder &amp; Stone Landscapes|Alder & Stone Landscapes/g, safeBiz);
         html = html.replace(/1300 999 999|1800 123 456/g, dPhone);
         html = html.replace(/tel:1300999999|tel:1800123456/g, `tel:${sPhone}`);
         if (shortLoc) {
@@ -7306,7 +7312,8 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
             const tplPreviewMap = {
               'tradie-emergency': '/templates/tradie-master/1-emergency-plumber.html',
               'tradie-luxury': '/templates/tradie-master/2-luxury-builder.html',
-              'tradie-b2b': '/templates/tradie-master/3-b2b-contractor.html'
+              'tradie-b2b': '/templates/tradie-master/3-b2b-contractor.html',
+              'tradie-craft-landscaping': '/templates/tradie-master/4-craft-landscaping.html'
             };
             if (previewBtn && tplPreviewMap[val]) {
               previewBtn.href = tplPreviewMap[val];

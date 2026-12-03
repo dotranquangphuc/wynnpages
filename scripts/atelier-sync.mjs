@@ -23,7 +23,8 @@ const PUBLIC_TEMPLATE_COPY = path.join(ROOT_DIR, 'templates', 'nails-atelier.htm
 const TRADIE_TEMPLATES = {
   'tradie-emergency': path.join(ROOT_DIR, 'templates', 'tradie-master', '1-emergency-plumber.html'),
   'tradie-luxury': path.join(ROOT_DIR, 'templates', 'tradie-master', '2-luxury-builder.html'),
-  'tradie-b2b': path.join(ROOT_DIR, 'templates', 'tradie-master', '3-b2b-contractor.html')
+  'tradie-b2b': path.join(ROOT_DIR, 'templates', 'tradie-master', '3-b2b-contractor.html'),
+  'tradie-craft-landscaping': path.join(ROOT_DIR, 'templates', 'tradie-master', '4-craft-landscaping.html')
 };
 
 const STUDIO_ORIGIN = process.env.WYNN_ORIGIN || 'https://wynnpages.com.au';
@@ -372,7 +373,8 @@ function resolveClientTemplateKey(slug, client, flagTemplate) {
   const searchCtx = `${slug || ''} ${(client && client.businessName) || ''} ${(client && client.name) || ''} ${(client && client.industry) || ''}`;
   const isTradie = /(water|plumb|drain|gas|elec|build|construct|tile|tiling|roof|carpenter|concret|tradie|hvac|paint|solar|fenc|landscap|tool|hardware|civil|commercial)/i.test(searchCtx);
   if (!isTradie) return 'nails-atelier';
-  if (/(build|architect|renov|luxury|home|interior|landscap|carpenter)/i.test(searchCtx)) return 'tradie-luxury';
+  if (/(landscap|garden|outdoor|pool|pergola|decking|paving|turf|horticult)/i.test(searchCtx)) return 'tradie-craft-landscaping';
+  if (/(build|architect|renov|luxury|home|interior|carpenter)/i.test(searchCtx)) return 'tradie-luxury';
   if (/(tile|tiling|commercial|civil|concret|steel|screed|waterproof|b2b|tool|hardware)/i.test(searchCtx)) return 'tradie-b2b';
   return 'tradie-emergency';
 }
@@ -386,7 +388,7 @@ function hydrateTradieMasterHtml(templateHtml, client, slug) {
   let html = templateHtml;
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeBiz} | Official Website</title>`);
   html = html.replace(/<span class="brand-monogram">A<\/span>/g, `<span class="brand-monogram">${initial}</span>`);
-  html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS/g, safeBiz);
+  html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS|Alder &amp; Stone Landscapes|Alder & Stone Landscapes/g, safeBiz);
   html = html.replace(/1300 999 999|1800 123 456/g, dPhone);
   html = html.replace(/tel:1300999999|tel:1800123456/g, `tel:${sPhone}`);
   return html;
