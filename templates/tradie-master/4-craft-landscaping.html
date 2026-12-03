@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Alder &amp; Stone Landscapes | Bespoke Structural Landscaping &amp; Outdoor Living</title>
-  <meta name="description" content="Architectural Australian structural landscaping, poolside travertine sanctuaries, Spotted Gum decks &amp; pergolas, and native botanical gardens. Licensed, insured, fixed-price contracts.">
+  <title>Alder &amp; Stone Landscapes | Architectural Landscaping &amp; Outdoor Living</title>
+  <meta name="description" content="Bespoke Australian architectural landscaping, poolside travertine sanctuaries, Spotted Gum pergolas, outdoor kitchens, and native botanical gardens. Licensed, insured, fixed-price contracts.">
   <meta name="theme-color" content="#F4F5F0">
+  <link rel="icon" type="image/png" href="https://wynnpages.com.au/favicon-light.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --canvas: #F4F5F0;
-      --canvas-warm: #EDEFE7;
+      --canvas-deep: #EAECE4;
       --card-glass: rgba(252, 253, 250, 0.88);
       --card-solid: #FCFDF9;
-      --ink: #1E2621;
-      --ink-muted: #55645B;
+      --ink: #1C241F;
+      --ink-muted: #526158;
       --ink-soft: #75847B;
-      --accent: #466052;
-      --accent-deep: #31463B;
+      --accent: #3F594B;
+      --accent-deep: #293D33;
       --brass: #B59461;
-      --brass-light: #D6B984;
+      --brass-light: #DFC698;
+      --brass-dark: #7E6236;
       --pill-tint: #DCE6DF;
       --pill-warm: #EFE9DC;
-      --border-hairline: rgba(30, 38, 33, 0.10);
-      --border-pearl: rgba(255, 255, 255, 0.92);
-      --shadow-soft: 0 24px 60px -18px rgba(30, 38, 33, 0.12), 0 4px 16px rgba(30, 38, 33, 0.05);
-      --shadow-card: 0 18px 44px -16px rgba(30, 38, 33, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --border-hairline: rgba(28, 36, 31, 0.10);
+      --border-brass: rgba(181, 148, 97, 0.34);
+      --border-pearl: rgba(255, 255, 255, 0.94);
+      --shadow-soft: 0 28px 68px -22px rgba(24, 34, 29, 0.15), 0 6px 18px rgba(24, 34, 29, 0.05);
+      --shadow-card: 0 18px 44px -18px rgba(24, 34, 29, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.94);
       --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -44,17 +47,29 @@
       position: relative;
     }
 
+    /* Scroll reading hairline in antique brass */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brass-dark) 0%, var(--brass) 55%, var(--brass-light) 100%);
+      z-index: 100;
+      pointer-events: none;
+    }
+
     /* Tactile cotton-rag paper grain overlay */
     .bg-paper-grain {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.42;
+      opacity: 0.44;
       background-image:
-        radial-gradient(rgba(70, 96, 82, 0.055) 1px, transparent 0),
-        radial-gradient(rgba(181, 148, 97, 0.05) 1px, transparent 0);
-      background-size: 26px 26px, 42px 42px;
+        radial-gradient(rgba(63, 89, 75, 0.055) 1px, transparent 0),
+        radial-gradient(rgba(181, 148, 97, 0.055) 1px, transparent 0);
+      background-size: 26px 26px, 44px 44px;
       background-position: 0 0, 13px 13px;
     }
 
@@ -63,15 +78,15 @@
       border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
-      filter: blur(110px);
+      filter: blur(120px);
     }
     .ambient-wash-1 {
-      top: -160px; right: -120px; width: 520px; height: 520px;
-      background: radial-gradient(circle, rgba(181, 148, 97, 0.16) 0%, transparent 72%);
+      top: -170px; right: -130px; width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(181, 148, 97, 0.17) 0%, transparent 72%);
     }
     .ambient-wash-2 {
-      bottom: -180px; left: -140px; width: 560px; height: 560px;
-      background: radial-gradient(circle, rgba(70, 96, 82, 0.14) 0%, transparent 72%);
+      bottom: -190px; left: -150px; width: 580px; height: 580px;
+      background: radial-gradient(circle, rgba(63, 89, 75, 0.14) 0%, transparent 72%);
     }
 
     main, header, footer { position: relative; z-index: 1; }
@@ -80,7 +95,7 @@
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 24px;
     }
 
     /* Editorial Typography */
@@ -96,6 +111,20 @@
       font-weight: 600;
     }
 
+    .brass-rule {
+      display: block;
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--brass), transparent);
+      margin: 14px 0 0;
+    }
+    .brass-rule.centered {
+      margin-left: auto;
+      margin-right: auto;
+      background: linear-gradient(90deg, transparent, var(--brass), transparent);
+      width: 96px;
+    }
+
     .eyebrow-pill {
       display: inline-flex;
       align-items: center;
@@ -103,18 +132,18 @@
       padding: 6px 14px;
       border-radius: 9999px;
       background: var(--pill-tint);
-      border: 1px solid rgba(70, 96, 82, 0.22);
+      border: 1px solid rgba(63, 89, 75, 0.22);
       color: var(--accent-deep);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       line-height: 1.25;
     }
     .eyebrow-pill.warm {
       background: var(--pill-warm);
-      border-color: rgba(181, 148, 97, 0.34);
-      color: #6B532C;
+      border-color: var(--border-brass);
+      color: var(--brass-dark);
     }
 
     /* Buttons: Shimmer & Apple Spring */
@@ -126,13 +155,13 @@
       padding: 14px 26px;
       border-radius: 9999px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.015em;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.32s var(--ease-apple), box-shadow 0.32s var(--ease-apple), background-color 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.34s var(--ease-apple), box-shadow 0.34s var(--ease-apple), background-color 0.25s ease, border-color 0.25s ease;
       white-space: nowrap;
     }
     .btn-primary {
@@ -140,8 +169,8 @@
       overflow: hidden;
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
       color: #F9FAF7;
-      border-color: rgba(214, 185, 132, 0.35);
-      box-shadow: 0 14px 32px -10px rgba(49, 70, 59, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      border-color: rgba(223, 198, 152, 0.38);
+      box-shadow: 0 16px 34px -12px rgba(41, 61, 51, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
     .btn-primary::after {
       content: '';
@@ -153,9 +182,7 @@
       pointer-events: none;
     }
     @media (prefers-reduced-motion: no-preference) {
-      .btn-primary::after {
-        animation: atelier-sheen 5.2s ease-in-out infinite;
-      }
+      .btn-primary::after { animation: atelier-sheen 5.4s ease-in-out infinite; }
       .btn-primary:hover { transform: translateY(-2px) scale(1.015); }
       .btn-secondary:hover { transform: translateY(-2px); }
     }
@@ -166,18 +193,18 @@
       92%, 100% { left: 165%; opacity: 0; }
     }
     .btn-primary:hover {
-      box-shadow: 0 18px 38px -10px rgba(49, 70, 59, 0.56), 0 0 0 1px rgba(181, 148, 97, 0.45);
+      box-shadow: 0 20px 40px -10px rgba(41, 61, 51, 0.6), 0 0 0 1px rgba(181, 148, 97, 0.5);
     }
     .btn-secondary {
       background: var(--card-glass);
       color: var(--ink);
-      border-color: rgba(30, 38, 33, 0.14);
-      box-shadow: 0 8px 20px -10px rgba(30, 38, 33, 0.12), inset 0 1px 0 var(--border-pearl);
+      border-color: rgba(28, 36, 31, 0.14);
+      box-shadow: 0 8px 20px -10px rgba(28, 36, 31, 0.12), inset 0 1px 0 var(--border-pearl);
       backdrop-filter: blur(12px);
     }
     .btn-secondary:hover {
       background: #FFFFFF;
-      border-color: rgba(70, 96, 82, 0.35);
+      border-color: var(--border-brass);
     }
 
     /* Sticky Glass Pill Header */
@@ -194,14 +221,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 10px 14px 10px 16px;
+      gap: 14px;
+      padding: 9px 14px 9px 14px;
       border-radius: 9999px;
-      background: rgba(252, 253, 250, 0.86);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: rgba(252, 253, 250, 0.88);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
       border: 1px solid var(--border-pearl);
-      box-shadow: 0 16px 40px -16px rgba(30, 38, 33, 0.14), 0 1px 3px rgba(30, 38, 33, 0.06);
+      box-shadow: 0 16px 42px -16px rgba(24, 34, 29, 0.15), 0 1px 3px rgba(24, 34, 29, 0.06);
     }
     .brand-link {
       display: inline-flex;
@@ -215,7 +242,7 @@
       width: 40px;
       height: 40px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 30% 28%, #D9BF8E 0%, #B59461 55%, #84683B 100%);
+      background: radial-gradient(circle at 30% 28%, #E2C99A 0%, #B59461 58%, #7E6236 100%);
       color: #FCFDF9;
       display: inline-flex;
       align-items: center;
@@ -225,8 +252,8 @@
       font-weight: 700;
       font-size: 20px;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px -4px rgba(132, 104, 59, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 6px 16px -4px rgba(126, 98, 54, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.65);
     }
     .brand-meta { min-width: 0; }
     #nav-salon-name {
@@ -234,7 +261,7 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 21px;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.08;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
@@ -242,9 +269,9 @@
     }
     #nav-salon-sub {
       display: block;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -254,11 +281,11 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
     }
     .nav-links a {
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-muted);
       transition: color 0.2s ease;
@@ -277,8 +304,8 @@
       padding: 9px 14px;
       border-radius: 9999px;
       background: var(--pill-warm);
-      border: 1px solid rgba(181, 148, 97, 0.32);
-      color: #5E4825;
+      border: 1px solid var(--border-brass);
+      color: var(--brass-dark);
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 700;
@@ -287,12 +314,12 @@
     .nav-phone-pill:hover { background: #E7DFCE; }
     .btn-nav-cta {
       padding: 10px 18px;
-      font-size: 13px;
+      font-size: 12.5px;
     }
     #btn-mobile-menu {
       display: none;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 9999px;
       border: 1px solid var(--border-hairline);
       background: #FFFFFF;
@@ -305,12 +332,12 @@
 
     /* Hero Section */
     .hero-section {
-      padding: 46px 0 64px;
+      padding: 44px 0 64px;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
       align-items: center;
     }
     .hero-copy {
@@ -320,15 +347,15 @@
       gap: 20px;
     }
     .hero-title {
-      font-size: clamp(44px, 5.4vw, 68px);
-      line-height: 1.03;
-      max-width: 14ch;
+      font-size: clamp(44px, 5.5vw, 70px);
+      line-height: 1.02;
+      max-width: 13.5ch;
     }
     .hero-subtitle {
-      font-size: 16.5px;
-      line-height: 1.72;
+      font-size: 16px;
+      line-height: 1.75;
       color: var(--ink-muted);
-      max-width: 52ch;
+      max-width: 51ch;
     }
     .hero-cta-row {
       display: flex;
@@ -341,7 +368,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       padding-top: 4px;
       font-size: 13px;
       color: var(--ink-muted);
@@ -357,7 +384,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       width: 100%;
-      margin-top: 8px;
+      margin-top: 6px;
       padding-top: 20px;
       border-top: 1px solid var(--border-hairline);
     }
@@ -376,42 +403,178 @@
       color: var(--ink-muted);
     }
 
-    /* Hero Arch Art Frame */
+    /* Hero Arch Art Frame + Embossed Brass Seal */
     .hero-art-wrap {
       position: relative;
       max-width: 510px;
       width: 100%;
       margin-left: auto;
     }
+    .hero-seal-badge {
+      position: absolute;
+      top: 18px;
+      right: -12px;
+      z-index: 5;
+      width: 92px;
+      height: 92px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 28%, #FAF6EC 0%, #EFE6D1 100%);
+      border: 1px solid var(--brass);
+      box-shadow: 0 14px 32px -10px rgba(41, 61, 51, 0.25), inset 0 0 0 4px rgba(181, 148, 97, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      color: var(--brass-dark);
+    }
+    .hero-seal-badge strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1;
+      color: var(--accent-deep);
+    }
+    .hero-seal-badge span {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
     .hero-arch-frame {
       position: relative;
       border-radius: 260px 260px 32px 32px;
       overflow: hidden;
-      background: #EAECE4;
+      background: var(--canvas-deep);
       border: 1.5px solid var(--border-pearl);
-      box-shadow: var(--shadow-soft);
-      aspect-ratio: 3 / 4;
+      box-shadow: var(--shadow-soft), 0 0 0 1px rgba(181, 148, 97, 0.22);
+      aspect-ratio: 1045 / 1400;
       isolation: isolate;
       -webkit-mask-image: -webkit-radial-gradient(white, black);
     }
-    .hero-arch-frame img {
+    .hero-living-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: center 55%;
+      will-change: transform;
+    }
+    .hero-living-stage img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+    .hero-living-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    /* Static fallback when reduced motion is preferred */
+    .hero-living-svg { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-living-svg { display: block; }
+      .hero-living-stage {
+        animation: hero-canvas-breathe 18s ease-in-out infinite;
+      }
+      @keyframes hero-canvas-breathe {
+        0%, 100% { transform: scale(1.01) translate3d(0, 0, 0); }
+        50% { transform: scale(1.038) translate3d(0, -3px, 0); }
+      }
+      .wf-streak {
+        stroke-dasharray: 16 14;
+        animation: wf-cascade 1.55s linear infinite;
+      }
+      .wf-streak-slow {
+        stroke-dasharray: 22 18;
+        animation: wf-cascade 2.15s linear infinite;
+      }
+      .wf-streak-fast {
+        stroke-dasharray: 11 11;
+        animation: wf-cascade 1.15s linear infinite;
+      }
+      @keyframes wf-cascade {
+        from { stroke-dashoffset: 40; }
+        to { stroke-dashoffset: 0; }
+      }
+      .wf-foam-pulse {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: wf-foam 2.6s ease-in-out infinite;
+      }
+      @keyframes wf-foam {
+        0%, 100% { transform: scale(0.96, 0.92); opacity: 0.62; }
+        50% { transform: scale(1.06, 1.08); opacity: 0.92; }
+      }
+      .wf-mist {
+        animation: wf-mist-rise 2.8s ease-out infinite;
+      }
+      .wf-mist-2 { animation-delay: -0.9s; animation-duration: 3.2s; }
+      .wf-mist-3 { animation-delay: -1.8s; animation-duration: 2.5s; }
+      .wf-mist-4 { animation-delay: -0.4s; animation-duration: 3.5s; }
+      @keyframes wf-mist-rise {
+        0% { transform: translate3d(0, 2px, 0) scale(0.7); opacity: 0; }
+        28% { opacity: 0.72; }
+        100% { transform: translate3d(3px, -16px, 0) scale(1.55); opacity: 0; }
+      }
+      .pond-ripple-ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pond-ripple-expand 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+      .pond-ripple-2 { animation-delay: -1.6s; }
+      .pond-ripple-3 { animation-delay: -3.2s; }
+      @keyframes pond-ripple-expand {
+        0% { transform: scale(0.28); opacity: 0; }
+        18% { opacity: 0.52; }
+        75% { opacity: 0.18; }
+        100% { transform: scale(1.12); opacity: 0; }
+      }
+      .water-caustic {
+        animation: caustic-shimmer 5.2s ease-in-out infinite;
+      }
+      .water-caustic-2 { animation-delay: -2.4s; animation-duration: 6.4s; }
+      @keyframes caustic-shimmer {
+        0%, 100% { opacity: 0.16; transform: translate3d(0, 0, 0); }
+        50% { opacity: 0.44; transform: translate3d(4px, -1.5px, 0); }
+      }
+      .koi-tail {
+        transform-box: fill-box;
+        transform-origin: 100% 50%;
+        animation: koi-tail-sway 1.15s ease-in-out infinite;
+      }
+      .koi-tail-slow {
+        transform-box: fill-box;
+        transform-origin: 100% 50%;
+        animation: koi-tail-sway 1.45s ease-in-out -0.4s infinite;
+      }
+      @keyframes koi-tail-sway {
+        0%, 100% { transform: rotate(-11deg); }
+        50% { transform: rotate(11deg); }
+      }
+    }
     .hero-float-caption {
       position: absolute;
+      z-index: 4;
       left: 18px;
       right: 18px;
       bottom: 18px;
       padding: 14px 18px;
       border-radius: 20px;
-      background: rgba(252, 253, 250, 0.90);
+      background: rgba(252, 253, 250, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-pearl);
-      box-shadow: 0 14px 32px -10px rgba(30, 38, 33, 0.22);
+      box-shadow: 0 14px 34px -10px rgba(24, 34, 29, 0.24);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -419,16 +582,16 @@
     }
     .hero-float-caption small {
       display: block;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 2px;
     }
     .hero-float-caption p {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 20px;
+      font-size: 20.5px;
       font-style: italic;
       font-weight: 600;
       line-height: 1.15;
@@ -439,8 +602,8 @@
       height: 38px;
       border-radius: 9999px;
       background: var(--pill-warm);
-      border: 1px solid rgba(181, 148, 97, 0.45);
-      color: #6B532C;
+      border: 1px solid var(--border-brass);
+      color: var(--brass-dark);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -450,7 +613,7 @@
 
     /* Credentials Ribbon */
     .credentials-strip {
-      padding: 20px 0 56px;
+      padding: 16px 0 56px;
     }
     .credentials-grid {
       display: grid;
@@ -493,11 +656,11 @@
 
     /* Section Header */
     .section-block {
-      padding: 68px 0;
+      padding: 72px 0;
     }
     .section-head {
-      max-width: 680px;
-      margin-bottom: 36px;
+      max-width: 700px;
+      margin-bottom: 38px;
     }
     .section-head.centered {
       margin-left: auto;
@@ -505,15 +668,104 @@
       text-align: center;
     }
     .section-title {
-      font-size: clamp(34px, 4.2vw, 52px);
-      line-height: 1.08;
+      font-size: clamp(34px, 4.3vw, 54px);
+      line-height: 1.06;
       margin-top: 14px;
     }
     .section-desc {
       margin-top: 12px;
       font-size: 15.5px;
       color: var(--ink-muted);
-      line-height: 1.7;
+      line-height: 1.72;
+    }
+
+    /* Signature Portfolio Lookbook (Selected Works) */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .portfolio-card {
+      background: var(--card-glass);
+      border: 1px solid var(--border-pearl);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple), border-color 0.25s ease;
+    }
+    .portfolio-card:hover {
+      border-color: var(--border-brass);
+      box-shadow: var(--shadow-soft);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .portfolio-card:hover { transform: translateY(-4px); }
+      .portfolio-card:hover .portfolio-img-wrap img { transform: scale(1.045); }
+    }
+    .portfolio-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--canvas-deep);
+    }
+    .portfolio-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s var(--ease-apple);
+    }
+    .portfolio-index {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: rgba(252, 253, 250, 0.90);
+      backdrop-filter: blur(10px);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent-deep);
+      border: 1px solid var(--border-pearl);
+    }
+    .portfolio-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .portfolio-loc {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+    }
+    .portfolio-body h3 {
+      font-size: 26px;
+      line-height: 1.12;
+    }
+    .portfolio-body p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+    .portfolio-meta-row {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-deep);
     }
 
     /* Interactive Before / After Transformation */
@@ -530,7 +782,7 @@
       aspect-ratio: 16 / 10;
       border-radius: 22px;
       overflow: hidden;
-      background: #E5E7DE;
+      background: var(--canvas-deep);
       user-select: none;
       touch-action: pan-y;
       cursor: ew-resize;
@@ -554,8 +806,8 @@
       bottom: 0;
       left: 48%;
       width: 2px;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 0 18px rgba(30, 38, 33, 0.35);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 18px rgba(24, 34, 29, 0.35);
       transform: translateX(-50%);
       pointer-events: none;
     }
@@ -564,16 +816,16 @@
       top: 50%;
       left: 48%;
       transform: translate(-50%, -50%);
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 9999px;
-      background: rgba(252, 253, 250, 0.95);
+      background: rgba(252, 253, 250, 0.96);
       border: 1.5px solid var(--brass);
       color: var(--accent-deep);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 28px rgba(30, 38, 33, 0.25);
+      box-shadow: 0 12px 28px rgba(24, 34, 29, 0.25);
       cursor: ew-resize;
       z-index: 4;
     }
@@ -592,14 +844,14 @@
     }
     .ba-badge.before {
       left: 16px;
-      background: rgba(30, 38, 33, 0.72);
+      background: rgba(28, 36, 31, 0.74);
       color: #F4F5F0;
     }
     .ba-badge.after {
       right: 16px;
       background: rgba(252, 253, 250, 0.92);
       color: var(--accent-deep);
-      border: 1px solid rgba(181, 148, 97, 0.45);
+      border: 1px solid var(--border-brass);
     }
     .ba-meta-bar {
       display: flex;
@@ -610,7 +862,7 @@
       padding: 18px 8px 4px;
     }
     .ba-meta-bar h3 {
-      font-size: 26px;
+      font-size: 27px;
       line-height: 1.15;
     }
     .ba-meta-specs {
@@ -628,11 +880,11 @@
       border: 1px solid var(--border-hairline);
     }
 
-    /* Materiality Feature Split */
+    /* Materiality Feature Split + Architect Swatches */
     .craft-split {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 44px;
+      gap: 48px;
       align-items: center;
     }
     .craft-art-card {
@@ -640,7 +892,7 @@
       overflow: hidden;
       border: 1.5px solid var(--border-pearl);
       box-shadow: var(--shadow-soft);
-      background: #E8EAE2;
+      background: var(--canvas-deep);
       aspect-ratio: 4 / 3;
     }
     .craft-art-card img {
@@ -649,30 +901,62 @@
       object-fit: cover;
       display: block;
     }
-    .material-list {
+    .swatch-strip {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 26px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
     }
-    .material-item {
+    .swatch-card {
       background: var(--card-glass);
       border: 1px solid var(--border-pearl);
-      border-radius: 20px;
-      padding: 16px 18px;
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
       box-shadow: var(--shadow-card);
     }
-    .material-item strong {
+    .swatch-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      margin: 0 auto 8px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(24, 34, 29, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+    .swatch-card strong {
       display: block;
-      font-size: 14px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--ink);
-      margin-bottom: 4px;
+      line-height: 1.25;
     }
-    .material-item p {
-      font-size: 12.5px;
+    .swatch-card span {
+      font-size: 10px;
+      color: var(--ink-soft);
+    }
+    .principal-note {
+      margin-top: 24px;
+      padding: 20px 22px;
+      border-radius: 22px;
+      background: var(--card-glass);
+      border-left: 3px solid var(--brass);
+      box-shadow: var(--shadow-card);
+    }
+    .principal-note blockquote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .principal-sig {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
       color: var(--ink-muted);
-      line-height: 1.55;
     }
 
     /* Services & Investment Guide Tabs */
@@ -690,20 +974,20 @@
       background: var(--card-glass);
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.25s var(--ease-apple);
     }
     .tab-btn:hover {
-      border-color: rgba(70, 96, 82, 0.35);
+      border-color: rgba(63, 89, 75, 0.35);
       color: var(--ink);
     }
     .tab-btn[aria-selected="true"] {
       background: var(--accent);
       color: #FCFDF9;
       border-color: var(--accent);
-      box-shadow: 0 10px 24px -8px rgba(49, 70, 59, 0.45);
+      box-shadow: 0 10px 24px -8px rgba(41, 61, 51, 0.48);
     }
     .services-grid {
       display: grid;
@@ -723,7 +1007,7 @@
       transition: transform 0.28s var(--ease-apple), border-color 0.25s ease;
     }
     .service-card:hover {
-      border-color: rgba(181, 148, 97, 0.55);
+      border-color: var(--border-brass);
     }
     @media (prefers-reduced-motion: no-preference) {
       .service-card:hover { transform: translateY(-3px); }
@@ -739,11 +1023,11 @@
       line-height: 1.15;
     }
     .service-price {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent-deep);
       background: var(--pill-tint);
-      border: 1px solid rgba(70, 96, 82, 0.22);
+      border: 1px solid rgba(63, 89, 75, 0.22);
       padding: 5px 12px;
       border-radius: 9999px;
       white-space: nowrap;
@@ -776,7 +1060,7 @@
       align-items: center;
       gap: 5px;
     }
-    .service-enquire:hover { color: var(--brass); }
+    .service-enquire:hover { color: var(--brass-dark); }
 
     /* Process 4-Step Cards */
     .process-grid {
@@ -788,20 +1072,20 @@
       background: var(--card-glass);
       border: 1px solid var(--border-pearl);
       border-radius: 24px;
-      padding: 24px 22px;
+      padding: 26px 22px;
       box-shadow: var(--shadow-card);
     }
     .process-num {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 36px;
-      font-weight: 700;
+      font-size: 38px;
+      font-weight: 600;
       line-height: 1;
       color: var(--brass);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .process-card h3 {
-      font-size: 23px;
+      font-size: 24px;
       margin-bottom: 8px;
       line-height: 1.15;
     }
@@ -821,7 +1105,7 @@
       background: var(--card-glass);
       border: 1px solid var(--border-pearl);
       border-radius: 24px;
-      padding: 24px;
+      padding: 26px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
@@ -830,7 +1114,7 @@
     }
     .review-quote {
       font-size: 14px;
-      line-height: 1.72;
+      line-height: 1.74;
       color: var(--ink);
     }
     .review-author {
@@ -853,12 +1137,12 @@
 
     /* Final CTA Panel */
     .cta-panel {
-      background: linear-gradient(135deg, #27382F 0%, #1C2922 100%);
+      background: linear-gradient(135deg, #24352C 0%, #19251F 100%);
       color: #F4F5F0;
       border-radius: 34px;
-      padding: 54px 44px;
-      border: 1px solid rgba(214, 185, 132, 0.32);
-      box-shadow: 0 28px 64px -18px rgba(24, 34, 29, 0.45);
+      padding: 56px 46px;
+      border: 1px solid rgba(223, 198, 152, 0.34);
+      box-shadow: 0 30px 68px -20px rgba(24, 34, 29, 0.48);
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) auto;
       gap: 32px;
@@ -881,11 +1165,11 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      min-width: 240px;
+      min-width: 244px;
     }
     .btn-brass {
-      background: linear-gradient(135deg, #D9BF8E 0%, #B59461 100%);
-      color: #1A221D;
+      background: linear-gradient(135deg, #DFC698 0%, #B59461 100%);
+      color: #19221D;
       border-color: rgba(255, 255, 255, 0.45);
       box-shadow: 0 14px 32px -10px rgba(181, 148, 97, 0.55);
     }
@@ -896,7 +1180,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 18px;
+      margin-top: 20px;
     }
     .suburb-pill {
       padding: 6px 13px;
@@ -919,10 +1203,10 @@
       gap: 32px;
     }
     .footer-col h4 {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--accent);
       margin-bottom: 12px;
     }
@@ -946,7 +1230,7 @@
       color: var(--ink-soft);
     }
 
-    /* Native Light-Dismiss Dialog (Modern Web Guidance) */
+    /* Native Light-Dismiss Dialogs (Modern Web Guidance) */
     dialog.atelier-dialog {
       margin: auto;
       padding: 0;
@@ -954,15 +1238,18 @@
       border-radius: 28px;
       background: #FCFDF9;
       color: var(--ink);
-      width: min(540px, calc(100% - 28px));
+      width: min(560px, calc(100% - 28px));
       max-height: 90dvh;
       overflow-y: auto;
-      box-shadow: 0 32px 80px -20px rgba(24, 34, 29, 0.42);
+      box-shadow: 0 32px 80px -20px rgba(24, 34, 29, 0.44);
+    }
+    dialog.atelier-dialog.lightbox-dialog {
+      width: min(860px, calc(100% - 28px));
     }
     dialog.atelier-dialog::backdrop {
-      background: rgba(24, 34, 29, 0.56);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(24, 34, 29, 0.58);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
     }
     .dialog-inner {
       padding: 28px 26px 26px;
@@ -991,6 +1278,14 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    .lightbox-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+      margin-bottom: 18px;
+    }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1003,9 +1298,9 @@
     }
     .form-field.full { grid-column: 1 / -1; }
     .form-field label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
@@ -1013,14 +1308,14 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 14px;
-      border: 1px solid rgba(30, 38, 33, 0.16);
+      border: 1px solid rgba(28, 36, 31, 0.16);
       background: #FFFFFF;
       color: var(--ink);
       font-family: inherit;
       font-size: 14px;
     }
     .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
-      outline: 2px solid rgba(70, 96, 82, 0.35);
+      outline: 2px solid rgba(63, 89, 75, 0.35);
       border-color: var(--accent);
     }
     .quote-success {
@@ -1028,7 +1323,7 @@
       padding: 20px;
       border-radius: 20px;
       background: var(--pill-tint);
-      border: 1px solid rgba(70, 96, 82, 0.3);
+      border: 1px solid rgba(63, 89, 75, 0.3);
       color: var(--accent-deep);
       margin-top: 14px;
       font-size: 13.5px;
@@ -1036,7 +1331,7 @@
     }
     .quote-success.visible { display: block; }
 
-    /* Mobile Drawer Dialog */
+    /* Mobile Navigation Dialog */
     dialog.mobile-nav-dialog {
       margin: 16px 14px auto auto;
       padding: 22px;
@@ -1066,12 +1361,12 @@
       background: var(--canvas);
     }
 
-    /* Gentle Scroll Reveals (safe default when reduced-motion is set) */
+    /* Gentle Scroll Reveals */
     @media (prefers-reduced-motion: no-preference) {
       .reveal-item {
         opacity: 0;
         transform: translateY(18px);
-        transition: opacity 0.65s var(--ease-apple), transform 0.65s var(--ease-apple);
+        transition: opacity 0.68s var(--ease-apple), transform 0.68s var(--ease-apple);
       }
       .reveal-item.is-visible {
         opacity: 1;
@@ -1081,36 +1376,38 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 960px) {
-      .hero-grid, .craft-split, .cta-panel {
-        grid-template-columns: 1fr;
-      }
+      .hero-grid, .craft-split, .cta-panel { grid-template-columns: 1fr; }
       .hero-art-wrap { margin: 0 auto; max-width: 460px; }
+      .hero-seal-badge { right: 12px; top: 14px; width: 82px; height: 82px; }
       .credentials-grid, .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .reviews-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
+      .portfolio-grid, .reviews-grid, .footer-grid { grid-template-columns: 1fr; }
       .nav-links, .nav-phone-pill { display: none; }
       #btn-mobile-menu { display: inline-flex; }
     }
 
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
-      .hero-section { padding: 26px 0 44px; }
+      #atelier-nav-shell { padding: 8px 10px 8px 12px; gap: 10px; }
+      .brand-monogram { width: 36px; height: 36px; font-size: 18px; }
+      #nav-salon-name { font-size: 18px; }
+      #nav-salon-sub { font-size: 8.5px; letter-spacing: 0.11em; }
+      .btn-nav-cta { padding: 8px 13px; font-size: 12px; }
+      .hero-section { padding: 24px 0 44px; }
       .hero-title { font-size: 40px; }
       .hero-cta-row { width: 100%; }
       .hero-cta-row .btn { width: 100%; }
       .hero-trust-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .credentials-grid, .services-grid, .process-grid, .material-list, .form-grid {
-        grid-template-columns: 1fr;
-      }
+      .credentials-grid, .services-grid, .process-grid, .form-grid { grid-template-columns: 1fr; }
+      .swatch-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ba-shell { padding: 12px; border-radius: 24px; }
       .ba-stage { aspect-ratio: 4 / 3; }
       .cta-panel { padding: 34px 22px; border-radius: 26px; }
-      .section-block { padding: 48px 0; }
-      .btn-nav-cta { padding: 9px 14px; font-size: 12.5px; }
+      .section-block { padding: 50px 0; }
     }
   </style>
 </head>
 <body>
+  <div id="scroll-progress" aria-hidden="true"></div>
   <div class="bg-paper-grain" aria-hidden="true"></div>
   <div class="ambient-wash-1" aria-hidden="true"></div>
   <div class="ambient-wash-2" aria-hidden="true"></div>
@@ -1120,16 +1417,16 @@
       <a href="#top" class="brand-link">
         <span class="brand-monogram">A</span>
         <div class="brand-meta">
-          <span id="nav-salon-name">Alder &amp; Stone Landscapes</span>
-          <span id="nav-salon-sub">BRISBANE &amp; SURROUNDS, QLD</span>
+          <span id="nav-salon-name">Alder &amp; Stone</span>
+          <span id="nav-salon-sub">LANDSCAPES &bull; BRISBANE</span>
         </div>
       </a>
 
       <div class="nav-links">
-        <a href="#transformation">Transformation</a>
+        <a href="#portfolio">Selected Works</a>
+        <a href="#transformation">Before &amp; After</a>
         <a href="#craft">Materiality</a>
-        <a href="#services">Services &amp; Guide</a>
-        <a href="#process">Process</a>
+        <a href="#services">Investment Guide</a>
         <a href="#reviews">Reviews</a>
       </div>
 
@@ -1155,14 +1452,14 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="eyebrow-pill">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
-              <span>Brisbane &bull; Structural Landscaping &amp; Outdoor Living</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              <span>Brisbane &bull; Architectural Landscaping &amp; Outdoor Living</span>
             </span>
 
             <h1 class="hero-title">Outdoor sanctuaries crafted in <em>stone &amp; timber.</em></h1>
 
             <p class="hero-subtitle">
-              Bespoke poolside travertine courtyards, Spotted Gum hardwood pergolas, and climate-resilient Australian native gardens—built end-to-end by our in-house licensed carpenters and stonemasons across Queensland.
+              Bespoke poolside travertine courtyards, Spotted Gum hardwood pavilions, and climate-resilient Australian native gardens—engineered and hand-built end-to-end by our licensed carpenters and stonemasons across Queensland.
             </p>
 
             <div class="hero-cta-row">
@@ -1170,18 +1467,18 @@
                 <span>Book On-Site Consultation</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </button>
-              <a href="#services" class="btn btn-secondary">
-                <span>Explore Investment Guide</span>
+              <a href="#portfolio" class="btn btn-secondary">
+                <span>View Selected Works</span>
               </a>
             </div>
 
             <div class="hero-rating-row">
               <span class="stars-group" aria-label="4.9 out of 5 stars">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               </span>
               <strong>4.9 Google Rating</strong>
               <span>(140+ Local Homeowners) &bull; Fixed-Price Contracts</span>
@@ -1204,20 +1501,125 @@
           </div>
 
           <div class="hero-art-wrap">
+            <div class="hero-seal-badge" aria-hidden="true">
+              <strong>Est. 18</strong>
+              <span>Brisbane<br>Craft Build</span>
+            </div>
             <div class="hero-arch-frame">
-              <img
-                src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg"
-                alt="Architectural Australian backyard sanctuary with honed travertine steps, turquoise mineral plunge pool, and Spotted Gum timber pergola"
-                fetchpriority="high"
-                width="960"
-                height="1280"
-              >
+              <div class="hero-living-stage">
+                <img
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg?v=20261203b"
+                  alt="Architectural Australian backyard sanctuary with honed travertine waterfall wall, turquoise koi pond, and Spotted Gum timber pergola"
+                  fetchpriority="high"
+                  width="1045"
+                  height="1400"
+                >
+                <!-- Living Oil-Painting Overlay: Cascading Waterfall, Ripples & Gliding Koi -->
+                <svg class="hero-living-svg" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <clipPath id="wf-sheet-clip">
+                      <path d="M 76 177 Q 100 202 102 256 L 138 247 Q 131 198 122 173 Z"/>
+                    </clipPath>
+                    <clipPath id="koi-pond-clip">
+                      <polygon points="4,284 176,222 298,242 298,288 198,392 98,392 4,324"/>
+                    </clipPath>
+                    <linearGradient id="wf-water-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+                      <stop offset="55%" stop-color="#FBF3DF" stop-opacity="0.46"/>
+                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+                    </linearGradient>
+                    <radialGradient id="wf-foam-grad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+                      <stop offset="55%" stop-color="#E8F6F2" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#E8F6F2" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="koi-gold-body" x1="0%" y1="50%" x2="100%" y2="50%">
+                      <stop offset="0%" stop-color="#F6E6CE" stop-opacity="0.92"/>
+                      <stop offset="48%" stop-color="#D9733C" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#C85728" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="koi-pearl-body" x1="0%" y1="50%" x2="100%" y2="50%">
+                      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.9"/>
+                      <stop offset="55%" stop-color="#F2D7B4" stop-opacity="0.88"/>
+                      <stop offset="100%" stop-color="#D4844A" stop-opacity="0.92"/>
+                    </linearGradient>
+                    <filter id="water-soft" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="0.9"/>
+                    </filter>
+                    <filter id="koi-submerge" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="0.45"/>
+                    </filter>
+                  </defs>
+
+                  <!-- 1. Silky Cascading Waterfall Streaks -->
+                  <g clip-path="url(#wf-sheet-clip)" filter="url(#water-soft)">
+                    <path class="wf-streak" d="M 84 176 Q 103 206 108 255" fill="none" stroke="url(#wf-water-grad)" stroke-width="2.1" stroke-linecap="round"/>
+                    <path class="wf-streak-fast" d="M 93 175 Q 110 205 114 254" fill="none" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="1.5" stroke-linecap="round"/>
+                    <path class="wf-streak-slow" d="M 102 175 Q 116 204 121 252" fill="none" stroke="url(#wf-water-grad)" stroke-width="2.4" stroke-linecap="round"/>
+                    <path class="wf-streak" d="M 111 174 Q 123 202 127 250" fill="none" stroke="#FFF9EA" stroke-opacity="0.58" stroke-width="1.7" stroke-linecap="round"/>
+                    <path class="wf-streak-fast" d="M 118 174 Q 128 200 132 248" fill="none" stroke="#FFFFFF" stroke-opacity="0.54" stroke-width="1.4" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- 2. Splash Foam & Delicate Rising Mist Droplets -->
+                  <g>
+                    <ellipse class="wf-foam-pulse" cx="120" cy="251" rx="22" ry="6.2" fill="url(#wf-foam-grad)"/>
+                    <circle class="wf-mist" cx="107" cy="251" r="1.4" fill="#FFFFFF" fill-opacity="0.72"/>
+                    <circle class="wf-mist wf-mist-2" cx="117" cy="249" r="1.7" fill="#FFFDF6" fill-opacity="0.68"/>
+                    <circle class="wf-mist wf-mist-3" cx="127" cy="248" r="1.3" fill="#FFFFFF" fill-opacity="0.65"/>
+                    <circle class="wf-mist wf-mist-4" cx="134" cy="247" r="1.5" fill="#FBF3DF" fill-opacity="0.62"/>
+                  </g>
+
+                  <!-- 3. Pond Surface Ripples, Caustics & Gliding Painterly Koi -->
+                  <g clip-path="url(#koi-pond-clip)">
+                    <!-- Concentric Expanding Ripples from Waterfall Impact -->
+                    <ellipse class="pond-ripple-ring" cx="121" cy="254" rx="54" ry="17" fill="none" stroke="#FFFDF5" stroke-opacity="0.52" stroke-width="1.05"/>
+                    <ellipse class="pond-ripple-ring pond-ripple-2" cx="121" cy="254" rx="68" ry="22" fill="none" stroke="#F4E7C8" stroke-opacity="0.42" stroke-width="0.9"/>
+                    <ellipse class="pond-ripple-ring pond-ripple-3" cx="121" cy="254" rx="82" ry="26" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="0.8"/>
+
+                    <!-- Sunlit Golden-Leaf Water Caustics -->
+                    <path class="water-caustic" d="M 162 260 Q 198 254 232 264" fill="none" stroke="#F7E5B7" stroke-width="1.6" stroke-linecap="round" filter="url(#water-soft)"/>
+                    <path class="water-caustic water-caustic-2" d="M 184 276 Q 218 271 250 280" fill="none" stroke="#FFFDF6" stroke-width="1.3" stroke-linecap="round" filter="url(#water-soft)"/>
+
+                    <!-- Gliding Koi 1: Terracotta-Gold Kohaku weaving smoothly through mid-pond -->
+                    <g opacity="0.76" filter="url(#koi-submerge)">
+                      <g>
+                        <!-- Soft underwater shadow -->
+                        <ellipse cx="0" cy="4.2" rx="13" ry="3.4" fill="#0F2C27" fill-opacity="0.28"/>
+                        <!-- Flowing translucent tail -->
+                        <path class="koi-tail" d="M -11 0 C -17 -4.2 -20.5 -3.4 -21.5 0 C -20.5 3.4 -17 4.2 -11 0 Z" fill="#F6E6CE" fill-opacity="0.72"/>
+                        <!-- Pectoral fins -->
+                        <path d="M 2 -2.6 C -1 -7.2 -5 -6.8 -5 -2.2 Z" fill="#FFF8EC" fill-opacity="0.54"/>
+                        <path d="M 2 2.6 C -1 7.2 -5 6.8 -5 2.2 Z" fill="#FFF8EC" fill-opacity="0.54"/>
+                        <!-- Sleek body -->
+                        <path d="M -12 0 C -8 -3.8 4 -4.4 13.5 0 C 4 4.4 -8 3.8 -12 0 Z" fill="url(#koi-gold-body)"/>
+                        <!-- Kohaku ivory & dorsal markings -->
+                        <ellipse cx="3" cy="-0.4" rx="3.4" ry="1.8" fill="#FFFDF8" fill-opacity="0.62"/>
+                        <ellipse cx="-4.2" cy="0.3" rx="2.6" ry="1.4" fill="#FFFDF8" fill-opacity="0.55"/>
+                        <animateMotion dur="21s" repeatCount="indefinite" rotate="auto" path="M 264 268 C 228 282, 184 294, 134 292 C 88 290, 52 296, 62 280 C 74 264, 148 258, 206 254 C 246 251, 276 260, 264 268 Z"/>
+                      </g>
+                    </g>
+
+                    <!-- Gliding Koi 2: Pearl & Amber Koi drifting gracefully along the far turquoise edge -->
+                    <g opacity="0.68" filter="url(#koi-submerge)">
+                      <g>
+                        <ellipse cx="0" cy="3.6" rx="10.5" ry="2.8" fill="#0F2C27" fill-opacity="0.24"/>
+                        <path class="koi-tail-slow" d="M -9 0 C -14 -3.4 -17 -2.8 -18 0 C -17 2.8 -14 3.4 -9 0 Z" fill="#FFFDF8" fill-opacity="0.7"/>
+                        <path d="M 1.5 -2.1 C -0.8 -5.6 -4 -5.2 -4 -1.8 Z" fill="#FFFDF8" fill-opacity="0.5"/>
+                        <path d="M 1.5 2.1 C -0.8 5.6 -4 5.2 -4 1.8 Z" fill="#FFFDF8" fill-opacity="0.5"/>
+                        <path d="M -9.5 0 C -6.5 -3.1 3.5 -3.6 11 0 C 3.5 3.6 -6.5 3.1 -9.5 0 Z" fill="url(#koi-pearl-body)"/>
+                        <ellipse cx="2.5" cy="0" rx="2.8" ry="1.3" fill="#D9733C" fill-opacity="0.65"/>
+                        <animateMotion dur="26s" begin="-9s" repeatCount="indefinite" rotate="auto" path="M 68 308 C 110 302, 162 298, 212 282 C 246 271, 260 258, 224 252 C 184 246, 128 268, 86 286 C 54 300, 48 310, 68 308 Z"/>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
               <div class="hero-float-caption">
                 <div>
                   <small>Signature Craft</small>
-                  <p>Honed Travertine &amp; Spotted Gum</p>
+                  <p>Travertine Water Wall &amp; Koi Sanctuary</p>
                 </div>
-                <a href="#transformation" class="hero-caption-arrow" aria-label="View backyard transformation">
+                <a href="#portfolio" class="hero-caption-arrow" aria-label="View selected portfolio works">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                 </a>
               </div>
@@ -1246,7 +1648,7 @@
             </span>
             <div>
               <h3>In-House Artisans</h3>
-              <p>Dedicated licensed carpenters, stonemasons &amp; horticulturalists—no guesswork.</p>
+              <p>Dedicated licensed carpenters, stonemasons &amp; horticulturalists—never outsourced.</p>
             </div>
           </div>
           <div class="credential-card reveal-item">
@@ -1255,7 +1657,7 @@
             </span>
             <div>
               <h3>On-Time Handover</h3>
-              <p>Clear weekly build schedules and spotless daily site clean-ups.</p>
+              <p>Dedicated project scheduling and spotless daily site clean-ups.</p>
             </div>
           </div>
           <div class="credential-card reveal-item">
@@ -1271,13 +1673,87 @@
       </div>
     </section>
 
-    <!-- Before / After Backyard Transformation -->
-    <section id="transformation" class="section-block">
+    <!-- Selected Architectural Works Portfolio -->
+    <section id="portfolio" class="section-block">
       <div class="container">
         <div class="section-head centered reveal-item">
-          <span class="eyebrow-pill warm">Interactive Transformation</span>
+          <span class="eyebrow-pill warm">Selected Works</span>
+          <h2 class="section-title">Architectural residences across <em>South East Queensland.</em></h2>
+          <span class="brass-rule centered" aria-hidden="true"></span>
+          <p class="section-desc">Each commission is tailored to the architecture of the home, the orientation of the Australian sun, and the quiet rhythm of family entertaining. Select any work to inspect the specification.</p>
+        </div>
+
+        <div class="portfolio-grid">
+          <button type="button" class="portfolio-card reveal-item"
+            data-lightbox-title="The Noosa Twilight Pavilion"
+            data-lightbox-loc="Noosa Heads, QLD • 7 Weeks • $94,000 AUD"
+            data-lightbox-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/lookbook-pool-pavilion.jpg"
+            data-lightbox-desc="Cantilevered honed limestone &amp; travertine pool deck floating above a mineral plunge pool, anchored by a recessed-lantern Spotted Gum pavilion and mature Mediterranean olive trees in hand-thrown terracotta vessels.">
+            <div class="portfolio-img-wrap">
+              <span class="portfolio-index">No. 01</span>
+              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/lookbook-pool-pavilion.jpg" alt="Twilight poolside pavilion with cantilevered travertine deck and Spotted Gum pergola" loading="lazy" width="1400" height="1050">
+            </div>
+            <div class="portfolio-body">
+              <span class="portfolio-loc">Noosa Heads, QLD</span>
+              <h3>The Noosa Twilight Pavilion</h3>
+              <p>Cantilevered travertine pool terrace, lantern-lit hardwood pergola &amp; mineral plunge surrounds.</p>
+              <div class="portfolio-meta-row">
+                <span>7 Weeks &bull; Turnkey</span>
+                <span>Inspect Craft &rarr;</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="portfolio-card reveal-item"
+            data-lightbox-title="The New Farm Alfresco Hearth"
+            data-lightbox-loc="New Farm, QLD • 5 Weeks • $68,000 AUD"
+            data-lightbox-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/lookbook-outdoor-kitchen.jpg"
+            data-lightbox-desc="Monolithic honed travertine outdoor kitchen island paired with fluted Class 1 Spotted Gum joinery, solid brushed brass tapware, an architectural wood-fired hearth, and dappled eucalyptus courtyard planting.">
+            <div class="portfolio-img-wrap">
+              <span class="portfolio-index">No. 02</span>
+              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/lookbook-outdoor-kitchen.jpg" alt="Outdoor kitchen and alfresco dining pavilion with monolithic travertine island and timber cabinetry" loading="lazy" width="1400" height="1050">
+            </div>
+            <div class="portfolio-body">
+              <span class="portfolio-loc">New Farm, QLD</span>
+              <h3>The New Farm Alfresco Hearth</h3>
+              <p>Monolithic stone island bench, fluted Spotted Gum joinery, brass fixtures &amp; outdoor fireplace.</p>
+              <div class="portfolio-meta-row">
+                <span>5 Weeks &bull; Outdoor Living</span>
+                <span>Inspect Craft &rarr;</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="portfolio-card reveal-item"
+            data-lightbox-title="The Bulimba Stone &amp; Brass Courtyard"
+            data-lightbox-loc="Bulimba, QLD • 4 Weeks • $42,000 AUD"
+            data-lightbox-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/craft-timber-stone.jpg"
+            data-lightbox-desc="Hand-dressed organic travertine crazy paving with concealed stainless drainage, custom hardwood bench seating, a coastal antique brass outdoor shower, and hand-trowelled mineral limewash garden walls.">
+            <div class="portfolio-img-wrap">
+              <span class="portfolio-index">No. 03</span>
+              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/craft-timber-stone.jpg" alt="Crazy paving travertine courtyard with Spotted Gum bench and antique brass outdoor shower" loading="lazy" width="1400" height="1050">
+            </div>
+            <div class="portfolio-body">
+              <span class="portfolio-loc">Bulimba, QLD</span>
+              <h3>The Bulimba Brass Courtyard</h3>
+              <p>Hand-laid travertine crazy paving, coastal brass shower, limewash walls &amp; olive canopy.</p>
+              <div class="portfolio-meta-row">
+                <span>4 Weeks &bull; Courtyard</span>
+                <span>Inspect Craft &rarr;</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before / After Backyard Transformation -->
+    <section id="transformation" class="section-block" style="padding-top:30px;">
+      <div class="container">
+        <div class="section-head centered reveal-item">
+          <span class="eyebrow-pill">Interactive Transformation</span>
           <h2 class="section-title">From unloved block to <em>architectural retreat.</em></h2>
-          <p class="section-desc">Drag the brass handle to compare an overgrown suburban yard before excavation with the finished travertine courtyard, Spotted Gum pergola, and sunken firepit lounge.</p>
+          <p class="section-desc">Drag the brass handle to compare an overgrown suburban yard before excavation with the finished travertine courtyard, Spotted Gum pergola, and sunken sandstone firepit lounge.</p>
         </div>
 
         <div class="ba-shell reveal-item">
@@ -1286,16 +1762,16 @@
               src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/before-yard.jpg"
               alt="Unrenovated overgrown Australian suburban backyard before structural landscaping"
               loading="lazy"
-              width="1200"
-              height="900"
+              width="1400"
+              height="1050"
             >
             <div class="ba-after-layer" id="ba-after-layer">
               <img
                 src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/after-yard.jpg"
                 alt="Completed Australian backyard sanctuary with honed travertine paving, timber pergola, and sunken sandstone firepit"
                 loading="lazy"
-                width="1200"
-                height="900"
+                width="1400"
+                height="1050"
               >
             </div>
             <span class="ba-badge before">Before</span>
@@ -1309,7 +1785,7 @@
           <div class="ba-meta-bar">
             <div>
               <h3>The Paddington Courtyard Sanctuary</h3>
-              <p style="font-size:13px;color:var(--ink-muted);">Complete excavation, drainage, travertine tiers, Spotted Gum pergola &amp; sunken firepit.</p>
+              <p style="font-size:13px;color:var(--ink-muted);">Complete excavation, stormwater engineering, travertine tiers, Spotted Gum pergola &amp; sunken firepit.</p>
             </div>
             <div class="ba-meta-specs">
               <span>Area: 95 m&sup2;</span>
@@ -1321,41 +1797,57 @@
       </div>
     </section>
 
-    <!-- Materiality & Craftsmanship -->
+    <!-- Materiality & Principal Signature -->
     <section id="craft" class="section-block">
       <div class="container">
         <div class="craft-split">
           <div class="craft-art-card reveal-item">
             <img
-              src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/craft-timber-stone.jpg"
-              alt="Detail of crazy-paving travertine stone, Spotted Gum bench, antique brass outdoor shower, and olive foliage"
+              src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/lookbook-outdoor-kitchen.jpg"
+              alt="Monolithic travertine stone island and fluted Spotted Gum cabinetry under eucalyptus shade"
               loading="lazy"
-              width="1200"
-              height="900"
+              width="1400"
+              height="1050"
             >
           </div>
           <div class="reveal-item">
-            <span class="eyebrow-pill">Built for the Australian Climate</span>
+            <span class="eyebrow-pill warm">The Architect&rsquo;s Palette</span>
             <h2 class="section-title">Honest materials that age with <em>quiet grace.</em></h2>
+            <span class="brass-rule" aria-hidden="true"></span>
             <p class="section-desc">
-              We specify enduring coastal and subtropical materials engineered to withstand intense UV, summer downpours, and barefoot family entertaining for decades.
+              We specify enduring coastal and subtropical materials engineered to withstand intense Queensland UV, summer downpours, and barefoot family entertaining for decades.
             </p>
-            <div class="material-list">
-              <div class="material-item">
-                <strong>Honed Natural Travertine</strong>
-                <p>Cool underfoot in summer, slip-rated for poolside surrounds and stepped garden paths.</p>
+
+            <div class="swatch-strip" aria-label="Curated material swatches">
+              <div class="swatch-card">
+                <div class="swatch-orb" style="background:linear-gradient(135deg,#F3EDE0 0%,#DDD1BA 100%);"></div>
+                <strong>Roman Travertine</strong>
+                <span>Honed &amp; Cool</span>
               </div>
-              <div class="material-item">
-                <strong>Class 1 Spotted Gum</strong>
-                <p>Sustainably sourced Australian hardwood for decks, slatted pergolas, and built-in bench seating.</p>
+              <div class="swatch-card">
+                <div class="swatch-orb" style="background:linear-gradient(135deg,#9E6B47 0%,#633F26 100%);"></div>
+                <strong>Spotted Gum</strong>
+                <span>Class 1 Timber</span>
               </div>
-              <div class="material-item">
-                <strong>Coastal Native Planting</strong>
-                <p>Sculpted olive trees, silver eucalyptus, rosemary, and low-water grasses tailored to your soil.</p>
+              <div class="swatch-card">
+                <div class="swatch-orb" style="background:linear-gradient(135deg,#E2C895 0%,#9A7843 100%);"></div>
+                <strong>Aged Brass</strong>
+                <span>12V &amp; Tapware</span>
               </div>
-              <div class="material-item">
-                <strong>12V Brass Garden Lighting</strong>
-                <p>Warm architectural uplighting and subtle step illumination controlled from your phone.</p>
+              <div class="swatch-card">
+                <div class="swatch-orb" style="background:linear-gradient(135deg,#667E70 0%,#3F594B 100%);"></div>
+                <strong>Native Flora</strong>
+                <span>Low-Water AU</span>
+              </div>
+            </div>
+
+            <div class="principal-note">
+              <blockquote>&ldquo;A great garden should never look installed yesterday—it should feel like it was carved from the earth alongside the house itself.&rdquo;</blockquote>
+              <div class="principal-sig">
+                <span><strong>Marcus Vance</strong> &bull; Principal &amp; Master Stonemason</span>
+                <svg width="96" height="26" viewBox="0 0 120 32" fill="none" stroke="#7E6236" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 25 C12 8, 18 6, 20 22 C22 10, 29 8, 32 22 C37 22, 41 14, 46 15 C42 20, 48 23, 55 17 C60 13, 66 22, 74 16 C82 10, 92 22, 114 14"/>
+                </svg>
               </div>
             </div>
           </div>
@@ -1369,7 +1861,7 @@
         <div class="section-head centered reveal-item">
           <span class="eyebrow-pill">Services &amp; Investment Guide</span>
           <h2 class="section-title">Transparent scopes for every <em>outdoor vision.</em></h2>
-          <p class="section-desc">Explore our core structural landscaping disciplines and typical Australian investment ranges. Every project receives an exact fixed-price quote after on-site inspection.</p>
+          <p class="section-desc">Explore our core structural landscaping disciplines and typical Australian investment ranges. Every project receives an itemised fixed-price proposal after on-site inspection.</p>
         </div>
 
         <div class="tabs-bar" id="service-tabs" role="tablist" aria-label="Landscaping service categories"></div>
@@ -1387,24 +1879,24 @@
 
         <div class="process-grid">
           <article class="process-card reveal-item">
-            <div class="process-num">01</div>
+            <div class="process-num">I.</div>
             <h3>On-Site Walkthrough</h3>
-            <p>We visit your property, assess levels, drainage, sunlight, and how your family actually uses the yard.</p>
+            <p>We visit your property, assess levels, drainage, sunlight, and how your family naturally uses the yard.</p>
           </article>
           <article class="process-card reveal-item">
-            <div class="process-num">02</div>
+            <div class="process-num">II.</div>
             <h3>Concept &amp; Fixed Quote</h3>
-            <p>Receive a clear material palette, layout plan, and itemised fixed-price AUD proposal with a firm start date.</p>
+            <p>Receive a physical material board, architectural layout plan, and itemised fixed-price AUD proposal.</p>
           </article>
           <article class="process-card reveal-item">
-            <div class="process-num">03</div>
+            <div class="process-num">III.</div>
             <h3>Structural Craft</h3>
-            <p>Our licensed team manages earthworks, stonework, carpentry, lighting, and planting with weekly photo updates.</p>
+            <p>Our licensed in-house team manages earthworks, stonework, carpentry, lighting, and planting with weekly updates.</p>
           </article>
           <article class="process-card reveal-item">
-            <div class="process-num">04</div>
+            <div class="process-num">IV.</div>
             <h3>Handover &amp; Care</h3>
-            <p>Final walkthrough, irrigation commissioning, seasonal planting care guide, and your 6.5-year structural warranty.</p>
+            <p>Final walkthrough, smart irrigation commissioning, seasonal care guide, and your 6.5-year structural warranty.</p>
           </article>
         </div>
       </div>
@@ -1420,7 +1912,7 @@
 
         <div class="reviews-grid">
           <article class="review-card reveal-item">
-            <p class="review-quote">"The team turned our sloping, unusable backyard into a travertine poolside sanctuary that feels like a boutique resort. Every mitered corner on the Spotted Gum pergola is flawless, and they finished two days ahead of schedule."</p>
+            <p class="review-quote">&ldquo;The team turned our sloping, unusable backyard into a travertine poolside sanctuary that feels like a boutique resort. Every mitered corner on the Spotted Gum pergola is flawless, and they finished two days ahead of schedule.&rdquo;</p>
             <div class="review-author">
               <div>
                 <strong>Claire &amp; Lachlan M.</strong>
@@ -1430,7 +1922,7 @@
             </div>
           </article>
           <article class="review-card reveal-item">
-            <p class="review-quote">"Zero surprises on the invoice and communication was miles ahead of any trade we have worked with. Our sunken firepit and olive garden is now where we spend every Friday evening."</p>
+            <p class="review-quote">&ldquo;Zero surprises on the invoice and communication was miles ahead of any trade we have worked with. Our sunken firepit and olive garden is now where we spend every Friday evening.&rdquo;</p>
             <div class="review-author">
               <div>
                 <strong>David T.</strong>
@@ -1440,7 +1932,7 @@
             </div>
           </article>
           <article class="review-card reveal-item">
-            <p class="review-quote">"From drainage engineering to the brushed brass outdoor shower, their eye for detail is extraordinary. They left our driveway spotless at the end of every single day."</p>
+            <p class="review-quote">&ldquo;From drainage engineering to the brushed brass outdoor shower, their eye for detail is extraordinary. They left our driveway spotless at the end of every single day.&rdquo;</p>
             <div class="review-author">
               <div>
                 <strong>Sarah &amp; Ben H.</strong>
@@ -1458,9 +1950,9 @@
       <div class="container">
         <div class="cta-panel reveal-item">
           <div>
-            <span class="eyebrow-pill warm">Booking Next Month&rsquo;s Build Slots</span>
+            <span class="eyebrow-pill warm">Limited Monthly Commissions</span>
             <h2>Ready to transform your <em>outdoor sanctuary?</em></h2>
-            <p>We take on a curated number of builds each month so every stone cut, timber joint, and garden bed receives our personal attention. Book your complimentary on-site walkthrough today.</p>
+            <p>We take on a curated number of architectural builds each month so every stone cut, timber joint, and garden bed receives our personal attention. Book your complimentary on-site walkthrough today.</p>
           </div>
           <div class="cta-panel-actions">
             <button type="button" class="btn btn-brass" data-open-booking>
@@ -1475,11 +1967,11 @@
 
         <div class="suburbs-wrap" aria-label="Service areas">
           <span class="suburb-pill">Brisbane Inner &amp; Bayside</span>
-          <span class="suburb-pill">Newstead &amp; Teneriffe</span>
+          <span class="suburb-pill">New Farm &amp; Teneriffe</span>
           <span class="suburb-pill">Paddington &amp; Ashgrove</span>
           <span class="suburb-pill">Bulimba &amp; Hawthorne</span>
           <span class="suburb-pill">Ascot &amp; Hamilton</span>
-          <span class="suburb-pill">Sunshine Coast &amp; Gold Coast</span>
+          <span class="suburb-pill">Noosa &amp; Sunshine Coast</span>
         </div>
       </div>
     </section>
@@ -1493,10 +1985,10 @@
             <span class="brand-monogram">A</span>
             <div class="brand-meta">
               <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;font-weight:700;display:block;">Alder &amp; Stone Landscapes</span>
-              <span style="font-size:10.5px;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:var(--ink-muted);">Structural Landscaping &amp; Outdoor Living</span>
+              <span style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-muted);">Architectural Landscaping &amp; Outdoor Living</span>
             </div>
           </div>
-          <p style="max-width:38ch;">Handcrafted Australian courtyards, poolside stonework, hardwood decks, and native gardens built to endure.</p>
+          <p style="max-width:38ch;">Handcrafted Australian courtyards, poolside stonework, hardwood pavilions, and native botanical gardens built to endure.</p>
         </div>
 
         <div class="footer-col">
@@ -1521,6 +2013,29 @@
       </div>
     </div>
   </footer>
+
+  <!-- Portfolio Inspection Lightbox Dialog -->
+  <dialog id="lightbox-dialog" class="atelier-dialog lightbox-dialog" closedby="any" aria-labelledby="lb-title">
+    <div class="dialog-inner">
+      <div class="dialog-head" style="margin-bottom:14px;">
+        <div>
+          <span class="eyebrow-pill warm" id="lb-loc" style="margin-bottom:8px;">Selected Work</span>
+          <h2 id="lb-title" style="font-size:32px;">Project Title</h2>
+        </div>
+        <button type="button" class="dialog-close" id="btn-close-lightbox" aria-label="Close project preview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img id="lb-img" class="lightbox-img" src="" alt="">
+      <p id="lb-desc" style="font-size:14.5px;color:var(--ink-muted);line-height:1.7;margin-bottom:18px;"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" id="btn-lb-enquire">
+          <span>Request Similar Build Quote</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Native Light-Dismiss Consultation Dialog -->
   <dialog id="quote-dialog" class="atelier-dialog" closedby="any" aria-labelledby="quote-dialog-title">
@@ -1585,12 +2100,12 @@
       </button>
     </div>
     <div class="mobile-nav-list">
-      <a href="#transformation" class="mob-nav-link">Transformation</a>
+      <a href="#portfolio" class="mob-nav-link">Selected Works</a>
+      <a href="#transformation" class="mob-nav-link">Before &amp; After</a>
       <a href="#craft" class="mob-nav-link">Materiality</a>
-      <a href="#services" class="mob-nav-link">Services &amp; Guide</a>
-      <a href="#process" class="mob-nav-link">Process</a>
+      <a href="#services" class="mob-nav-link">Investment Guide</a>
       <a href="#reviews" class="mob-nav-link">Reviews</a>
-      <a href="tel:1300999999" style="background:var(--pill-warm);color:#5E4825;">Call 1300 999 999</a>
+      <a href="tel:1300999999" style="background:var(--pill-warm);color:var(--brass-dark);">Call 1300 999 999</a>
     </div>
   </dialog>
 
@@ -1639,13 +2154,13 @@
       },
       {
         id: 'timber',
-        label: 'Decks & Pergolas',
+        label: 'Decks & Pavilions',
         items: [
           {
-            title: 'Spotted Gum Architectural Pergola',
-            price: 'From $14,500 AUD',
+            title: 'Spotted Gum Architectural Pavilion',
+            price: 'From $16,500 AUD',
             duration: '1–2 Weeks',
-            desc: 'Custom Class 1 Australian hardwood pergola with concealed stainless fixings, slatted sun-filtering battens, and integrated outdoor drapery tracks.'
+            desc: 'Custom Class 1 Australian hardwood pergola with concealed stainless fixings, slatted sun-filtering battens, recessed lantern lighting &amp; drapery tracks.'
           },
           {
             title: 'Hardwood Entertaining Deck',
@@ -1655,9 +2170,9 @@
           },
           {
             title: 'Outdoor Kitchen & Brass Shower Zone',
-            price: 'From $19,000 AUD',
+            price: 'From $21,000 AUD',
             duration: '2–3 Weeks',
-            desc: 'Built-in stone benchtops, hardwood cabinetry, integrated BBQ framing, and solid antique-brass coastal outdoor showers.'
+            desc: 'Monolithic stone island benchtops, fluted hardwood cabinetry, integrated BBQ framing, and solid antique-brass coastal outdoor showers.'
           },
           {
             title: 'Privacy Screens & Slat Fencing',
@@ -1709,7 +2224,7 @@
           },
           {
             title: 'Resort Poolside & Alfresco Masterplan',
-            price: 'From $75,000 AUD',
+            price: 'From $78,000 AUD',
             duration: '6–8 Weeks',
             desc: 'Seamless architectural integration around new or existing pools—uniting travertine terraces, pavilion dining, outdoor kitchen, and lush screening.'
           }
@@ -1720,11 +2235,19 @@
 
   <script>
     (function () {
-      // 1. Dynamic year
       const yr = document.getElementById('copyright-year');
       if (yr) yr.textContent = String(new Date().getFullYear());
 
-      // 2. Interactive Services Tabs
+      // Scroll progress hairline
+      const prog = document.getElementById('scroll-progress');
+      if (prog) {
+        window.addEventListener('scroll', () => {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          prog.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+        }, { passive: true });
+      }
+
+      // Interactive Services Tabs
       const tabsEl = document.getElementById('service-tabs');
       const gridEl = document.getElementById('services-grid');
       const cats = Array.isArray(window.TRADIE_SERVICES_DATA) ? window.TRADIE_SERVICES_DATA : [];
@@ -1773,7 +2296,7 @@
       }
       renderServices();
 
-      // 3. Before / After Interactive Slider (Mouse, Touch & Keyboard)
+      // Before / After Interactive Slider (Mouse, Touch & Keyboard)
       const baStage = document.getElementById('ba-stage');
       const baAfter = document.getElementById('ba-after-layer');
       const baDivider = document.getElementById('ba-divider');
@@ -1811,7 +2334,7 @@
         });
       }
 
-      // 4. Native Light-Dismiss Dialogs + Safari Fallback (Modern Web Guidance)
+      // Native Light-Dismiss Dialogs + Safari Fallback (Modern Web Guidance)
       function attachSafariLightDismiss(dialogEl) {
         if (!dialogEl || ('closedBy' in HTMLDialogElement.prototype)) return;
         dialogEl.addEventListener('click', (event) => {
@@ -1827,12 +2350,45 @@
         });
       }
 
+      // Portfolio Lightbox
+      const lbDialog = document.getElementById('lightbox-dialog');
+      const lbTitle = document.getElementById('lb-title');
+      const lbLoc = document.getElementById('lb-loc');
+      const lbImg = document.getElementById('lb-img');
+      const lbDesc = document.getElementById('lb-desc');
+      const btnCloseLb = document.getElementById('btn-close-lightbox');
+      const btnLbEnquire = document.getElementById('btn-lb-enquire');
+      let currentLbTitle = '';
+      attachSafariLightDismiss(lbDialog);
+
+      document.querySelectorAll('.portfolio-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          if (!lbDialog) return;
+          currentLbTitle = card.getAttribute('data-lightbox-title') || '';
+          if (lbTitle) lbTitle.textContent = currentLbTitle;
+          if (lbLoc) lbLoc.textContent = card.getAttribute('data-lightbox-loc') || '';
+          if (lbImg) {
+            lbImg.src = card.getAttribute('data-lightbox-img') || '';
+            lbImg.alt = currentLbTitle;
+          }
+          if (lbDesc) lbDesc.textContent = card.getAttribute('data-lightbox-desc') || '';
+          lbDialog.showModal();
+        });
+      });
+      if (btnCloseLb && lbDialog) btnCloseLb.addEventListener('click', () => lbDialog.close());
+      if (btnLbEnquire && lbDialog) {
+        btnLbEnquire.addEventListener('click', () => {
+          lbDialog.close();
+          openQuoteDialog(currentLbTitle);
+        });
+      }
+
+      // Consultation Dialog
       const quoteDialog = document.getElementById('quote-dialog');
       const quoteForm = document.getElementById('quote-form');
       const quoteScopeInput = document.getElementById('q-scope');
       const quoteSuccess = document.getElementById('quote-success');
       const btnCloseQuote = document.getElementById('btn-close-quote');
-
       attachSafariLightDismiss(quoteDialog);
 
       function openQuoteDialog(prefillScope) {
@@ -1854,7 +2410,7 @@
           const name = (document.getElementById('q-name')?.value || '').trim();
           const suburb = (document.getElementById('q-suburb')?.value || '').trim();
           const budget = (document.getElementById('q-budget')?.value || '').trim();
-          quoteSuccess.innerHTML = `<strong>Thank you, ${name.replace(/</g, '&lt;')}.</strong> Your consultation request for <strong>${suburb.replace(/</g, '&lt;')}</strong> (${budget.replace(/</g, '&lt;')}) has been received. Our lead landscaper will call you within one business day to confirm your on-site walkthrough.`;
+          quoteSuccess.innerHTML = `<strong>Thank you, ${name.replace(/</g, '&lt;')}.</strong> Your consultation request for <strong>${suburb.replace(/</g, '&lt;')}</strong> (${budget.replace(/</g, '&lt;')}) has been received. Our principal landscaper will call you within one business day to confirm your on-site walkthrough.`;
           quoteSuccess.classList.add('visible');
           quoteForm.reset();
         });
@@ -1865,17 +2421,13 @@
       const btnMobMenu = document.getElementById('btn-mobile-menu');
       const btnCloseMob = document.getElementById('btn-close-mobile-nav');
       attachSafariLightDismiss(mobDialog);
-      if (btnMobMenu && mobDialog) {
-        btnMobMenu.addEventListener('click', () => mobDialog.showModal());
-      }
-      if (btnCloseMob && mobDialog) {
-        btnCloseMob.addEventListener('click', () => mobDialog.close());
-      }
+      if (btnMobMenu && mobDialog) btnMobMenu.addEventListener('click', () => mobDialog.showModal());
+      if (btnCloseMob && mobDialog) btnCloseMob.addEventListener('click', () => mobDialog.close());
       document.querySelectorAll('.mob-nav-link').forEach((link) => {
         link.addEventListener('click', () => { if (mobDialog && mobDialog.open) mobDialog.close(); });
       });
 
-      // 5. Scroll Reveal Observer
+      // Scroll Reveal Observer
       const revealEls = document.querySelectorAll('.reveal-item');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
@@ -1885,7 +2437,7 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1 });
         revealEls.forEach((el) => io.observe(el));
       } else {
         revealEls.forEach((el) => el.classList.add('is-visible'));
