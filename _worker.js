@@ -10944,17 +10944,6 @@ export default {
         runInBg(ctx, (async () => {
           try {
             await recordD1TrackingEvent(env, {
-              slug: resolvedSlug,
-              clientId: effectiveClient.id || rawCid,
-              eventType: 'demo_view',
-              device,
-              userAgent: ua,
-              businessName: bizName,
-              knownClient: mergedClient
-            });
-            const deviceVi = device === 'Mobile' ? 'Điện thoại' : 'Máy tính';
-            await recordActivityAndNotify({
-              type: 'demo_self_unlocked',
               title: '🔓 Khách vừa tự mở khoá xem lại mẫu Web (48 giờ)!',
               message: `${bizName} vừa bấm nút mở khoá để xem lại trang web mẫu thêm 48 giờ (bằng ${deviceVi})! Khách đang rất quan tâm — hãy liên hệ chốt đơn ngay!`,
               clientName: bizName,
