@@ -496,30 +496,146 @@
       transform-origin: center 55%;
       will-change: transform;
     }
-    .hero-living-stage img {
+    #hero-oil-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      z-index: 1;
     }
-    .hero-living-canvas {
+    .hero-living-layer {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      display: block;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+    .hero-waterfall-veil {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
       z-index: 2;
-      display: block;
+      clip-path: polygon(22.4% 51.8%, 32.2% 52.0%, 35.6% 65.4%, 26.6% 66.2%);
+      background-image: repeating-linear-gradient(
+        180deg,
+        rgba(255, 250, 232, 0) 0%,
+        rgba(255, 248, 222, 0.36) 24%,
+        rgba(255, 255, 248, 0.10) 48%,
+        rgba(243, 223, 178, 0.32) 74%,
+        rgba(255, 250, 232, 0) 100%
+      );
+      background-size: 100% 34%;
+      mix-blend-mode: soft-light;
+      opacity: 0.72;
+      filter: blur(1px);
+    }
+    .hero-waterfall-mist {
+      position: absolute;
+      left: 22.5%;
+      top: 62.6%;
+      width: 17.5%;
+      height: 5.2%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, rgba(255, 251, 238, 0.56) 0%, rgba(246, 234, 200, 0.22) 52%, transparent 78%);
+      mix-blend-mode: screen;
+      filter: blur(2px);
+      opacity: 0.42;
+    }
+    .hero-gold-shimmer {
+      position: absolute;
+      left: 28%;
+      top: 66%;
+      width: 48%;
+      height: 22%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, rgba(243, 223, 178, 0.34) 0%, rgba(212, 155, 40, 0.14) 52%, transparent 78%);
+      mix-blend-mode: soft-light;
+      opacity: 0.22;
     }
     @media (prefers-reduced-motion: no-preference) {
       .hero-living-stage {
         animation: hero-canvas-breathe 20s ease-in-out infinite;
       }
       @keyframes hero-canvas-breathe {
-        0%, 100% { transform: scale(1.008) translate3d(0, 0, 0); }
-        50% { transform: scale(1.032) translate3d(0, -2.5px, 0); }
+        0%, 100% { transform: scale(1.01) translate3d(0, 0, 0); }
+        50% { transform: scale(1.036) translate3d(0, -2.5px, 0); }
+      }
+      .hero-branch-sway-l {
+        animation: hero-branch-breeze-l 9.4s ease-in-out infinite;
+      }
+      @keyframes hero-branch-breeze-l {
+        0%, 100% { transform: rotate(0deg) skewX(0deg); }
+        28% { transform: rotate(-1.55deg) skewX(-0.5deg); }
+        58% { transform: rotate(0.85deg) skewX(0.3deg); }
+        82% { transform: rotate(-0.95deg) skewX(-0.3deg); }
+      }
+      .hero-branch-sway-r {
+        animation: hero-branch-breeze-r 10.8s ease-in-out -2.1s infinite;
+      }
+      @keyframes hero-branch-breeze-r {
+        0%, 100% { transform: rotate(0deg) skewX(0deg); }
+        32% { transform: rotate(1.45deg) skewX(0.45deg); }
+        64% { transform: rotate(-0.85deg) skewX(-0.25deg); }
+        86% { transform: rotate(0.75deg) skewX(0.2deg); }
+      }
+      .hero-birds-glide {
+        animation: hero-birds-soar 19s ease-in-out infinite;
+      }
+      @keyframes hero-birds-soar {
+        0%, 100% { transform: translate3d(-8px, 4px, 0) scale(0.96); opacity: 0.88; }
+        50% { transform: translate3d(20px, -11px, 0) scale(1.04); opacity: 1; }
+      }
+      .hero-koi-red-swim {
+        animation: koi-red-glide 13.5s ease-in-out infinite;
+      }
+      @keyframes koi-red-glide {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) skewY(0deg); }
+        35% { transform: translate3d(-15px, 9px, 0) rotate(-2.2deg) skewY(1.2deg); }
+        68% { transform: translate3d(-22px, 14px, 0) rotate(1.4deg) skewY(-1deg); }
+      }
+      .hero-koi-gold-swim {
+        animation: koi-gold-glide 15.2s ease-in-out -3.5s infinite;
+      }
+      @keyframes koi-gold-glide {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) skewY(0deg); }
+        40% { transform: translate3d(16px, 8px, 0) rotate(2.1deg) skewY(-1.1deg); }
+        74% { transform: translate3d(24px, 12px, 0) rotate(-1.3deg) skewY(0.9deg); }
+      }
+      .hero-koi-pearl-swim {
+        animation: koi-pearl-glide 16.8s ease-in-out -6.2s infinite;
+      }
+      @keyframes koi-pearl-glide {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) skewY(0deg); }
+        42% { transform: translate3d(-18px, -9px, 0) rotate(1.8deg) skewY(1deg); }
+        76% { transform: translate3d(-24px, -13px, 0) rotate(-1.5deg) skewY(-0.9deg); }
+      }
+      .hero-waterfall-veil {
+        animation: wf-silk-pour 2.6s linear infinite;
+      }
+      @keyframes wf-silk-pour {
+        from { background-position: 0 0%; }
+        to { background-position: 0 100%; }
+      }
+      .hero-waterfall-mist {
+        animation: wf-mist-breathe 3.8s ease-in-out infinite;
+      }
+      @keyframes wf-mist-breathe {
+        0%, 100% { opacity: 0.34; transform: scale(0.95, 0.92); }
+        50% { opacity: 0.64; transform: scale(1.08, 1.12); }
+      }
+      .hero-gold-shimmer {
+        animation: pond-gold-breathe 7.2s ease-in-out infinite;
+      }
+      @keyframes pond-gold-breathe {
+        0%, 100% { opacity: 0.16; transform: translate3d(-4px, 0, 0) scale(0.98); }
+        50% { opacity: 0.42; transform: translate3d(6px, -2px, 0) scale(1.05); }
       }
     }
     .hero-float-caption {
@@ -1502,20 +1618,79 @@
           <div class="hero-art-wrap">
             <div class="hero-arch-frame">
               <div class="hero-living-stage">
+                <!-- Base Clean Oil-Painting Plate (French Gold-Leaf Impasto Villa) -->
                 <img
-                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg?v=20261204c"
-                  alt="Luxury Australian architectural villa with Spotted Gum pavilion, travertine spillover waterfall, floating stepping stones, and crystal-clear koi pond at golden hour"
+                  id="hero-oil-img"
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-living-clean.jpg?v=20261204d"
+                  alt="French gold-leaf impasto oil painting of a sunlit limestone luxury villa courtyard, cascading bronze waterfall, golden-amber koi pond, and olive wattle foliage"
                   fetchpriority="high"
                   width="1045"
                   height="1400"
                 >
-                <!-- 60fps Living Oil-Painting Canvas: Kinematic Swimming Koi, Cascading Waterfall & Sunset Birds -->
-                <canvas id="hero-living-canvas" class="hero-living-canvas" aria-hidden="true"></canvas>
+                <!-- Pure Sunlight Liquid-Gold Waterfall Sheen & Pond Gold-Leaf Breath -->
+                <div class="hero-waterfall-veil" aria-hidden="true"></div>
+                <div class="hero-waterfall-mist" aria-hidden="true"></div>
+                <div class="hero-gold-shimmer" aria-hidden="true"></div>
+                <!-- Separated True Oil-Painted Living Layers (Same Brushwork, Zero Vector) -->
+                <img
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-birds.webp?v=20261204d"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  onerror="document.querySelectorAll('.hero-living-layer').forEach(function(el){el.style.display='none';});var b=document.getElementById('hero-oil-img');if(b){b.src='https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg?v=20261204d';}"
+                  style="left: 33.684%; top: 23.0%; width: 11.005%; height: 4.357%;"
+                  class="hero-living-layer hero-birds-glide"
+                >
+                <img
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-koi-red.webp?v=20261204d"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  onerror="document.querySelectorAll('.hero-living-layer').forEach(function(el){el.style.display='none';});var b=document.getElementById('hero-oil-img');if(b){b.src='https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg?v=20261204d';}"
+                  style="left: 66.507%; top: 69.429%; width: 13.876%; height: 9.5%;"
+                  class="hero-living-layer hero-koi-red-swim"
+                >
+                <img
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-koi-gold.webp?v=20261204d"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  onerror="document.querySelectorAll('.hero-living-layer').forEach(function(el){el.style.display='none';});var b=document.getElementById('hero-oil-img');if(b){b.src='https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg?v=20261204d';}"
+                  style="left: 46.411%; top: 76.429%; width: 15.789%; height: 10.429%;"
+                  class="hero-living-layer hero-koi-gold-swim"
+                >
+                <img
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-koi-pearl.webp?v=20261204d"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  onerror="document.querySelectorAll('.hero-living-layer').forEach(function(el){el.style.display='none';});var b=document.getElementById('hero-oil-img');if(b){b.src='https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg?v=20261204d';}"
+                  style="left: 64.211%; top: 79.571%; width: 22.392%; height: 8.929%;"
+                  class="hero-living-layer hero-koi-pearl-swim"
+                >
+                <img
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-branch-l.webp?v=20261204d"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  onerror="document.querySelectorAll('.hero-living-layer').forEach(function(el){el.style.display='none';});var b=document.getElementById('hero-oil-img');if(b){b.src='https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg?v=20261204d';}"
+                  style="left: 0%; top: 0%; width: 41.818%; height: 22.5%; transform-origin: 0% 0%;"
+                  class="hero-living-layer hero-branch-sway-l"
+                >
+                <img
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-branch-r.webp?v=20261204d"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  onerror="document.querySelectorAll('.hero-living-layer').forEach(function(el){el.style.display='none';});var b=document.getElementById('hero-oil-img');if(b){b.src='https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-sanctuary.jpg?v=20261204d';}"
+                  style="left: 60.67%; top: 0%; width: 39.33%; height: 21.143%; transform-origin: 100% 0%;"
+                  class="hero-living-layer hero-branch-sway-r"
+                >
               </div>
               <div class="hero-float-caption">
                 <div>
                   <small>Signature Estate Craft</small>
-                  <p>Villa Travertine Falls &amp; Koi Sanctuary</p>
+                  <p>Limestone Water Court &amp; Koi Sanctuary</p>
                 </div>
                 <a href="#portfolio" class="hero-caption-arrow" aria-label="View selected portfolio works">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
@@ -2302,494 +2477,6 @@
       document.querySelectorAll('.mob-nav-link').forEach((link) => {
         link.addEventListener('click', () => { if (mobDialog && mobDialog.open) mobDialog.close(); });
       });
-
-      // ======================================================================
-      // LIVING LUXURY VILLA ENGINE (60fps Retina Canvas: Koi, Waterfall, Birds)
-      // ======================================================================
-      (function initLivingSanctuaryCanvas() {
-        const canvas = document.getElementById('hero-living-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let W = 0, H = 0, dpr = 1;
-        let rafId = null;
-        let isVisible = true;
-
-        function resizeCanvas() {
-          const rect = canvas.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          W = rect.width;
-          H = rect.height;
-          canvas.width = Math.round(W * dpr);
-          canvas.height = Math.round(H * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas, { passive: true });
-
-        // Exact pixel-locked water pond polygon matching hero-sanctuary.jpg (1045x1400)
-        function clipPondPath() {
-          ctx.beginPath();
-          ctx.moveTo(0, H * 0.742);
-          ctx.lineTo(W * 0.285, H * 0.678);
-          ctx.lineTo(W * 0.215, H * 0.665);
-          ctx.lineTo(W * 0.440, H * 0.640);
-          ctx.lineTo(W * 0.525, H * 0.642);
-          ctx.lineTo(W * 0.648, H * 0.618);
-          ctx.lineTo(W * 0.946, H * 0.625);
-          ctx.lineTo(W * 0.918, H * 0.675);
-          ctx.lineTo(W * 0.885, H * 0.728);
-          ctx.lineTo(W * 0.848, H * 0.790);
-          ctx.lineTo(W * 0.805, H * 0.865);
-          ctx.lineTo(W * 0.748, H * 0.960);
-          ctx.lineTo(W * 0.735, H);
-          ctx.lineTo(0, H);
-          ctx.closePath();
-          ctx.clip();
-        }
-
-        // 1. Sunset Birds Flock (5 graceful gliding coastal birds across open golden-hour sky)
-        const birds = [
-          { offset: 0.06, baseY: 0.24, driftY: -0.10, speed: 0.036, scale: 1.05, flapRate: 4.1, phase: 0.0, alpha: 0.62, tint: '#4E3B2E' },
-          { offset: 0.14, baseY: 0.27, driftY: -0.11, speed: 0.035, scale: 0.86, flapRate: 4.5, phase: 1.7, alpha: 0.54, tint: '#5A4535' },
-          { offset: 0.23, baseY: 0.20, driftY: -0.09, speed: 0.034, scale: 0.74, flapRate: 4.8, phase: 3.1, alpha: 0.46, tint: '#66503F' },
-          { offset: 0.54, baseY: 0.29, driftY: -0.13, speed: 0.029, scale: 0.64, flapRate: 5.1, phase: 0.9, alpha: 0.40, tint: '#6E5A49' },
-          { offset: 0.61, baseY: 0.26, driftY: -0.12, speed: 0.029, scale: 0.52, flapRate: 5.4, phase: 2.5, alpha: 0.34, tint: '#7A6756' }
-        ];
-
-        function drawBirds(t) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(0, 0, W, H * 0.37);
-          ctx.clip();
-
-          for (let i = 0; i < birds.length; i++) {
-            const b = birds[i];
-            const progress = ((t * b.speed + b.offset) % 1.24) - 0.12;
-            const bx = progress * W;
-            const arcY = Math.sin(progress * Math.PI) * -0.028;
-            const bobY = Math.sin(t * 1.4 + b.phase) * 0.004;
-            const by = (b.baseY + progress * b.driftY + arcY + bobY) * H;
-            const s = Math.max(W * 0.020, 6.5) * b.scale;
-
-            // Natural flap -> glide rhythm (flap gently for ~60% of cycle, then soar smoothly)
-            const cycle = ((t * 0.36 + b.phase) % 1);
-            const isGliding = cycle > 0.62;
-            const wingLift = isGliding
-              ? Math.sin(t * 1.8 + b.phase) * 0.14 - 0.12
-              : Math.sin(t * b.flapRate + b.phase) * 0.68;
-
-            const tilt = -0.12 + wingLift * 0.08;
-            ctx.save();
-            ctx.translate(bx, by);
-            ctx.rotate(tilt);
-            ctx.strokeStyle = b.tint;
-            ctx.fillStyle = b.tint;
-            ctx.globalAlpha = b.alpha * Math.sin(Math.min(1, Math.max(0, (progress + 0.1) / 1.18)) * Math.PI);
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.lineWidth = Math.max(1.15, s * 0.155);
-
-            // Graceful curved gull/swallow wings
-            ctx.beginPath();
-            ctx.moveTo(-s * 1.05, wingLift * s * 0.72);
-            ctx.quadraticCurveTo(-s * 0.45, -s * 0.36 + wingLift * s * 0.15, 0, 0);
-            ctx.quadraticCurveTo(s * 0.45, -s * 0.36 + wingLift * s * 0.15, s * 1.05, wingLift * s * 0.72);
-            ctx.stroke();
-
-            // Subtle warm bird body center
-            ctx.beginPath();
-            ctx.ellipse(0, s * 0.03, s * 0.17, s * 0.08, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-          ctx.restore();
-        }
-
-        // 2. Kinematic Swimming Koi Fish (5 distinct painterly Japanese Koi with 11-joint undulating spines)
-        const koiSpecs = [
-          {
-            // Large Lead Kohaku (Ivory + Vermilion Terracotta saddles)
-            cx: 0.42, cy: 0.778, rx: 0.26, ry: 0.058, fx: 0.155, fy: 0.215, phase: 0.3,
-            size: 1.08, bodyBase: '#FCF5E8', finColor: 'rgba(255, 250, 240, 0.68)',
-            spots: [{ pos: 0.14, r: 0.44, col: '#D64823' }, { pos: 0.44, r: 0.48, col: '#DF5D2C' }, { pos: 0.72, r: 0.30, col: '#C9411F' }]
-          },
-          {
-            // Yamabuki Ogon (Luminous Antique Craft Gold)
-            cx: 0.50, cy: 0.728, rx: 0.25, ry: 0.044, fx: -0.145, fy: 0.195, phase: 2.1,
-            size: 0.92, bodyBase: '#E9AE3D', finColor: 'rgba(252, 231, 178, 0.64)',
-            spots: [{ pos: 0.22, r: 0.36, col: '#F5CB69' }, { pos: 0.56, r: 0.38, col: '#D28624' }]
-          },
-          {
-            // Tancho Pearl (Pure Ivory with iconic crimson forehead crown)
-            cx: 0.33, cy: 0.818, rx: 0.22, ry: 0.038, fx: 0.135, fy: -0.185, phase: 4.0,
-            size: 0.96, bodyBase: '#FFFDF7', finColor: 'rgba(255, 255, 252, 0.72)',
-            spots: [{ pos: 0.10, r: 0.34, col: '#D43F22' }, { pos: 0.52, r: 0.24, col: '#F3DFC2' }]
-          },
-          {
-            // Sanke Warm Apricot-Copper
-            cx: 0.59, cy: 0.782, rx: 0.17, ry: 0.048, fx: -0.17, fy: -0.23, phase: 5.2,
-            size: 0.84, bodyBase: '#E47B38', finColor: 'rgba(255, 236, 214, 0.62)',
-            spots: [{ pos: 0.28, r: 0.34, col: '#FFF8EC' }, { pos: 0.48, r: 0.22, col: '#3B281E' }, { pos: 0.65, r: 0.28, col: '#FFF5E4' }]
-          },
-          {
-            // Young Kohaku near right stepping stones & Villa reflections
-            cx: 0.63, cy: 0.688, rx: 0.16, ry: 0.032, fx: 0.185, fy: 0.24, phase: 1.4,
-            size: 0.70, bodyBase: '#FAF1E2', finColor: 'rgba(255, 248, 235, 0.58)',
-            spots: [{ pos: 0.20, r: 0.40, col: '#DC5B2A' }, { pos: 0.58, r: 0.34, col: '#E37A38' }]
-          }
-        ];
-
-        function koiPosAt(k, time) {
-          const x = k.cx + Math.cos(time * k.fx + k.phase) * k.rx + Math.sin(time * k.fx * 0.5 + k.phase) * (k.rx * 0.18);
-          const y = k.cy + Math.sin(time * k.fy + k.phase * 1.3) * k.ry;
-          return { x: x * W, y: y * H };
-        }
-
-        function drawOneKoi(k, t) {
-          const segCount = 13;
-          const headNow = koiPosAt(k, t);
-          const headAhead = koiPosAt(k, t + 0.18);
-          const headBehind = koiPosAt(k, t - 0.18);
-          const headFarBehind = koiPosAt(k, t - 0.55);
-
-          const heading = Math.atan2(headAhead.y - headBehind.y, headAhead.x - headBehind.x);
-          const prevHeading = Math.atan2(headNow.y - headFarBehind.y, headNow.x - headFarBehind.x);
-          let turnDelta = heading - prevHeading;
-          while (turnDelta > Math.PI) turnDelta -= Math.PI * 2;
-          while (turnDelta < -Math.PI) turnDelta += Math.PI * 2;
-          const clampedTurn = Math.max(-0.45, Math.min(0.45, turnDelta));
-
-          // Natural perspective depth scaling (smaller toward back of pond, larger in foreground)
-          const depthT = Math.max(0, Math.min(1, (headNow.y / H - 0.63) / 0.23));
-          const depthScale = (0.64 + depthT * 0.48) * k.size;
-          const bodyLen = W * 0.118 * depthScale;
-          const segStep = bodyLen / (segCount - 1);
-          const halfWMax = bodyLen * 0.148;
-
-          // Build smooth, elongated 13-joint kinematic spine extending backwards from head
-          const spine = [{ x: headNow.x, y: headNow.y, ang: heading }];
-          const swimFreq = 4.4;
-          const backBase = heading + Math.PI;
-          for (let i = 1; i < segCount; i++) {
-            const frac = i / (segCount - 1);
-            const curveBend = -clampedTurn * frac * 1.15;
-            const swimWave = Math.sin(t * swimFreq - i * 0.52 + k.phase) * frac * frac * 0.28;
-            const segAng = backBase + curveBend + swimWave;
-            const prev = spine[i - 1];
-            // Slight perspective vertical foreshortening on water plane (0.82)
-            const sx = prev.x + Math.cos(segAng) * segStep;
-            const sy = prev.y + Math.sin(segAng) * segStep * 0.82;
-            spine.push({ x: sx, y: sy, ang: segAng - Math.PI });
-          }
-
-          // Sleek, authentic Japanese Koi width envelope (rounded nose -> broad shoulders -> slender tail peduncle)
-          const widths = [0.30, 0.72, 0.96, 1.0, 0.94, 0.82, 0.68, 0.54, 0.40, 0.28, 0.18, 0.11, 0.06];
-          const leftEdge = [];
-          const rightEdge = [];
-          for (let i = 0; i < segCount; i++) {
-            const p = spine[i];
-            const prev = spine[Math.max(0, i - 1)];
-            const next = spine[Math.min(segCount - 1, i + 1)];
-            const tang = Math.atan2(next.y - prev.y, next.x - prev.x);
-            const norm = tang + Math.PI / 2;
-            const hw = halfWMax * widths[i];
-            leftEdge.push({ x: p.x + Math.cos(norm) * hw, y: p.y + Math.sin(norm) * hw * 0.86, tang });
-            rightEdge.push({ x: p.x - Math.cos(norm) * hw, y: p.y - Math.sin(norm) * hw * 0.86, tang });
-          }
-
-          // Smooth organic spline body path (zero polygonal corners)
-          function traceSmoothBody(ox, oy) {
-            const snoutX = spine[0].x + Math.cos(heading) * (segStep * 0.85) + ox;
-            const snoutY = spine[0].y + Math.sin(heading) * (segStep * 0.85) * 0.82 + oy;
-            ctx.beginPath();
-            ctx.moveTo(snoutX, snoutY);
-            for (let i = 0; i < segCount - 1; i++) {
-              const mx = (leftEdge[i].x + leftEdge[i + 1].x) * 0.5 + ox;
-              const my = (leftEdge[i].y + leftEdge[i + 1].y) * 0.5 + oy;
-              ctx.quadraticCurveTo(leftEdge[i].x + ox, leftEdge[i].y + oy, mx, my);
-            }
-            ctx.lineTo(spine[segCount - 1].x + ox, spine[segCount - 1].y + oy);
-            for (let i = segCount - 1; i > 0; i--) {
-              const mx = (rightEdge[i].x + rightEdge[i - 1].x) * 0.5 + ox;
-              const my = (rightEdge[i].y + rightEdge[i - 1].y) * 0.5 + oy;
-              ctx.quadraticCurveTo(rightEdge[i].x + ox, rightEdge[i].y + oy, mx, my);
-            }
-            ctx.quadraticCurveTo(rightEdge[0].x + ox, rightEdge[0].y + oy, snoutX, snoutY);
-            ctx.closePath();
-          }
-
-          // A. Soft blurred underwater shadow cast onto the riverbed pebbles
-          ctx.save();
-          ctx.fillStyle = 'rgba(6, 28, 27, 0.26)';
-          ctx.filter = 'blur(3px)';
-          traceSmoothBody(halfWMax * 0.55, halfWMax * 1.45);
-          ctx.fill();
-          ctx.restore();
-
-          // B. Delicate swept-back translucent pectoral fins (at shoulder segment 3)
-          const finBase = spine[3];
-          const shoulderTang = leftEdge[3].tang; // points from head toward tail
-          const finFlutter = Math.sin(t * swimFreq * 0.55 + k.phase) * 0.12;
-          ctx.save();
-          ctx.fillStyle = k.finColor;
-          ctx.globalAlpha = 0.56;
-          for (const side of [-1, 1]) {
-            ctx.save();
-            ctx.translate(finBase.x, finBase.y);
-            // Angle smoothly backward along the flank like a real cruising koi
-            ctx.rotate(shoulderTang + side * (0.58 + finFlutter));
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.quadraticCurveTo(halfWMax * 0.85, side * halfWMax * 0.72, halfWMax * 1.65, side * halfWMax * 0.42);
-            ctx.quadraticCurveTo(halfWMax * 0.95, side * halfWMax * 0.06, 0, 0);
-            ctx.fill();
-            ctx.restore();
-          }
-
-          // C. Flowing silky forked caudal (tail) fin extending cleanly along tail direction
-          const tailRoot = spine[segCount - 3];
-          const tailTip = spine[segCount - 1];
-          const tailDir = Math.atan2(tailTip.y - tailRoot.y, tailTip.x - tailRoot.x);
-          const tailWag = Math.sin(t * swimFreq - 6.8 + k.phase) * 0.24;
-          const tailLen = halfWMax * 2.25;
-          const tailSpread = halfWMax * 1.15;
-          ctx.save();
-          ctx.translate(tailTip.x, tailTip.y);
-          ctx.rotate(tailDir + tailWag);
-          ctx.globalAlpha = 0.62;
-          ctx.fillStyle = k.finColor;
-          ctx.beginPath();
-          ctx.moveTo(-halfWMax * 0.2, 0);
-          ctx.quadraticCurveTo(tailLen * 0.45, -tailSpread * 0.82, tailLen, -tailSpread * 0.76);
-          ctx.quadraticCurveTo(tailLen * 0.58, 0, tailLen, tailSpread * 0.76);
-          ctx.quadraticCurveTo(tailLen * 0.45, tailSpread * 0.82, -halfWMax * 0.2, 0);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-          ctx.restore();
-
-          // D. Painterly Koi Body + Natural Organic Markings (clipped strictly to smooth silhouette)
-          ctx.save();
-          ctx.globalAlpha = 0.86;
-          traceSmoothBody(0, 0);
-          ctx.fillStyle = k.bodyBase;
-          ctx.fill();
-
-          ctx.clip();
-          for (let s = 0; s < k.spots.length; s++) {
-            const sp = k.spots[s];
-            const idx = Math.min(segCount - 3, Math.max(1, Math.round(sp.pos * (segCount - 2))));
-            const p = spine[idx];
-            ctx.fillStyle = sp.col;
-            ctx.beginPath();
-            ctx.ellipse(p.x, p.y, halfWMax * sp.r * 2.45, halfWMax * sp.r * 1.25, leftEdge[idx].tang, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          // Soft sunlit dorsal ridge sheen
-          ctx.strokeStyle = 'rgba(255, 253, 245, 0.36)';
-          ctx.lineWidth = halfWMax * 0.38;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(spine[1].x, spine[1].y);
-          for (let i = 2; i < segCount - 2; i++) ctx.lineTo(spine[i].x, spine[i].y);
-          ctx.stroke();
-
-          // Tiny delicate dark koi eyes near the snout
-          const eyeP = spine[1];
-          const eyeNorm = leftEdge[1].tang + Math.PI / 2;
-          const eyeOff = halfWMax * 0.48;
-          ctx.fillStyle = 'rgba(30, 22, 18, 0.72)';
-          ctx.beginPath();
-          ctx.arc(eyeP.x + Math.cos(eyeNorm) * eyeOff, eyeP.y + Math.sin(eyeNorm) * eyeOff * 0.86, Math.max(0.85, halfWMax * 0.14), 0, Math.PI * 2);
-          ctx.arc(eyeP.x - Math.cos(eyeNorm) * eyeOff, eyeP.y - Math.sin(eyeNorm) * eyeOff * 0.86, Math.max(0.85, halfWMax * 0.14), 0, Math.PI * 2);
-          ctx.fill();
-
-          // Soft turquoise-emerald water refraction glaze so koi looks truly submerged
-          ctx.fillStyle = `rgba(14, 86, 86, ${(0.24 - depthT * 0.10).toFixed(3)})`;
-          ctx.fillRect(headNow.x - bodyLen * 1.6, headNow.y - bodyLen * 1.6, bodyLen * 3.2, bodyLen * 3.2);
-          ctx.restore();
-        }
-
-        // 3. Waterfall Cascade + Splash Foam + Rising Mist + Concentric Ripples
-        const wfStreaks = Array.from({ length: 24 }, (_, i) => ({
-          u: (i + 0.5) / 24,
-          phase: (i * 0.37) % 1,
-          speed: 0.72 + (i % 5) * 0.11,
-          width: 1.0 + (i % 3) * 0.65,
-          alpha: 0.24 + (i % 4) * 0.11
-        }));
-
-        const mistPuffs = Array.from({ length: 14 }, (_, i) => ({
-          u: 0.05 + ((i * 0.19) % 0.90),
-          phase: (i * 0.29) % 1,
-          speed: 0.32 + (i % 3) * 0.08,
-          r: 2.2 + (i % 4) * 1.15
-        }));
-
-        function wfPoint(u, v) {
-          // Smooth parabolic cascade from brass blade (v=0) to pond splash (v=1)
-          const topX = (0.244 + u * 0.148) * W;
-          const topY = (0.539 + u * 0.004) * H;
-          const botX = (0.304 + u * 0.130) * W;
-          const botY = (0.664 - u * 0.018) * H;
-          const ctrlX = (topX + botX) * 0.5 + W * 0.016;
-          const ctrlY = topY + (botY - topY) * 0.34;
-          const omt = 1 - v;
-          return {
-            x: omt * omt * topX + 2 * omt * v * ctrlX + v * v * botX,
-            y: omt * omt * topY + 2 * omt * v * ctrlY + v * v * botY
-          };
-        }
-
-        function drawPondSurfaceEffects(t) {
-          // Concentric expanding ripples from waterfall splash (0.370, 0.656)
-          const rxCenter = W * 0.370;
-          const ryCenter = H * 0.656;
-          for (let i = 0; i < 4; i++) {
-            const p = (t * 0.22 + i * 0.25) % 1;
-            const ease = 1 - Math.pow(1 - p, 2.2);
-            const alpha = Math.sin(p * Math.PI) * 0.38;
-            ctx.save();
-            ctx.strokeStyle = i % 2 === 0 ? `rgba(255, 253, 246, ${alpha.toFixed(3)})` : `rgba(243, 223, 178, ${(alpha * 0.85).toFixed(3)})`;
-            ctx.lineWidth = 1.25 * (1 - p * 0.45);
-            ctx.beginPath();
-            ctx.ellipse(rxCenter, ryCenter + ease * H * 0.012, W * (0.06 + ease * 0.24), H * (0.012 + ease * 0.054), 0.02, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-          }
-
-          // Shimmering golden villa light reflections & water caustics on right side of pond
-          ctx.save();
-          ctx.lineCap = 'round';
-          for (let i = 0; i < 6; i++) {
-            const wy = H * (0.655 + i * 0.026);
-            const wx = W * (0.64 + Math.sin(t * 0.9 + i * 1.4) * 0.018);
-            const len = W * (0.11 + (i % 3) * 0.045);
-            const a = 0.10 + (Math.sin(t * 1.8 + i * 1.9) * 0.5 + 0.5) * 0.16;
-            ctx.strokeStyle = `rgba(248, 226, 174, ${a.toFixed(3)})`;
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.moveTo(wx, wy);
-            ctx.quadraticCurveTo(wx + len * 0.5, wy + Math.sin(t * 2 + i) * 2.2, wx + len, wy);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-
-        function drawWaterfall(t) {
-          ctx.save();
-          // Clip strictly to waterfall silhouette
-          ctx.beginPath();
-          ctx.moveTo(W * 0.242, H * 0.538);
-          ctx.lineTo(W * 0.394, H * 0.542);
-          ctx.quadraticCurveTo(W * 0.422, H * 0.585, W * 0.436, H * 0.648);
-          ctx.lineTo(W * 0.302, H * 0.666);
-          ctx.quadraticCurveTo(W * 0.286, H * 0.585, W * 0.242, H * 0.538);
-          ctx.closePath();
-          ctx.clip();
-
-          // Continuous silky falling water streaks
-          ctx.lineCap = 'round';
-          for (let i = 0; i < wfStreaks.length; i++) {
-            const s = wfStreaks[i];
-            const headV = (t * s.speed + s.phase) % 1.32;
-            const tailV = Math.max(0, headV - 0.34);
-            const clampHead = Math.min(1, headV);
-            if (clampHead <= tailV) continue;
-
-            const p0 = wfPoint(s.u, tailV);
-            const pMid = wfPoint(s.u, (tailV + clampHead) * 0.5);
-            const p1 = wfPoint(s.u, clampHead);
-            const fade = Math.sin((clampHead / 1.0) * Math.PI * 0.92);
-
-            ctx.strokeStyle = i % 3 === 0
-              ? `rgba(255, 249, 234, ${(s.alpha * fade).toFixed(3)})`
-              : `rgba(255, 255, 255, ${(s.alpha * fade).toFixed(3)})`;
-            ctx.lineWidth = s.width * (W / 460);
-            ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.quadraticCurveTo(pMid.x, pMid.y, p1.x, p1.y);
-            ctx.stroke();
-          }
-          ctx.restore();
-
-          // Aerated splash foam shimmer at base of waterfall
-          ctx.save();
-          const pulse = 0.92 + Math.sin(t * 3.2) * 0.08;
-          const grad = ctx.createRadialGradient(W * 0.369, H * 0.656, 2, W * 0.369, H * 0.656, W * 0.088 * pulse);
-          grad.addColorStop(0, 'rgba(255, 255, 255, 0.58)');
-          grad.addColorStop(0.5, 'rgba(240, 252, 248, 0.26)');
-          grad.addColorStop(1, 'rgba(240, 252, 248, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.ellipse(W * 0.369, H * 0.656, W * 0.088 * pulse, H * 0.017 * pulse, -0.10, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Rising delicate gossamer mist haze (soft radial gradients, zero hard bubble circles)
-          for (let i = 0; i < mistPuffs.length; i++) {
-            const m = mistPuffs[i];
-            const p = (t * m.speed + m.phase) % 1;
-            const base = wfPoint(m.u, 1);
-            const mx = base.x + Math.sin(p * 3.5 + i) * 4 + p * 5;
-            const my = base.y - p * (H * 0.032);
-            const radius = m.r * (1.8 + p * 2.6) * (W / 460);
-            const alpha = Math.sin(p * Math.PI) * 0.22;
-            const mg = ctx.createRadialGradient(mx, my, 0, mx, my, radius);
-            mg.addColorStop(0, `rgba(255, 253, 247, ${alpha.toFixed(3)})`);
-            mg.addColorStop(1, 'rgba(255, 253, 247, 0)');
-            ctx.fillStyle = mg;
-            ctx.beginPath();
-            ctx.arc(mx, my, radius, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        function renderFrame(ms) {
-          if (!W || !H) resizeCanvas();
-          const t = ms * 0.001;
-          ctx.clearRect(0, 0, W, H);
-
-          // 1. Sunset sky birds
-          drawBirds(t);
-
-          // 2. Expansive Koi Pond (strictly clipped to water surface)
-          ctx.save();
-          clipPondPath();
-          for (let i = 0; i < koiSpecs.length; i++) {
-            drawOneKoi(koiSpecs[i], t);
-          }
-          drawPondSurfaceEffects(t);
-          ctx.restore();
-
-          // 3. Cascading waterfall & rising mist
-          drawWaterfall(t);
-        }
-
-        if (prefersReduced) {
-          // Render one serene composed frame with koi & birds visible
-          renderFrame(6400);
-          return;
-        }
-
-        function loop(ms) {
-          if (isVisible) renderFrame(ms);
-          rafId = requestAnimationFrame(loop);
-        }
-
-        if ('IntersectionObserver' in window) {
-          const heroIo = new IntersectionObserver((entries) => {
-            isVisible = entries[0] ? entries[0].isIntersecting : true;
-          }, { threshold: 0.02 });
-          heroIo.observe(canvas);
-        }
-        rafId = requestAnimationFrame(loop);
-      })();
 
       // Scroll Reveal Observer
       const revealEls = document.querySelectorAll('.reveal-item');
