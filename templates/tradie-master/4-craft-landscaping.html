@@ -38,14 +38,14 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--canvas); color: var(--ink); }
+    html { scroll-behavior: smooth; background: var(--canvas); color: var(--ink); overflow-x: clip; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--canvas);
       color: var(--ink);
       line-height: 1.65;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       position: relative;
     }
