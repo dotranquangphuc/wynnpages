@@ -334,6 +334,10 @@
       align-items: center;
     }
 
+    .hero-estate-shell {
+      position: relative;
+      width: 100%;
+    }
     /* Panoramic 3:2 French Gold-Leaf Estate Living Canvas Stage */
     .hero-estate-frame {
       position: relative;
@@ -426,6 +430,8 @@
       width: 24%;
       height: auto;
       transform-origin: 0% 0%;
+      mask-image: linear-gradient(180deg, black 74%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, black 74%, transparent 100%);
     }
     .hero-branch-r {
       right: -1%;
@@ -1463,18 +1469,18 @@
               width="411"
               height="296"
             >
+          </div>
 
-            <!-- Desktop Floating Caption & Credentials -->
-            <div class="hero-overlay-bar">
-              <div class="hero-overlay-caption">
-                <small>Signature Estate Craft</small>
-                <p>Limestone Water Court &amp; Koi Sanctuary</p>
-              </div>
-              <div class="hero-overlay-badges">
-                <span><span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>4.9</strong> (140+ QLD Homes)</span>
-                <span><strong>QBCC #1508429</strong> Structural</span>
-                <span><strong>$20M</strong> Insured &bull; <strong>6.5-Yr</strong> Warranty</span>
-              </div>
+          <!-- Floating Architectural Caption & Credentials (Overlay on Desktop, Clean Attached Card on Mobile) -->
+          <div class="hero-overlay-bar">
+            <div class="hero-overlay-caption">
+              <small>Signature Estate Craft</small>
+              <p>Limestone Water Court &amp; Koi Sanctuary</p>
+            </div>
+            <div class="hero-overlay-badges">
+              <span><span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>4.9</strong> (140+ QLD Homes)</span>
+              <span><strong>QBCC #1508429</strong> Structural</span>
+              <span><strong>$20M</strong> Insured &bull; <strong>6.5-Yr</strong> Warranty</span>
             </div>
           </div>
         </div>
@@ -2090,7 +2096,7 @@
         ['red', 'gold', 'pearl'].forEach((key) => {
           const img = new Image();
           img.decoding = 'async';
-          img.src = `${base}koi-sprite-${key}.webp?v=20261205`;
+          img.src = `${base}koi-sprite-${key}.webp?v=20261205b`;
           koiImgs[key] = img;
         });
 
