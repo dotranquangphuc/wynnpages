@@ -6029,7 +6029,9 @@ async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templa
   const isTradie = tplKey.startsWith('tradie-') || /(water|plumb|drain|gas|elec|build|construct|tile|tiling|roof|carpenter|concret|tradie|hvac|paint|solar|fenc|landscap|tool|hardware|civil|commercial)/i.test(searchCtx);
 
   let assetPath = '/templates/nails-atelier.html';
-  if (tplKey === 'tradie-luxury' || (!tplKey.startsWith('tradie-') && isTradie && /(build|architect|renov|luxury|home|interior|landscap|carpenter)/i.test(searchCtx))) {
+  if (tplKey === 'tradie-craft-landscaping') {
+    assetPath = '/templates/tradie-master/4-craft-landscaping.html';
+  } else if (tplKey === 'tradie-luxury' || (!tplKey.startsWith('tradie-') && isTradie && /(build|architect|renov|luxury|home|interior|landscap|carpenter)/i.test(searchCtx))) {
     assetPath = '/templates/tradie-master/2-luxury-builder.html';
   } else if (tplKey === 'tradie-b2b' || (!tplKey.startsWith('tradie-') && isTradie && /(tile|tiling|commercial|civil|concret|steel|screed|waterproof|b2b|tool|hardware)/i.test(searchCtx))) {
     assetPath = '/templates/tradie-master/3-b2b-contractor.html';
@@ -6064,9 +6066,10 @@ async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templa
     if (assetPath.includes('tradie-master')) {
       html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeBiz} | Official Website</title>`);
       html = html.replace(/<span class="brand-monogram">A<\/span>/g, `<span class="brand-monogram">${initial}</span>`);
-      html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS/g, safeBiz);
+      html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS|Alder &amp; Stone Landscapes|Alder & Stone Landscapes|Alder &amp; Stone|Alder & Stone/g, safeBiz);
       html = html.replace(/1300 999 999|1800 123 456/g, dPhone);
       html = html.replace(/tel:1300999999|tel:1800123456/g, `tel:${sPhone}`);
+      html = html.replace(/sms:1300999999|sms:1800123456/g, `sms:${sPhone}`);
     } else {
       const pal = ['01', '02', '03', '04', '05'].includes(tplKey.replace('nails-', '')) ? tplKey.replace('nails-', '') : '01';
       html = html.replace(/data-palette="0[1-5]"/, `data-palette="${pal}"`);

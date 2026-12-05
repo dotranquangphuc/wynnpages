@@ -5178,9 +5178,10 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
 
         html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeBiz} | Official Website</title>`);
         html = html.replace(/<span class="brand-monogram">A<\/span>/g, `<span class="brand-monogram">${initial}</span>`);
-        html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS|Alder &amp; Stone Landscapes|Alder & Stone Landscapes/g, safeBiz);
+        html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS|Alder &amp; Stone Landscapes|Alder & Stone Landscapes|Alder &amp; Stone|Alder & Stone/g, safeBiz);
         html = html.replace(/1300 999 999|1800 123 456/g, dPhone);
         html = html.replace(/tel:1300999999|tel:1800123456/g, `tel:${sPhone}`);
+        html = html.replace(/sms:1300999999|sms:1800123456/g, `sms:${sPhone}`);
         if (shortLoc) {
           html = html.replace(/across Queensland|across Australia|serving the Greater Region/gi, `across ${shortLoc}`);
         }
