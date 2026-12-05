@@ -866,12 +866,13 @@
 
     .calc-price-display {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(36px, 3.6vw, 48px);
+      font-size: clamp(32px, 3.0vw, 42px);
       font-weight: 600;
-      line-height: 1.06;
+      line-height: 1.08;
       color: #FCF9F4;
       margin-top: 8px;
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
     }
 
     .calc-price-display small {
@@ -1793,23 +1794,30 @@
         padding: 0 10px;
       }
       #atelier-nav-shell {
-        padding: 7px 10px 7px 12px;
+        padding: 7px 9px 7px 11px;
+        gap: 8px;
+      }
+      .brand-link {
+        gap: 8px;
       }
       .brand-monogram {
-        width: 32px;
-        height: 32px;
-        font-size: 17px;
+        width: 31px;
+        height: 31px;
+        font-size: 16px;
       }
       #nav-salon-name {
-        font-size: 18.5px;
+        font-size: 17.5px;
       }
       #nav-salon-sub {
-        font-size: 7.8px;
-        letter-spacing: 0.13em;
+        font-size: 7.2px;
+        letter-spacing: 0.09em;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .nav-cta-pill {
-        padding: 8px 13px;
-        font-size: 11.5px;
+        padding: 8px 12px;
+        font-size: 11px;
+        gap: 5px;
       }
 
       .hero-section {
@@ -2019,7 +2027,7 @@
             </h1>
 
             <p class="hero-subheadline" data-reveal style="--delay: 140ms;">
-              Bespoke sandstone courtyards, Australian hardwood pavilions, and subtropical planting—built to endure Queensland’s climate with QBCC-licensed precision across Queensland.
+              Bespoke sandstone courtyards, Australian hardwood pavilions, and subtropical planting—built to endure Queensland’s climate with QBCC-licensed precision.
             </p>
 
             <div class="hero-cta-group" data-reveal style="--delay: 200ms;">
