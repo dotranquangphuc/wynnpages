@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload responsive WebP Hero for instant mobile & desktop LCP -->
-  <link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide-m.webp?v=20261205" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide.webp?v=20261205" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide-m.webp?v=20261205c" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide.webp?v=20261205c" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -369,24 +369,24 @@
       display: block;
       z-index: 1;
     }
-    /* Layer 2: Seamless Drifting French Impasto Clouds (pure GPU transform) */
+    /* Layer 2: Subtle, Slow Drifting French Impasto Clouds (pure GPU transform) */
     .hero-clouds-wrap {
       position: absolute;
       left: 0;
       right: 0;
       top: 0;
-      height: 36%;
+      height: 27%;
       overflow: hidden;
       pointer-events: none;
       z-index: 2;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.65) 55%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.65) 55%, transparent 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.52) 55%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.52) 55%, transparent 100%);
     }
     .hero-clouds-track {
       display: flex;
       width: 200%;
       height: 100%;
-      opacity: 0.72;
+      opacity: 0.36;
     }
     .hero-clouds-track img {
       width: 50%;
@@ -397,7 +397,7 @@
     }
     @media (prefers-reduced-motion: no-preference) {
       .hero-clouds-track {
-        animation: clouds-drift-loop 52s linear infinite;
+        animation: clouds-drift-loop 96s linear infinite;
       }
       @keyframes clouds-drift-loop {
         from { transform: translate3d(0, 0, 0); }
@@ -405,7 +405,7 @@
       }
     }
 
-    /* Layer 3: Ultra-light 60fps Canvas (4 Real Oil-Painted Bending Koi, Waterfall + Spreading Waves, 5 Flapping Sunset Birds) */
+    /* Layer 3: Ultra-light 60fps Canvas (Serene Silk-Tail Koi, Silky Waterfall + Ripples, Warm Firepit Glow, Calm Birds) */
     .hero-living-canvas {
       position: absolute;
       inset: 0;
@@ -416,7 +416,7 @@
       display: block;
     }
 
-    /* Layer 4: Foreground Real Oil-Painted Olive & Golden-Wattle Branches Visibly Swaying in the Breeze */
+    /* Layer 4: Foreground Real Oil-Painted Olive & Golden-Wattle Branches Gently Swaying in Breeze */
     .hero-branch {
       position: absolute;
       pointer-events: none;
@@ -427,35 +427,35 @@
     .hero-branch-l {
       left: -1%;
       top: -1%;
-      width: 24%;
+      width: 19%;
       height: auto;
       transform-origin: 0% 0%;
-      mask-image: linear-gradient(180deg, black 74%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, black 74%, transparent 100%);
+      mask-image: linear-gradient(180deg, black 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, black 72%, transparent 100%);
     }
     .hero-branch-r {
       right: -1%;
       top: -1%;
-      width: 23%;
+      width: 18%;
       height: auto;
       transform-origin: 100% 0%;
     }
     @media (prefers-reduced-motion: no-preference) {
       .hero-branch-l {
-        animation: branch-sway-left 7.4s ease-in-out infinite;
+        animation: branch-sway-left 10.6s ease-in-out infinite;
       }
       .hero-branch-r {
-        animation: branch-sway-right 8.8s ease-in-out -2.2s infinite;
+        animation: branch-sway-right 12.2s ease-in-out -3.1s infinite;
       }
       @keyframes branch-sway-left {
         0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
-        32% { transform: rotate(-2.5deg) translate3d(-2px, 1px, 0); }
-        68% { transform: rotate(1.7deg) translate3d(2px, -1px, 0); }
+        34% { transform: rotate(-1.9deg) translate3d(-1.5px, 1px, 0); }
+        68% { transform: rotate(1.3deg) translate3d(1.5px, -0.5px, 0); }
       }
       @keyframes branch-sway-right {
         0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
-        36% { transform: rotate(2.4deg) translate3d(2px, 1px, 0); }
-        70% { transform: rotate(-1.6deg) translate3d(-2px, -1px, 0); }
+        36% { transform: rotate(1.8deg) translate3d(1.5px, 1px, 0); }
+        70% { transform: rotate(-1.2deg) translate3d(-1.5px, -0.5px, 0); }
       }
     }
 
@@ -819,7 +819,7 @@
     .ba-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       border-radius: 20px;
       overflow: hidden;
       background: var(--canvas-deep);
@@ -1164,20 +1164,44 @@
       display: block;
       margin-bottom: 16px;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .form-field { display: flex; flex-direction: column; gap: 5px; }
-    .form-field.full { grid-column: 1 / -1; }
-    .form-field label {
+    /* Direct Call & Instant SMS Walkthrough Concierge Dialog */
+    .concierge-stack { display: flex; flex-direction: column; gap: 14px; }
+    .concierge-scope-card {
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #FAF4E9 0%, #F3E8D5 100%);
+      border: 1px solid var(--border-brass);
+    }
+    .concierge-scope-kicker {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .concierge-scope-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .concierge-suburb-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .concierge-suburb-row label {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
-    .field-hint { font-size: 11.5px; color: var(--ink-soft); }
-    .form-field input, .form-field select, .form-field textarea {
+    .concierge-suburb-row input {
       width: 100%;
-      padding: 11px 13px;
+      padding: 11px 14px;
       border-radius: 13px;
       border: 1px solid rgba(139, 94, 26, 0.24);
       background: #FFFFFF;
@@ -1185,35 +1209,94 @@
       font-family: inherit;
       font-size: 14px;
     }
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
-      outline: 2px solid rgba(150, 67, 43, 0.30);
+    .concierge-suburb-row input:focus {
+      outline: 2px solid rgba(150, 67, 43, 0.28);
       border-color: var(--accent);
     }
-    .field-error {
-      display: none;
-      font-size: 12px;
-      font-weight: 600;
-      color: #B42318;
-    }
-    :is(.form-field input, .form-field select, .form-field textarea):is(:user-invalid, .user-invalid-fallback) {
-      border-color: #B42318;
-      background-color: #FFF5F5;
-    }
-    :is(.form-field input, .form-field select, .form-field textarea):is(:user-invalid, .user-invalid-fallback) + .field-error {
-      display: block;
-    }
-    .quote-success {
-      display: none;
-      padding: 18px;
+    .concierge-call-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
       border-radius: 18px;
-      background: var(--pill-tint);
-      border: 1px solid var(--border-brass);
-      color: var(--accent-deep);
-      margin-top: 14px;
-      font-size: 13.5px;
-      line-height: 1.6;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+      color: #FFFBF4;
+      text-decoration: none;
+      border: 1px solid rgba(243, 223, 178, 0.42);
+      box-shadow: 0 14px 28px -12px rgba(122, 51, 30, 0.56), inset 0 1px 0 rgba(255, 248, 232, 0.24);
+      transition: transform 0.26s var(--ease-apple), box-shadow 0.26s ease;
     }
-    .quote-success.visible { display: block; }
+    .concierge-call-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px -12px rgba(122, 51, 30, 0.64);
+    }
+    .concierge-call-left { display: flex; align-items: center; gap: 13px; }
+    .concierge-call-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: rgba(255, 250, 240, 0.16);
+      border: 1px solid rgba(243, 223, 178, 0.44);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .concierge-call-title {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #FFFBF4;
+    }
+    .concierge-call-sub {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 248, 235, 0.84);
+      margin-top: 2px;
+    }
+    .concierge-live-pill {
+      padding: 5px 10px;
+      border-radius: 9999px;
+      background: rgba(243, 223, 178, 0.20);
+      border: 1px solid rgba(243, 223, 178, 0.42);
+      color: var(--brass-light);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .concierge-secondary-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 10px;
+    }
+    .concierge-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .concierge-trust-strip strong { color: var(--ink); }
+    .concierge-copy-status {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #EEF6F0;
+      border: 1px solid #BCDCC5;
+      color: #215732;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .concierge-copy-status.visible { display: block; }
 
     dialog.mobile-nav-dialog {
       margin: 14px 14px auto auto;
@@ -1310,7 +1393,9 @@
 
       .section-block { padding: 48px 0; }
       .estimator-controls, .estimator-summary { padding: 20px 18px; border-radius: 22px; }
-      .est-grid-2, .est-grid-3, .process-grid, .form-grid { grid-template-columns: 1fr; }
+      .est-grid-2, .est-grid-3, .process-grid, .concierge-secondary-grid { grid-template-columns: 1fr; }
+      .concierge-live-pill { display: none; }
+      .concierge-call-title { font-size: 22px; }
       .swatch-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .suburb-input-row { flex-direction: column; }
       .ba-shell { padding: 12px; border-radius: 22px; }
@@ -1424,36 +1509,36 @@
         <!-- Wide 3:2 French Gold-Leaf Impasto Estate Stage -->
         <div class="hero-estate-shell">
           <div class="hero-estate-frame" id="hero-estate-frame">
-            <!-- 1. Responsive WebP Base Masterpiece (65KB mobile / 162KB desktop -> Instant LCP) -->
+            <!-- 1. Responsive WebP Base Masterpiece (84KB mobile / 197KB desktop -> Instant LCP) -->
             <picture>
-              <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide-m.webp?v=20261205">
-              <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide.webp?v=20261205">
+              <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide-m.webp?v=20261205c">
+              <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide.webp?v=20261205c">
               <img
                 class="hero-base-img"
-                src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide.jpg?v=20261205"
-                alt="French gold-leaf impasto oil painting of an architectural limestone villa estate, cascading bronze waterfall, floating stepping stones, and reflecting koi pond"
-                width="1500"
-                height="1000"
+                src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-estate-wide.jpg?v=20261205c"
+                alt="French gold-leaf impasto oil painting of a Spotted Gum timber gazebo pavilion, sunken circular sandstone firepit, tiered limestone retaining walls with cascading bronze waterfall, curved travertine stepping stones, and sunlit emerald koi sanctuary"
+                width="1264"
+                height="848"
                 fetchpriority="high"
                 decoding="async"
               >
             </picture>
 
-            <!-- 2. Seamless Drifting French Impasto Clouds -->
+            <!-- 2. Subtle Slow Drifting French Impasto Clouds -->
             <div class="hero-clouds-wrap" aria-hidden="true">
               <div class="hero-clouds-track">
-                <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-clouds-drift.webp?v=20261205" alt="" decoding="async" width="960" height="250">
-                <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-clouds-drift.webp?v=20261205" alt="" decoding="async" width="960" height="250">
+                <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-clouds-drift.webp?v=20261205c" alt="" decoding="async" width="840" height="158">
+                <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-clouds-drift.webp?v=20261205c" alt="" decoding="async" width="840" height="158">
               </div>
             </div>
 
-            <!-- 3. 60fps Lightweight Living Canvas: 4 Real Oil-Painted Bending Koi, Waterfall + Spreading Waves & 5 Flapping Birds -->
+            <!-- 3. 60fps Lightweight Living Canvas: Serene Silk-Tail Koi, Silky Waterfall + Ripples, Firepit Glow & Calm Birds -->
             <canvas id="estate-living-canvas" class="hero-living-canvas" aria-hidden="true"></canvas>
 
-            <!-- 4. Foreground Real Oil-Painted Olive & Golden-Wattle Branches Swaying in Breeze -->
+            <!-- 4. Foreground Real Oil-Painted Olive & Golden-Wattle Branches Gently Swaying in Breeze -->
             <img
               class="hero-branch hero-branch-l"
-              src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-branch-l.webp?v=20261205"
+              src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-branch-l.webp?v=20261205c"
               alt=""
               aria-hidden="true"
               decoding="async"
@@ -1462,7 +1547,7 @@
             >
             <img
               class="hero-branch hero-branch-r"
-              src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-branch-r.webp?v=20261205"
+              src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-layer-branch-r.webp?v=20261205c"
               alt=""
               aria-hidden="true"
               decoding="async"
@@ -1475,7 +1560,7 @@
           <div class="hero-overlay-bar">
             <div class="hero-overlay-caption">
               <small>Signature Estate Craft</small>
-              <p>Limestone Water Court &amp; Koi Sanctuary</p>
+              <p>Spotted Gum Gazebo, Water Court &amp; Koi Sanctuary</p>
             </div>
             <div class="hero-overlay-badges">
               <span><span class="stars-inline" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>4.9</strong> (140+ QLD Homes)</span>
@@ -1683,9 +1768,9 @@
 
         <div class="ba-shell" data-reveal>
           <div class="ba-stage" id="ba-stage" role="slider" tabindex="0" aria-label="Before and after backyard landscaping comparison" aria-valuemin="8" aria-valuemax="92" aria-valuenow="48">
-            <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/before-yard.jpg" alt="Overgrown Australian backyard prior to excavation and structural landscaping" loading="lazy" width="1400" height="1050">
+            <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/before-yard.webp?v=20261205c" alt="Overgrown Australian backyard prior to excavation and structural landscaping" loading="lazy" width="1376" height="768">
             <div class="ba-after-layer" id="ba-after-layer">
-              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/after-yard.jpg" alt="Completed backyard sanctuary with travertine paving, timber pergola, and sunken firepit" loading="lazy" width="1400" height="1050">
+              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/after-yard.webp?v=20261205c" alt="Completed backyard sanctuary with honed travertine paving, Spotted Gum pergola dining nook, and sunken sandstone firepit lounge" loading="lazy" width="1376" height="768">
             </div>
             <span class="ba-badge before">Before</span>
             <span class="ba-badge after">After &bull; 5 Weeks</span>
@@ -1980,7 +2065,7 @@
     </div>
   </dialog>
 
-  <!-- Site Quote Dialog (Modern Web Guidance :user-invalid + aria-invalid sync) -->
+  <!-- Direct Call & Instant SMS Walkthrough Concierge Dialog -->
   <dialog id="quote-dialog" class="atelier-dialog" closedby="any" aria-labelledby="quote-dialog-title">
     <div class="dialog-inner">
       <div class="dialog-head">
@@ -1993,47 +2078,50 @@
         </button>
       </div>
 
-      <form id="quote-form" class="form-grid" novalidate>
-        <div class="form-field">
-          <label for="q-name">Your Name</label>
-          <span id="q-name-hint" class="field-hint">First and last name</span>
-          <input id="q-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Claire Mitchell" aria-describedby="q-name-hint" data-error="q-name-err">
-          <div id="q-name-err" class="field-error">Please enter your full name.</div>
+      <div class="concierge-stack">
+        <div class="concierge-scope-card">
+          <span class="concierge-scope-kicker">Your Selected Project Brief</span>
+          <p class="concierge-scope-text" id="concierge-scope-display">Architectural Landscaping Walkthrough &amp; Fixed-Price Quote</p>
         </div>
-        <div class="form-field">
-          <label for="q-phone">Australian Mobile</label>
-          <span id="q-phone-hint" class="field-hint">Format: 0412 345 678</span>
-          <input id="q-phone" name="phone" type="tel" required pattern="[\d\s\+\-\(\)]{8,16}" autocomplete="tel" placeholder="0412 345 678" aria-describedby="q-phone-hint" data-error="q-phone-err">
-          <div id="q-phone-err" class="field-error">Please enter a valid Australian phone number.</div>
+
+        <div class="concierge-suburb-row">
+          <label for="concierge-suburb">Your Suburb / Postcode (Optional &mdash; pre-fills SMS)</label>
+          <input id="concierge-suburb" type="text" autocomplete="address-level2" placeholder="e.g. Paddington 4064, New Farm, Bulimba...">
         </div>
-        <div class="form-field">
-          <label for="q-suburb">Property Suburb</label>
-          <input id="q-suburb" name="suburb" type="text" required autocomplete="address-level2" placeholder="Paddington, QLD" data-error="q-suburb-err">
-          <div id="q-suburb-err" class="field-error">Please enter your suburb or postcode.</div>
-        </div>
-        <div class="form-field">
-          <label for="q-budget">Indicative Budget</label>
-          <select id="q-budget" name="budget">
-            <option value="$20k – $45k AUD">$20,000 &ndash; $45,000 AUD</option>
-            <option value="$45k – $85k AUD" selected>$45,000 &ndash; $85,000 AUD</option>
-            <option value="$85k – $150k+ AUD">$85,000 &ndash; $150,000+ AUD</option>
-          </select>
-        </div>
-        <div class="form-field full">
-          <label for="q-scope">Project Scope</label>
-          <input id="q-scope" name="scope" type="text" placeholder="e.g. Poolside travertine, limestone waterfall &amp; Spotted Gum pavilion">
-        </div>
-        <div class="form-field full">
-          <label for="q-notes">Property Notes (Optional)</label>
-          <textarea id="q-notes" name="notes" rows="2" placeholder="Slope, pool access, or preferred start month..."></textarea>
-        </div>
-        <div class="form-field full" style="margin-top:4px;">
-          <button type="submit" class="btn btn-primary" style="width:100%;">
-            <span>Request Free On-Site Quote &rarr;</span>
+
+        <!-- Primary CTA: Direct Call to Principal Landscaper -->
+        <a href="tel:1300999999" class="concierge-call-hero" id="btn-call-direct">
+          <span class="concierge-call-left">
+            <span class="concierge-call-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span>
+              <span class="concierge-call-title">Call 1300 999 999</span>
+              <span class="concierge-call-sub">Speak directly with our principal landscaper</span>
+            </span>
+          </span>
+          <span class="concierge-live-pill">Fastest</span>
+        </a>
+
+        <!-- Secondary CTA: Instant Pre-Filled SMS + Desktop Copy Helper -->
+        <div class="concierge-secondary-grid">
+          <a href="sms:1300999999" class="btn btn-brass" id="btn-sms-brief" style="width:100%;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Send Pre-Filled SMS &rarr;</span>
+          </a>
+          <button type="button" class="btn btn-secondary" id="btn-copy-brief" style="width:100%;">
+            <span>Copy Brief</span>
           </button>
         </div>
-      </form>
-      <div id="quote-success" class="quote-success" role="status" aria-live="polite"></div>
+
+        <div id="concierge-copy-status" class="concierge-copy-status" role="status" aria-live="polite"></div>
+
+        <div class="concierge-trust-strip">
+          <span><strong>Mon&ndash;Sat:</strong> 7:00 am &ndash; 5:00 pm</span>
+          <span><strong>Written Fixed Quote:</strong> Within 48 hrs</span>
+          <span><strong>QBCC #1508429</strong></span>
+        </div>
+      </div>
     </div>
   </dialog>
 
@@ -2062,11 +2150,12 @@
       const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
       // ======================================================================
-      // 1. ULTRA-LIGHT 60FPS LIVING FRENCH ESTATE CANVAS ENGINE (<0.5ms/frame)
-      //    - 4 Real Oil-Painted Koi Sprites bent dynamically into 16 spine slices
-      //    - Cascading Waterfall Filaments + 6 Spreading Golden Pond Ripples
-      //    - 5 Independent Flapping & Soaring Sunset Birds
-      //    - Auto-pauses offscreen via IntersectionObserver (ZERO mobile scroll jank!)
+      // 1. ULTRA-LIGHT 60FPS SERENE GAZEBO SANCTUARY CANVAS ENGINE (<0.4ms/frame)
+      //    - 5 Slow, Graceful Top-Down Silk-Tail Koi (13-joint Bézier spine)
+      //    - Slow, Silky Bronze Waterfall + 6 Gentle Spreading Pond Ripples
+      //    - Subtle Breathing Firepit & Gazebo Brass Lantern Warmth
+      //    - 4 Calm, Slow-Gliding Distant Coastal Sunset Birds
+      //    - Auto-pauses offscreen via IntersectionObserver (ZERO mobile jank!)
       // ======================================================================
       (function initEstateLivingCanvas() {
         const canvas = document.getElementById('estate-living-canvas');
@@ -2090,191 +2179,298 @@
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        // Load our 3 real oil-painted impasto Koi sprites (10-14KB each)
-        const base = 'https://wynnpages.com.au/assets/atelier/tradie-landscaping/';
-        const koiImgs = {};
-        ['red', 'gold', 'pearl'].forEach((key) => {
-          const img = new Image();
-          img.decoding = 'async';
-          img.src = `${base}koi-sprite-${key}.webp?v=20261205b`;
-          koiImgs[key] = img;
-        });
-
-        // Pond water clipping boundary matching hero-estate-wide.webp (1500x1000)
+        // Exact pond water boundary traced from the Gazebo Sanctuary painting
+        // Cleanly masks out the limestone retaining wall, sunken firepit, and 4 curved stepping stones
         function clipPond() {
           ctx.beginPath();
           ctx.moveTo(0, H * 0.785);
-          ctx.lineTo(W * 0.272, H * 0.688);
-          ctx.lineTo(W * 0.364, H * 0.652);
-          ctx.lineTo(W * 0.408, H * 0.614);
-          ctx.lineTo(W * 0.682, H * 0.614);
-          ctx.lineTo(W * 0.680, H * 0.655);
-          ctx.lineTo(W * 0.735, H * 0.725);
-          ctx.lineTo(W * 0.700, H * 0.798);
-          ctx.lineTo(W * 0.735, H * 0.888);
-          ctx.lineTo(W * 0.785, H * 0.925);
-          ctx.lineTo(W * 0.790, H);
+          ctx.lineTo(W * 0.12, H * 0.745);
+          ctx.lineTo(W * 0.24, H * 0.712);
+          ctx.lineTo(W * 0.36, H * 0.686);
+          ctx.lineTo(W * 0.502, H * 0.648);
+          ctx.lineTo(W * 0.562, H * 0.654);
+          ctx.lineTo(W * 0.564, H * 0.678);
+          ctx.lineTo(W * 0.608, H * 0.694);
+          ctx.lineTo(W * 0.668, H * 0.697);
+          ctx.lineTo(W * 0.718, H * 0.692);
+          ctx.lineTo(W * 0.716, H * 0.716);
+          ctx.lineTo(W * 0.714, H * 0.744);
+          ctx.lineTo(W * 0.742, H * 0.774);
+          ctx.lineTo(W * 0.770, H * 0.790);
+          ctx.lineTo(W * 0.772, H * 0.812);
+          ctx.lineTo(W * 0.846, H * 0.854);
+          ctx.lineTo(W * 0.892, H * 0.856);
+          ctx.lineTo(W * 0.896, H * 0.884);
+          ctx.lineTo(W * 0.992, H * 0.912);
+          ctx.lineTo(W, H * 0.922);
+          ctx.lineTo(W, H);
           ctx.lineTo(0, H);
           ctx.closePath();
           ctx.clip();
         }
 
-        // A. 5 Independent Flapping & Soaring Sunset Birds
+        // A. 4 Slow, Serene Distant Sunset Birds gliding unhurriedly in open champagne sky
         const birds = [
-          { off: 0.08, baseY: 0.27, driftY: -0.14, speed: 0.042, sc: 1.15, flap: 4.6, ph: 0.0, alpha: 0.66, col: '#5A412F' },
-          { off: 0.16, baseY: 0.31, driftY: -0.15, speed: 0.039, sc: 0.95, flap: 5.0, ph: 1.9, alpha: 0.56, col: '#694D38' },
-          { off: 0.24, baseY: 0.23, driftY: -0.12, speed: 0.041, sc: 0.82, flap: 5.3, ph: 3.4, alpha: 0.48, col: '#745943' },
-          { off: 0.56, baseY: 0.32, driftY: -0.16, speed: 0.034, sc: 0.72, flap: 5.6, ph: 1.1, alpha: 0.42, col: '#7B624C' },
-          { off: 0.64, baseY: 0.28, driftY: -0.14, speed: 0.033, sc: 0.58, flap: 5.9, ph: 2.8, alpha: 0.36, col: '#846D58' }
+          { x0: 0.16, y0: 0.10, sp: 0.018, sc: 1.00, ph: 0.4, flap: 2.5, amp: 0.011, alpha: 0.56 },
+          { x0: 0.23, y0: 0.145, sp: 0.016, sc: 0.80, ph: 2.1, flap: 2.7, amp: 0.009, alpha: 0.48 },
+          { x0: 0.54, y0: 0.085, sp: 0.014, sc: 0.72, ph: 4.0, flap: 2.3, amp: 0.008, alpha: 0.44 },
+          { x0: 0.68, y0: 0.13, sp: 0.017, sc: 0.86, ph: 5.2, flap: 2.6, amp: 0.010, alpha: 0.50 }
         ];
 
         function drawBirds(t) {
           ctx.save();
-          ctx.beginPath();
-          ctx.rect(0, 0, W, H * 0.42);
-          ctx.clip();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
           for (let i = 0; i < birds.length; i++) {
             const b = birds[i];
-            const p = ((t * b.speed + b.off) % 1.24) - 0.12;
-            const bx = p * W;
-            const by = (b.baseY + p * b.driftY - Math.sin(p * Math.PI) * 0.035 + Math.sin(t * 1.5 + b.ph) * 0.005) * H;
-            const s = Math.max(W * 0.014, 6.5) * b.sc;
+            const prog = (b.x0 + t * b.sp) % 1.24;
+            const bx = (prog - 0.12) * W;
+            const by = (b.y0 + Math.sin(t * 0.36 + b.ph) * b.amp) * H;
+            // Fade softly near edges
+            const edgeFade = Math.min(1, prog / 0.12) * Math.min(1, (1.24 - prog) / 0.14);
+            if (edgeFade <= 0.01) continue;
+            // Alternate calm soaring glide and gentle soft wingbeat
+            const glideGate = 0.45 + 0.55 * Math.max(0, Math.sin(t * 0.55 + b.ph));
+            const beat = Math.sin(t * b.flap + b.ph) * glideGate;
+            const span = W * 0.0105 * b.sc;
+            const lift = span * (0.28 + beat * 0.38);
+            const tipY = span * (-0.06 + beat * 0.46);
 
-            // Natural flap-flap -> glide cycle (never stiff!)
-            const cyc = (t * 0.38 + b.ph) % 1;
-            const flapVal = cyc > 0.62
-              ? Math.sin(t * 1.9 + b.ph) * 0.14 - 0.10
-              : Math.sin(t * b.flap + b.ph) * 0.72;
-
-            const edgeAlpha = Math.sin(Math.min(1, Math.max(0, (p + 0.10) / 1.18)) * Math.PI);
-            ctx.save();
-            ctx.translate(bx, by);
-            ctx.rotate(-0.14 + flapVal * 0.07);
-            ctx.globalAlpha = b.alpha * edgeAlpha;
-            ctx.strokeStyle = b.col;
-            ctx.fillStyle = b.col;
-            ctx.lineCap = 'round';
-            ctx.lineWidth = Math.max(1.25, s * 0.16);
+            ctx.strokeStyle = `rgba(92, 68, 48, ${(b.alpha * edgeFade).toFixed(3)})`;
+            ctx.lineWidth = Math.max(1.05, W * 0.0014 * b.sc);
             ctx.beginPath();
-            ctx.moveTo(-s * 1.1, flapVal * s * 0.72);
-            ctx.quadraticCurveTo(-s * 0.46, -s * 0.38 + flapVal * s * 0.16, 0, 0);
-            ctx.quadraticCurveTo(s * 0.46, -s * 0.38 + flapVal * s * 0.16, s * 1.1, flapVal * s * 0.72);
+            ctx.moveTo(bx - span, by - tipY);
+            ctx.quadraticCurveTo(bx - span * 0.42, by - lift, bx, by);
+            ctx.quadraticCurveTo(bx + span * 0.42, by - lift, bx + span, by - tipY);
             ctx.stroke();
-            ctx.beginPath();
-            ctx.ellipse(0, s * 0.03, s * 0.18, s * 0.08, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
           }
           ctx.restore();
         }
 
-        // B. 4 Real Oil-Painted Koi Fish Deformed Along Smooth 16-Slice Swimming Spines
-        const koiSwimmers = [
-          { key: 'red',   cx: 0.44, cy: 0.79, rx: 0.22, ry: 0.068, fx: 0.21,  fy: 0.29,  ph: 0.4,  sc: 1.04 },
-          { key: 'gold',  cx: 0.36, cy: 0.84, rx: 0.24, ry: 0.062, fx: -0.18, fy: 0.25,  ph: 2.3,  sc: 1.08 },
-          { key: 'pearl', cx: 0.51, cy: 0.75, rx: 0.18, ry: 0.056, fx: 0.17,  fy: -0.24, ph: 4.1,  sc: 0.96 },
-          { key: 'gold',  cx: 0.56, cy: 0.69, rx: 0.14, ry: 0.036, fx: -0.23, fy: -0.31, ph: 5.5,  sc: 0.68 }
+        // B. 5 Slow, Serene Top-Down Silk-Tail Japanese Koi (13-joint smooth Bézier spine)
+        const koiSpecs = [
+          {
+            // 1. Lead Kohaku (Luminous Ivory Pearl + Vermilion-Terracotta dorsal saddles)
+            cx: 0.42, cy: 0.80, rx: 0.18, ry: 0.052, fx: 0.095, fy: 0.125, ph: 0.5,
+            sc: 1.05, bodyBase: '#FFF9EE', finCol: 'rgba(255, 252, 244, 0.78)',
+            spots: [{ pos: 0.14, r: 0.44, col: '#D84722' }, { pos: 0.46, r: 0.48, col: '#E15E2B' }, { pos: 0.74, r: 0.30, col: '#CB401E' }]
+          },
+          {
+            // 2. Yamabuki Ogon (Luminous 24k Craft Gold)
+            cx: 0.28, cy: 0.835, rx: 0.16, ry: 0.044, fx: -0.082, fy: 0.110, ph: 2.3,
+            sc: 0.96, bodyBase: '#F2BE48', finCol: 'rgba(255, 240, 196, 0.74)',
+            spots: [{ pos: 0.22, r: 0.38, col: '#FCE08A' }, { pos: 0.58, r: 0.40, col: '#D48422' }]
+          },
+          {
+            // 3. Tancho Pearl (Pure Luminous White + iconic crimson crown)
+            cx: 0.50, cy: 0.758, rx: 0.15, ry: 0.042, fx: 0.088, fy: -0.118, ph: 4.1,
+            sc: 0.93, bodyBase: '#FFFFFF', finCol: 'rgba(255, 255, 252, 0.82)',
+            spots: [{ pos: 0.11, r: 0.36, col: '#D63E22' }, { pos: 0.55, r: 0.22, col: '#F6E5CB' }]
+          },
+          {
+            // 4. Sanke Apricot-Copper with Ivory & Ink accents
+            cx: 0.55, cy: 0.832, rx: 0.12, ry: 0.036, fx: -0.092, fy: -0.122, ph: 5.4,
+            sc: 0.84, bodyBase: '#E97D38', finCol: 'rgba(255, 240, 222, 0.72)',
+            spots: [{ pos: 0.28, r: 0.35, col: '#FFF9EE' }, { pos: 0.49, r: 0.21, col: '#342218' }, { pos: 0.66, r: 0.28, col: '#FFF6E8' }]
+          },
+          {
+            // 5. Young Kohaku gliding calmly near sunlit waterfall ripples
+            cx: 0.46, cy: 0.718, rx: 0.12, ry: 0.024, fx: 0.105, fy: 0.135, ph: 1.6,
+            sc: 0.69, bodyBase: '#FCF5E8', finCol: 'rgba(255, 250, 238, 0.68)',
+            spots: [{ pos: 0.20, r: 0.40, col: '#DF5A28' }, { pos: 0.58, r: 0.34, col: '#E67B38' }]
+          }
         ];
 
         function koiXY(k, time) {
-          const x = k.cx + Math.cos(time * k.fx + k.ph) * k.rx + Math.sin(time * k.fx * 0.5 + k.ph) * (k.rx * 0.16);
+          const x = k.cx + Math.cos(time * k.fx + k.ph) * k.rx + Math.sin(time * k.fx * 0.5 + k.ph) * (k.rx * 0.15);
           const y = k.cy + Math.sin(time * k.fy + k.ph * 1.25) * k.ry;
           return { x: x * W, y: y * H };
         }
 
-        function drawBendingOilKoi(k, t) {
-          const img = koiImgs[k.key];
-          if (!img || !img.complete || !img.naturalWidth) return;
+        function drawSilkTailKoi(k, t) {
+          const segCount = 13;
+          const headNow = koiXY(k, t);
+          const headAhead = koiXY(k, t + 0.28);
+          const headBehind = koiXY(k, t - 0.28);
+          const headFar = koiXY(k, t - 0.85);
 
-          const pNow = koiXY(k, t);
-          const pAhead = koiXY(k, t + 0.14);
-          const pBehind = koiXY(k, t - 0.14);
-          const pFar = koiXY(k, t - 0.48);
-
-          const heading = Math.atan2(pAhead.y - pBehind.y, pAhead.x - pBehind.x);
-          const prevHead = Math.atan2(pNow.y - pFar.y, pNow.x - pFar.x);
+          const heading = Math.atan2(headAhead.y - headBehind.y, headAhead.x - headBehind.x);
+          const prevHead = Math.atan2(headNow.y - headFar.y, headNow.x - headFar.x);
           let turn = heading - prevHead;
           while (turn > Math.PI) turn -= Math.PI * 2;
           while (turn < -Math.PI) turn += Math.PI * 2;
-          turn = Math.max(-0.55, Math.min(0.55, turn));
+          const clampedTurn = Math.max(-0.46, Math.min(0.46, turn));
 
-          // Perspective scaling (smaller near back of pond, richer in foreground)
-          const depth = Math.max(0, Math.min(1, (pNow.y / H - 0.64) / 0.28));
-          const targetW = W * (0.072 + depth * 0.048) * k.sc;
-          const targetH = targetW * (img.naturalHeight / img.naturalWidth);
+          // Perspective foreshortening across emerald pond depth
+          const depthT = Math.max(0, Math.min(1, (headNow.y / H - 0.67) / 0.24));
+          const depthScale = (0.64 + depthT * 0.46) * k.sc;
+          const bodyLen = W * 0.072 * depthScale;
+          const segStep = bodyLen / (segCount - 1);
+          const halfWMax = bodyLen * 0.142;
 
-          const slices = 16;
-          const srcStep = img.naturalWidth / slices;
-          const dstStep = targetW / slices;
-          const swimFreq = 5.2;
-
-          // Build curved 16-slice spine starting at snout (i=0) back to tail (i=slices)
-          const backAng = heading + Math.PI;
-          const pts = [{ x: pNow.x, y: pNow.y }];
-          for (let i = 1; i <= slices; i++) {
-            const frac = i / slices;
-            const bend = -turn * frac * 1.15;
-            const wave = Math.sin(t * swimFreq - i * 0.42 + k.ph) * frac * frac * 0.34;
-            const a = backAng + bend + wave;
-            const prev = pts[i - 1];
-            pts.push({
-              x: prev.x + Math.cos(a) * dstStep,
-              y: prev.y + Math.sin(a) * dstStep * 0.84
+          // Smooth 13-joint flexing spine with slow, hypnotic S-wave undulation
+          const spine = [{ x: headNow.x, y: headNow.y }];
+          const swimFreq = 2.45;
+          const backBase = heading + Math.PI;
+          for (let i = 1; i < segCount; i++) {
+            const frac = i / (segCount - 1);
+            const curveBend = -clampedTurn * frac * 1.16;
+            const swimWave = Math.sin(t * swimFreq - i * 0.46 + k.ph) * frac * frac * 0.28;
+            const segAng = backBase + curveBend + swimWave;
+            const prev = spine[i - 1];
+            spine.push({
+              x: prev.x + Math.cos(segAng) * segStep,
+              y: prev.y + Math.sin(segAng) * segStep * 0.80
             });
           }
 
-          // Flip sprite vertically when swimming left so dorsal highlight always faces upward naturally
-          const facingLeft = Math.cos(heading) < 0;
+          // Sleek Japanese Koi silhouette (rounded snout -> graceful shoulders -> slender tail peduncle)
+          const widths = [0.28, 0.70, 0.95, 1.0, 0.93, 0.80, 0.65, 0.51, 0.37, 0.25, 0.16, 0.10, 0.055];
+          const leftEdge = [];
+          const rightEdge = [];
+          for (let i = 0; i < segCount; i++) {
+            const p = spine[i];
+            const prev = spine[Math.max(0, i - 1)];
+            const next = spine[Math.min(segCount - 1, i + 1)];
+            const tang = Math.atan2(next.y - prev.y, next.x - prev.x);
+            const norm = tang + Math.PI / 2;
+            const hw = halfWMax * widths[i];
+            leftEdge.push({ x: p.x + Math.cos(norm) * hw, y: p.y + Math.sin(norm) * hw * 0.84, tang });
+            rightEdge.push({ x: p.x - Math.cos(norm) * hw, y: p.y - Math.sin(norm) * hw * 0.84, tang });
+          }
 
-          // Soft dark riverbed shadow underneath koi
+          function traceSmoothBody(ox, oy) {
+            const snoutX = spine[0].x + Math.cos(heading) * (segStep * 0.82) + ox;
+            const snoutY = spine[0].y + Math.sin(heading) * (segStep * 0.82) * 0.80 + oy;
+            ctx.beginPath();
+            ctx.moveTo(snoutX, snoutY);
+            for (let i = 0; i < segCount - 1; i++) {
+              const mx = (leftEdge[i].x + leftEdge[i + 1].x) * 0.5 + ox;
+              const my = (leftEdge[i].y + leftEdge[i + 1].y) * 0.5 + oy;
+              ctx.quadraticCurveTo(leftEdge[i].x + ox, leftEdge[i].y + oy, mx, my);
+            }
+            ctx.lineTo(spine[segCount - 1].x + ox, spine[segCount - 1].y + oy);
+            for (let i = segCount - 1; i > 0; i--) {
+              const mx = (rightEdge[i].x + rightEdge[i - 1].x) * 0.5 + ox;
+              const my = (rightEdge[i].y + rightEdge[i - 1].y) * 0.5 + oy;
+              ctx.quadraticCurveTo(rightEdge[i].x + ox, rightEdge[i].y + oy, mx, my);
+            }
+            ctx.quadraticCurveTo(rightEdge[0].x + ox, rightEdge[0].y + oy, snoutX, snoutY);
+            ctx.closePath();
+          }
+
+          // 1. Soft emerald riverbed shadow underneath koi (zero blur filter -> silky 120Hz!)
           ctx.save();
-          ctx.globalAlpha = 0.26;
-          ctx.fillStyle = '#0D1308';
-          ctx.translate(pNow.x + Math.cos(backAng) * targetW * 0.42 + 4, pNow.y + Math.sin(backAng) * targetW * 0.35 + 9);
-          ctx.rotate(heading);
-          ctx.beginPath();
-          ctx.ellipse(0, 0, targetW * 0.44, targetH * 0.22, 0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(4, 24, 18, 0.25)';
+          traceSmoothBody(halfWMax * 0.52, halfWMax * 1.40);
           ctx.fill();
           ctx.restore();
 
-          // Draw real oil-painted koi texture slice-by-slice along the flexing spine!
+          // 2. Sweeping gossamer-sheer pectoral fins sculling gently (shoulder segment 3)
+          const finBase = spine[3];
+          const shoulderTang = leftEdge[3].tang;
+          const finFlutter = Math.sin(t * swimFreq * 0.48 + k.ph) * 0.11;
           ctx.save();
-          ctx.globalAlpha = 0.80 + depth * 0.14;
-          for (let i = 0; i < slices; i++) {
-            const aPt = pts[i];     // closer to head
-            const bPt = pts[i + 1]; // closer to tail
-            const midX = (aPt.x + bPt.x) * 0.5;
-            const midY = (aPt.y + bPt.y) * 0.5;
-            const segAng = Math.atan2(aPt.y - bPt.y, aPt.x - bPt.x);
-            // Source x runs from right (head) toward left (tail)
-            const sx = img.naturalWidth - (i + 1) * srcStep;
-
+          ctx.fillStyle = k.finCol;
+          ctx.globalAlpha = 0.66;
+          for (const side of [-1, 1]) {
             ctx.save();
-            ctx.translate(midX, midY);
-            ctx.rotate(segAng);
-            if (facingLeft) ctx.scale(1, -1);
-            ctx.drawImage(img, sx, 0, srcStep + 0.8, img.naturalHeight, -dstStep * 0.55, -targetH * 0.5, dstStep * 1.18, targetH);
+            ctx.translate(finBase.x, finBase.y);
+            ctx.rotate(shoulderTang + side * (0.58 + finFlutter));
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(halfWMax * 0.96, side * halfWMax * 0.84, halfWMax * 1.88, side * halfWMax * 0.46);
+            ctx.quadraticCurveTo(halfWMax * 1.02, side * halfWMax * 0.08, 0, 0);
+            ctx.fill();
             ctx.restore();
           }
+
+          // 3. Flowing forked silk veil tail undulating gracefully along the slow swim wave
+          const tailRoot = spine[segCount - 3];
+          const tailTip = spine[segCount - 1];
+          const tailDir = Math.atan2(tailTip.y - tailRoot.y, tailTip.x - tailRoot.x);
+          const tailWag = Math.sin(t * swimFreq - 5.4 + k.ph) * 0.24;
+          const tailLen = halfWMax * 2.85;
+          const tailSpread = halfWMax * 1.42;
+          ctx.save();
+          ctx.translate(tailTip.x, tailTip.y);
+          ctx.rotate(tailDir + tailWag);
+          ctx.globalAlpha = 0.72;
+          ctx.fillStyle = k.finCol;
+          ctx.beginPath();
+          ctx.moveTo(-halfWMax * 0.22, 0);
+          ctx.quadraticCurveTo(tailLen * 0.44, -tailSpread * 0.90, tailLen, -tailSpread * 0.82);
+          ctx.quadraticCurveTo(tailLen * 0.54, 0, tailLen, tailSpread * 0.82);
+          ctx.quadraticCurveTo(tailLen * 0.44, tailSpread * 0.90, -halfWMax * 0.22, 0);
+          ctx.closePath();
+          ctx.fill();
+          // Delicate luminous silk veil edge highlight
+          ctx.strokeStyle = 'rgba(255, 255, 250, 0.34)';
+          ctx.lineWidth = Math.max(0.7, halfWMax * 0.08);
+          ctx.stroke();
+          ctx.restore();
+          ctx.restore();
+
+          // 4. Painterly Koi Body + Organic Dorsal Markings + Sunlit Emerald-Amber Water Glaze
+          ctx.save();
+          ctx.globalAlpha = 0.90;
+          traceSmoothBody(0, 0);
+          ctx.fillStyle = k.bodyBase;
+          ctx.fill();
+
+          ctx.clip();
+          for (let s = 0; s < k.spots.length; s++) {
+            const sp = k.spots[s];
+            const idx = Math.min(segCount - 3, Math.max(1, Math.round(sp.pos * (segCount - 2))));
+            const p = spine[idx];
+            ctx.fillStyle = sp.col;
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, halfWMax * sp.r * 2.45, halfWMax * sp.r * 1.25, leftEdge[idx].tang, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Sunlit golden-pearl dorsal sheen along spine
+          ctx.strokeStyle = 'rgba(255, 253, 240, 0.40)';
+          ctx.lineWidth = halfWMax * 0.36;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(spine[1].x, spine[1].y);
+          for (let i = 2; i < segCount - 2; i++) ctx.lineTo(spine[i].x, spine[i].y);
+          ctx.stroke();
+
+          // Tiny delicate koi eyes near rounded snout
+          const eyeP = spine[1];
+          const eyeNorm = leftEdge[1].tang + Math.PI / 2;
+          const eyeOff = halfWMax * 0.48;
+          ctx.fillStyle = 'rgba(24, 20, 16, 0.78)';
+          ctx.beginPath();
+          ctx.arc(eyeP.x + Math.cos(eyeNorm) * eyeOff, eyeP.y + Math.sin(eyeNorm) * eyeOff * 0.84, Math.max(0.85, halfWMax * 0.14), 0, Math.PI * 2);
+          ctx.arc(eyeP.x - Math.cos(eyeNorm) * eyeOff, eyeP.y - Math.sin(eyeNorm) * eyeOff * 0.84, Math.max(0.85, halfWMax * 0.14), 0, Math.PI * 2);
+          ctx.fill();
+
+          // Translucent emerald-teal pond depth glaze so Koi sit naturally inside the sunlit water
+          ctx.fillStyle = `rgba(12, 54, 42, ${(0.16 - depthT * 0.06).toFixed(3)})`;
+          ctx.fillRect(headNow.x - bodyLen * 1.6, headNow.y - bodyLen * 1.6, bodyLen * 3.2, bodyLen * 3.2);
           ctx.restore();
         }
 
-        // C. Flowing Golden-White Waterfall + 6 Spreading Water Ripples Across the Pond
-        const wfStreams = Array.from({ length: 22 }, (_, i) => ({
-          u: (i + 0.5) / 22,
-          ph: (i * 0.39) % 1,
-          sp: 0.78 + (i % 5) * 0.12,
-          w: 1.0 + (i % 3) * 0.65,
-          a: 0.26 + (i % 4) * 0.11
+        // C. Slow, Silky Bronze Waterfall + 6 Gentle Spreading Pond Ripples
+        const wfStreams = Array.from({ length: 26 }, (_, i) => ({
+          u: (i + 0.5) / 26,
+          ph: (i * 0.37) % 1,
+          sp: 0.36 + (i % 5) * 0.042,
+          w: 0.95 + (i % 3) * 0.55,
+          a: 0.22 + (i % 4) * 0.09
         }));
 
         function wfPt(u, v) {
-          const tx = (0.236 + u * 0.098) * W;
-          const ty = (0.518 + u * 0.010) * H;
-          const bx = (0.274 + u * 0.088) * W;
-          const by = (0.692 - u * 0.036) * H;
-          const cx = (tx + bx) * 0.5 + W * 0.012;
-          const cy = ty + (by - ty) * 0.36;
+          // Calibrated to the bronze spillway lip in hero-estate-wide.webp
+          const tx = (0.316 + u * 0.069) * W;
+          const ty = (0.595 - u * 0.007) * H;
+          const bx = (0.342 + u * 0.060) * W;
+          const by = (0.704 - u * 0.009) * H;
+          const cx = (tx + bx) * 0.5 + W * 0.007;
+          const cy = ty + (by - ty) * 0.38;
           const omt = 1 - v;
           return {
             x: omt * omt * tx + 2 * omt * v * cx + v * v * bx,
@@ -2283,64 +2479,75 @@
         }
 
         function drawSpreadingWaves(t) {
-          // 6 staggered painterly broken-arc water ripples spreading wide from waterfall plunge (0.318, 0.678)
-          const ox = W * 0.318;
-          const oy = H * 0.678;
+          // 6 slow, meditative gossamer ripples expanding smoothly from waterfall plunge (0.372, 0.704)
+          const ox = W * 0.372;
+          const oy = H * 0.704;
           ctx.save();
           ctx.lineCap = 'round';
           for (let i = 0; i < 6; i++) {
-            const p = (t * 0.20 + i / 6) % 1;
-            const ease = 1 - Math.pow(1 - p, 2.1);
-            const alpha = Math.sin(p * Math.PI) * 0.44;
-            const rx = W * (0.04 + ease * 0.34);
-            const ry = H * (0.012 + ease * 0.115);
-            const shiftX = ease * W * 0.055;
-            const shiftY = ease * H * 0.038;
+            const p = (t * 0.105 + i / 6) % 1;
+            const ease = 1 - Math.pow(1 - p, 2.2);
+            const alpha = Math.sin(p * Math.PI) * 0.34;
+            const rx = W * (0.032 + ease * 0.32);
+            const ry = H * (0.009 + ease * 0.098);
+            const shiftX = ease * W * 0.042;
+            const shiftY = ease * H * 0.032;
 
             ctx.strokeStyle = i % 2 === 0
-              ? `rgba(255, 250, 234, ${alpha.toFixed(3)})`
-              : `rgba(243, 219, 162, ${(alpha * 0.90).toFixed(3)})`;
-            ctx.lineWidth = Math.max(1.0, (2.0 - p * 0.9) * (W / 950));
-            ctx.setLineDash([W * 0.045, W * 0.018, W * 0.070, W * 0.022]);
-            ctx.lineDashOffset = -i * 22;
+              ? `rgba(255, 251, 238, ${alpha.toFixed(3)})`
+              : `rgba(245, 224, 170, ${(alpha * 0.88).toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.95, (1.85 - p * 0.85) * (W / 980));
+            ctx.setLineDash([W * 0.044, W * 0.020, W * 0.068, W * 0.024]);
+            ctx.lineDashOffset = -i * 20;
             ctx.beginPath();
-            ctx.ellipse(ox + shiftX, oy + shiftY, rx, ry, 0.04, 0, Math.PI * 2);
+            ctx.ellipse(ox + shiftX, oy + shiftY, rx, ry, 0.02, 0, Math.PI * 2);
             ctx.stroke();
           }
           ctx.setLineDash([]);
 
-          // Shimmering 24k gold-leaf reflection arcs dancing gently on the water
+          // Slow 24k gold-leaf sunlight reflections breathing gently across the emerald pond
           for (let i = 0; i < 5; i++) {
-            const wy = H * (0.71 + i * 0.045);
-            const wx = W * (0.43 + Math.sin(t * 0.8 + i * 1.6) * 0.022);
-            const len = W * (0.075 + (i % 3) * 0.035);
-            const a = 0.09 + (Math.sin(t * 1.7 + i * 2.1) * 0.5 + 0.5) * 0.18;
-            ctx.strokeStyle = `rgba(246, 222, 162, ${a.toFixed(3)})`;
-            ctx.lineWidth = 1.4;
+            const wy = H * (0.725 + i * 0.038);
+            const wx = W * (0.43 + Math.sin(t * 0.42 + i * 1.7) * 0.018);
+            const len = W * (0.070 + (i % 3) * 0.032);
+            const a = 0.07 + (Math.sin(t * 0.85 + i * 2.0) * 0.5 + 0.5) * 0.15;
+            ctx.strokeStyle = `rgba(248, 226, 168, ${a.toFixed(3)})`;
+            ctx.lineWidth = 1.25;
             ctx.beginPath();
             ctx.moveTo(wx, wy);
-            ctx.quadraticCurveTo(wx + len * 0.5, wy + Math.sin(t * 2 + i) * 2.0, wx + len, wy);
+            ctx.quadraticCurveTo(wx + len * 0.5, wy + Math.sin(t * 0.95 + i) * 1.6, wx + len, wy);
             ctx.stroke();
           }
+
+          // Soft warm firepit reflection rippling gently on the water below the circular sunken hearth
+          const fPulse = 0.88 + Math.sin(t * 1.9) * 0.12;
+          const fRef = ctx.createRadialGradient(W * 0.648, H * 0.742, 2, W * 0.648, H * 0.742, W * 0.068 * fPulse);
+          fRef.addColorStop(0, 'rgba(255, 214, 128, 0.24)');
+          fRef.addColorStop(0.55, 'rgba(240, 178, 76, 0.10)');
+          fRef.addColorStop(1, 'rgba(240, 178, 76, 0)');
+          ctx.fillStyle = fRef;
+          ctx.beginPath();
+          ctx.ellipse(W * 0.648, H * 0.742, W * 0.068 * fPulse, H * 0.026 * fPulse, 0, 0, Math.PI * 2);
+          ctx.fill();
           ctx.restore();
         }
 
         function drawWaterfall(t) {
           ctx.save();
           ctx.beginPath();
-          ctx.moveTo(W * 0.236, H * 0.518);
-          ctx.lineTo(W * 0.334, H * 0.528);
-          ctx.quadraticCurveTo(W * 0.354, H * 0.595, W * 0.362, H * 0.656);
-          ctx.lineTo(W * 0.274, H * 0.692);
-          ctx.quadraticCurveTo(W * 0.264, H * 0.602, W * 0.236, H * 0.518);
+          ctx.moveTo(W * 0.315, H * 0.594);
+          ctx.lineTo(W * 0.386, H * 0.587);
+          ctx.quadraticCurveTo(W * 0.398, H * 0.642, W * 0.404, H * 0.696);
+          ctx.lineTo(W * 0.340, H * 0.706);
+          ctx.quadraticCurveTo(W * 0.332, H * 0.648, W * 0.315, H * 0.594);
           ctx.closePath();
           ctx.clip();
 
           ctx.lineCap = 'round';
           for (let i = 0; i < wfStreams.length; i++) {
             const s = wfStreams[i];
-            const hv = (t * s.sp + s.ph) % 1.32;
-            const tv = Math.max(0, hv - 0.34);
+            const hv = (t * s.sp + s.ph) % 1.38;
+            const tv = Math.max(0, hv - 0.40);
             const ch = Math.min(1, hv);
             if (ch <= tv) continue;
             const p0 = wfPt(s.u, tv);
@@ -2348,7 +2555,7 @@
             const p1 = wfPt(s.u, ch);
             const fade = Math.sin(ch * Math.PI * 0.92);
             ctx.strokeStyle = i % 3 === 0
-              ? `rgba(255, 246, 224, ${(s.a * fade).toFixed(3)})`
+              ? `rgba(255, 245, 214, ${(s.a * fade).toFixed(3)})`
               : `rgba(255, 255, 252, ${(s.a * fade).toFixed(3)})`;
             ctx.lineWidth = s.w * (W / 860);
             ctx.beginPath();
@@ -2358,16 +2565,43 @@
           }
           ctx.restore();
 
-          // Soft aerated splash foam glow at waterfall impact
-          const pulse = 0.93 + Math.sin(t * 3.1) * 0.07;
-          const grad = ctx.createRadialGradient(W * 0.318, H * 0.676, 2, W * 0.318, H * 0.676, W * 0.068 * pulse);
-          grad.addColorStop(0, 'rgba(255, 253, 245, 0.62)');
-          grad.addColorStop(0.5, 'rgba(246, 232, 196, 0.28)');
-          grad.addColorStop(1, 'rgba(246, 232, 196, 0)');
+          // Soft serene aerated mist & splash bloom at waterfall plunge
+          const pulse = 0.94 + Math.sin(t * 1.45) * 0.06;
+          const grad = ctx.createRadialGradient(W * 0.372, H * 0.702, 2, W * 0.372, H * 0.702, W * 0.052 * pulse);
+          grad.addColorStop(0, 'rgba(255, 253, 246, 0.56)');
+          grad.addColorStop(0.55, 'rgba(248, 234, 198, 0.24)');
+          grad.addColorStop(1, 'rgba(248, 234, 198, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.ellipse(W * 0.318, H * 0.676, W * 0.068 * pulse, H * 0.020 * pulse, -0.22, 0, Math.PI * 2);
+          ctx.ellipse(W * 0.372, H * 0.702, W * 0.052 * pulse, H * 0.016 * pulse, -0.10, 0, Math.PI * 2);
           ctx.fill();
+        }
+
+        // D. Gentle Warm Living Glow for the Sunken Firepit & Hanging Gazebo Brass Lantern
+        function drawHearthGlow(t) {
+          ctx.save();
+          // Sunken sandstone firepit gentle warm flicker
+          const fp = 0.90 + Math.sin(t * 2.3) * 0.06 + Math.sin(t * 3.7 + 1.1) * 0.04;
+          const fg = ctx.createRadialGradient(W * 0.652, H * 0.646, 1, W * 0.652, H * 0.646, W * 0.046 * fp);
+          fg.addColorStop(0, 'rgba(255, 240, 182, 0.42)');
+          fg.addColorStop(0.45, 'rgba(248, 178, 64, 0.16)');
+          fg.addColorStop(1, 'rgba(248, 178, 64, 0)');
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(W * 0.652, H * 0.646, W * 0.046 * fp, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Gazebo hanging antique brass lantern warm breathing aura
+          const lp = 0.93 + Math.sin(t * 1.4 + 0.8) * 0.07;
+          const lg = ctx.createRadialGradient(W * 0.760, H * 0.415, 1, W * 0.760, H * 0.415, W * 0.042 * lp);
+          lg.addColorStop(0, 'rgba(255, 238, 176, 0.34)');
+          lg.addColorStop(0.5, 'rgba(244, 194, 96, 0.12)');
+          lg.addColorStop(1, 'rgba(244, 194, 96, 0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(W * 0.760, H * 0.415, W * 0.042 * lp, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
 
         function render(ms) {
@@ -2375,9 +2609,10 @@
           const t = ms * 0.001;
           ctx.clearRect(0, 0, W, H);
           drawBirds(t);
+          drawHearthGlow(t);
           ctx.save();
           clipPond();
-          for (let i = 0; i < koiSwimmers.length; i++) drawBendingOilKoi(koiSwimmers[i], t);
+          for (let i = 0; i < koiSpecs.length; i++) drawSilkTailKoi(koiSpecs[i], t);
           drawSpreadingWaves(t);
           ctx.restore();
           drawWaterfall(t);
@@ -2573,63 +2808,78 @@
       document.getElementById('btn-close-lightbox')?.addEventListener('click', () => lbDialog?.close());
       document.getElementById('btn-lb-enquire')?.addEventListener('click', () => { lbDialog?.close(); openQuoteDialog(currentLbTitle); });
 
+      // Direct Call & Pre-Filled SMS Walkthrough Concierge (Zero dead backend form!)
       const quoteDialog = document.getElementById('quote-dialog');
-      const quoteForm = document.getElementById('quote-form');
-      const quoteScopeInput = document.getElementById('q-scope');
-      const quoteSuccess = document.getElementById('quote-success');
+      const scopeDisplay = document.getElementById('concierge-scope-display');
+      const suburbConciergeInput = document.getElementById('concierge-suburb');
+      const smsBriefBtn = document.getElementById('btn-sms-brief');
+      const copyBriefBtn = document.getElementById('btn-copy-brief');
+      const copyStatus = document.getElementById('concierge-copy-status');
+      let activeScopeSummary = 'Architectural Landscaping Walkthrough & Fixed-Price Quote';
       attachSafariDismiss(quoteDialog);
+
+      function buildConciergeMessage() {
+        const sub = (suburbConciergeInput?.value || '').trim();
+        const locPart = sub ? ` in ${sub}` : '';
+        return `Hi Alder & Stone, I'd like to book a complimentary on-site walkthrough${locPart}. Project brief: ${activeScopeSummary}.`;
+      }
+
+      function syncConciergeLinks() {
+        const msg = buildConciergeMessage();
+        if (smsBriefBtn) {
+          smsBriefBtn.setAttribute('href', `sms:1300999999?&body=${encodeURIComponent(msg)}`);
+        }
+      }
 
       function openQuoteDialog(prefill) {
         if (!quoteDialog) return;
-        if (quoteSuccess) quoteSuccess.classList.remove('visible');
-        if (quoteScopeInput && prefill) quoteScopeInput.value = prefill;
+        if (prefill && prefill.trim()) {
+          activeScopeSummary = prefill.trim();
+        } else {
+          const focus = document.getElementById('est-focus-out')?.textContent || 'Architectural Landscaping';
+          const extras = document.getElementById('est-extras-out')?.textContent || '';
+          const price = document.getElementById('est-price-out')?.textContent || '';
+          activeScopeSummary = `${focus}${extras ? ` (${extras})` : ''}${price ? ` — Guide ${price}` : ''}`;
+        }
+        if (scopeDisplay) scopeDisplay.textContent = activeScopeSummary;
+        if (suburbConciergeInput && !suburbConciergeInput.value && suburbInput && suburbInput.value.trim()) {
+          suburbConciergeInput.value = suburbInput.value.trim();
+        }
+        if (copyStatus) copyStatus.classList.remove('visible');
+        syncConciergeLinks();
         quoteDialog.showModal();
       }
+
       document.querySelectorAll('[data-open-booking]').forEach((b) => b.addEventListener('click', () => openQuoteDialog('')));
       document.getElementById('btn-close-quote')?.addEventListener('click', () => quoteDialog?.close());
+      suburbConciergeInput?.addEventListener('input', syncConciergeLinks);
 
-      // Sync aria-invalid & error links after interaction (Modern Web Guidance)
-      if (quoteForm) {
-        const syncField = (el) => {
-          if (!el.matches?.('input, select, textarea')) return;
-          const invalid = CSS.supports('selector(:user-invalid)') ? el.matches(':user-invalid') : !el.validity.valid;
-          el.classList.toggle('user-invalid-fallback', invalid);
-          el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
-          const errId = el.dataset.error;
-          if (errId) {
-            const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== errId);
-            if (invalid) ids.push(errId);
-            if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
-            else el.removeAttribute('aria-describedby');
+      copyBriefBtn?.addEventListener('click', async () => {
+        const msg = buildConciergeMessage() + ' (Call/SMS: 1300 999 999)';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(msg);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = msg;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
           }
-        };
-        quoteForm.querySelectorAll('input, select, textarea').forEach((el) => el.setAttribute('aria-invalid', 'false'));
-        quoteForm.addEventListener('blur', (e) => syncField(e.target), true);
-        quoteForm.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') syncField(e.target); });
-
-        quoteForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const fields = [...quoteForm.querySelectorAll('input, select, textarea')];
-          let firstBad = null;
-          fields.forEach((f) => {
-            if (!f.validity.valid) {
-              f.classList.add('user-invalid-fallback');
-              f.setAttribute('aria-invalid', 'true');
-              if (!firstBad) firstBad = f;
-            }
-          });
-          if (firstBad) { firstBad.focus(); return; }
-          const name = (document.getElementById('q-name')?.value || '').trim().replace(/</g, '&lt;');
-          const suburb = (document.getElementById('q-suburb')?.value || '').trim().replace(/</g, '&lt;');
-          const budget = (document.getElementById('q-budget')?.value || '').trim().replace(/</g, '&lt;');
-          if (quoteSuccess) {
-            quoteSuccess.innerHTML = `<strong>Thank you, ${name}.</strong> Your walkthrough request for <strong>${suburb}</strong> (${budget}) is confirmed. Our principal stonemason will call within 1 business day to lock in your site visit.`;
-            quoteSuccess.classList.add('visible');
+          if (copyStatus) {
+            copyStatus.textContent = 'Project brief copied — paste into SMS or call 1300 999 999 anytime.';
+            copyStatus.classList.add('visible');
           }
-          quoteForm.reset();
-          fields.forEach((f) => { f.classList.remove('user-invalid-fallback'); f.setAttribute('aria-invalid', 'false'); });
-        });
-      }
+        } catch (_) {
+          if (copyStatus) {
+            copyStatus.textContent = 'Call or SMS 1300 999 999 directly with your scope above.';
+            copyStatus.classList.add('visible');
+          }
+        }
+      });
 
       const mobDialog = document.getElementById('mobile-nav-dialog');
       attachSafariDismiss(mobDialog);
