@@ -350,60 +350,112 @@
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       text-decoration: none;
       color: var(--ink-primary);
       min-width: 0;
     }
 
     #nav-logo-img {
-      height: 34px;
+      height: 36px;
       width: auto;
-      max-width: 170px;
+      max-width: 175px;
       object-fit: contain;
       display: none;
     }
 
+    /* Hidden hook preserved for studio worker regex compatibility */
     .brand-monogram {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: var(--gold-gradient);
-      color: #231710;
+      display: none !important;
+    }
+
+    /* Bespoke Arched Architectural Sanctuary & Botanical Stone Crest */
+    .brand-crest {
+      position: relative;
+      width: 38px;
+      height: 42px;
+      border-radius: 999px 999px 9px 9px;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(212, 175, 106, 0.25) 0%, transparent 66%),
+        linear-gradient(165deg, #2E1F16 0%, #19100B 100%);
+      border: 1px solid rgba(212, 175, 106, 0.72);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 19px;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px -3px rgba(179, 139, 69, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 8px 18px -6px rgba(35, 23, 16, 0.42),
+        inset 0 1px 0 rgba(255, 246, 224, 0.28);
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease;
+    }
+
+    .brand-crest svg {
+      width: 32px;
+      height: 36px;
+      display: block;
+    }
+
+    .brand-crest.footer-crest {
+      width: 42px;
+      height: 46px;
+      border-radius: 999px 999px 10px 10px;
+    }
+
+    .brand-crest.footer-crest svg {
+      width: 35px;
+      height: 40px;
+    }
+
+    @media (hover: hover) {
+      .brand-link:hover .brand-crest {
+        transform: translateY(-1px);
+        border-color: rgba(232, 198, 130, 0.95);
+      }
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(180deg, transparent 0%, rgba(197, 160, 89, 0.62) 50%, transparent 100%);
+      flex-shrink: 0;
     }
 
     .brand-wordmark {
       min-width: 0;
     }
 
-    #nav-salon-name {
+    #nav-salon-name,
+    .brand-wordmark-title {
       display: block;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 21px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.025em;
       line-height: 1.02;
       color: var(--ink-primary);
       white-space: nowrap;
     }
 
-    #nav-salon-sub {
-      display: block;
-      font-size: 8.5px;
+    #nav-salon-sub,
+    .brand-wordmark-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 8px;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.19em;
       text-transform: uppercase;
-      color: var(--ink-body);
-      margin-top: 2px;
+      color: var(--terracotta);
+      margin-top: 3px;
       white-space: nowrap;
+    }
+
+    #nav-salon-sub::before,
+    .brand-wordmark-sub::before {
+      content: '✦';
+      color: var(--gold-deep);
+      font-size: 7.5px;
+      line-height: 1;
     }
 
     .nav-center-links {
@@ -570,14 +622,9 @@
       box-shadow: var(--shadow-arch), 0 0 0 1px rgba(197, 160, 89, 0.30);
     }
 
-    /* Ultra-crisp rendering on Hero Arch image (zero softening filter, zero hover zoom) */
+    /* Ultra-crisp rendering on Hero Arch image (zero softening filter, zero bottom vignette, zero hover zoom) */
     .hero-arch-frame::before {
-      background: linear-gradient(
-        180deg,
-        transparent 0%,
-        transparent 76%,
-        rgba(35, 23, 16, 0.14) 100%
-      );
+      background: none;
     }
 
     .hero-arch-frame img {
@@ -921,60 +968,6 @@
         0% { opacity: 0.05; transform: translate3d(2%, -1%, 0) scale(0.94, 0.92); }
         100% { opacity: 0.14; transform: translate3d(-3%, 1.5%, 0) scale(1.12, 1.08); }
       }
-    }
-
-    .hero-arch-badge {
-      position: absolute;
-      left: 20px;
-      right: 20px;
-      bottom: 18px;
-      z-index: 8;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 15px;
-      border-radius: 16px;
-      background: rgba(252, 249, 244, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      box-shadow: 0 14px 32px -12px rgba(35, 23, 16, 0.28);
-      text-decoration: none;
-      color: var(--ink-primary);
-    }
-
-    .hero-arch-badge-kicker {
-      display: block;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-    }
-
-    .hero-arch-badge-title {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.15;
-      color: var(--ink-primary);
-      margin-top: 2px;
-    }
-
-    .hero-arch-arrow {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: rgba(197, 160, 89, 0.14);
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
     }
 
     /* ==========================================================================
@@ -2242,17 +2235,24 @@
       .brand-link {
         gap: 8px;
       }
-      .brand-monogram {
-        width: 31px;
-        height: 31px;
-        font-size: 16px;
+      .brand-crest {
+        width: 33px;
+        height: 37px;
+        border-radius: 999px 999px 8px 8px;
+      }
+      .brand-crest svg {
+        width: 28px;
+        height: 32px;
+      }
+      .brand-divider {
+        height: 22px;
       }
       #nav-salon-name {
         font-size: 17.5px;
       }
       #nav-salon-sub {
-        font-size: 7.2px;
-        letter-spacing: 0.09em;
+        font-size: 7px;
+        letter-spacing: 0.11em;
         overflow: hidden;
         text-overflow: ellipsis;
       }
@@ -2295,12 +2295,6 @@
       .hero-arch-double-ring {
         inset: 11.5px;
         border-radius: 999px 999px 18px 18px;
-      }
-      .hero-arch-badge {
-        left: 17px;
-        right: 17px;
-        bottom: 17px;
-        padding: 11px 14px;
       }
 
       .section-space {
@@ -2494,6 +2488,33 @@
       <a href="#top" class="brand-link">
         <img id="nav-logo-img" src="" alt="Alder &amp; Stone Landscapes">
         <span class="brand-monogram">A</span>
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 38 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="crestGoldNav" x1="4" y1="3" x2="34" y2="39" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F7E3B5"/>
+                <stop offset="50%" stop-color="#D4AF6A"/>
+                <stop offset="100%" stop-color="#9E7632"/>
+              </linearGradient>
+            </defs>
+            <!-- Inner Classical Sanctuary Arch Vault -->
+            <path d="M5 36.8V19C5 11.27 11.27 5 19 5C26.73 5 33 11.27 33 19V36.8H5Z" stroke="url(#crestGoldNav)" stroke-width="1.05" stroke-opacity="0.82"/>
+            <path d="M7.6 34.4V19.2C7.6 12.9 12.7 7.8 19 7.8C25.3 7.8 30.4 12.9 30.4 19.2V34.4" stroke="url(#crestGoldNav)" stroke-width="0.65" stroke-opacity="0.44"/>
+            <!-- Golden Afternoon Sun Star -->
+            <path d="M19 9.8L19.95 12.25L22.4 13.2L19.95 14.15L19 16.6L18.05 14.15L15.6 13.2L18.05 12.25L19 9.8Z" fill="url(#crestGoldNav)"/>
+            <!-- Slatted Timber Pergola Eaves & Twin Columns -->
+            <path d="M10.2 20.2H27.8M11.6 18.6H26.4" stroke="url(#crestGoldNav)" stroke-width="1.15" stroke-linecap="round"/>
+            <path d="M13 20.2V31.4M25 20.2V31.4" stroke="url(#crestGoldNav)" stroke-width="1.05" stroke-linecap="round"/>
+            <!-- Botanical Alder / Olive Sprig -->
+            <path d="M15.8 31.4C16.8 27.6 18.8 24.8 22.1 22.6" stroke="url(#crestGoldNav)" stroke-width="0.95" stroke-linecap="round"/>
+            <ellipse cx="17.2" cy="27.2" rx="2.0" ry="0.9" transform="rotate(-36 17.2 27.2)" fill="url(#crestGoldNav)"/>
+            <ellipse cx="20.2" cy="26.1" rx="2.0" ry="0.9" transform="rotate(24 20.2 26.1)" fill="url(#crestGoldNav)"/>
+            <ellipse cx="19.6" cy="23.5" rx="1.8" ry="0.82" transform="rotate(-28 19.6 23.5)" fill="url(#crestGoldNav)"/>
+            <!-- Stepped Honed Sandstone Courtyard Plinth -->
+            <path d="M10.2 31.6H27.8M8.4 34.2H29.6" stroke="url(#crestGoldNav)" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
         <div class="brand-wordmark">
           <span id="nav-salon-name">Alder &amp; Stone</span>
           <span id="nav-salon-sub">SOUTH EAST QUEENSLAND</span>
@@ -2603,18 +2624,8 @@
               <!-- 60fps Living Canvas: Billowing Gazebo Curtains, Cascading Rockery Waterfall, Gentle Koi & Left->Right Birds -->
               <canvas id="hero-living-canvas" class="hero-living-canvas" aria-hidden="true"></canvas>
 
-              <!-- Double-hairline inner gold ring (static, crisp, zero hover effect) -->
+              <!-- Double-hairline inner gold ring (static, crisp, zero hover effect, full unobstructed pond & stone coping) -->
               <div class="hero-arch-double-ring" aria-hidden="true"></div>
-
-              <a href="#residences" class="hero-arch-badge" title="Explore selected architectural residences">
-                <div>
-                  <span class="hero-arch-badge-kicker">SIGNATURE CRAFT</span>
-                  <span class="hero-arch-badge-title">Spotted Gum Gazebo &amp; Koi Sanctuary</span>
-                </div>
-                <span class="hero-arch-arrow" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                </span>
-              </a>
             </div>
           </div>
         </div>
@@ -3074,11 +3085,33 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="brand-link" style="margin-bottom: 12px;">
+          <div class="brand-link" style="margin-bottom: 14px;">
             <span class="brand-monogram">A</span>
+            <span class="brand-crest footer-crest" aria-hidden="true">
+              <svg viewBox="0 0 38 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="crestGoldFooter" x1="4" y1="3" x2="34" y2="39" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F7E3B5"/>
+                    <stop offset="50%" stop-color="#D4AF6A"/>
+                    <stop offset="100%" stop-color="#9E7632"/>
+                  </linearGradient>
+                </defs>
+                <path d="M5 36.8V19C5 11.27 11.27 5 19 5C26.73 5 33 11.27 33 19V36.8H5Z" stroke="url(#crestGoldFooter)" stroke-width="1.05" stroke-opacity="0.82"/>
+                <path d="M7.6 34.4V19.2C7.6 12.9 12.7 7.8 19 7.8C25.3 7.8 30.4 12.9 30.4 19.2V34.4" stroke="url(#crestGoldFooter)" stroke-width="0.65" stroke-opacity="0.44"/>
+                <path d="M19 9.8L19.95 12.25L22.4 13.2L19.95 14.15L19 16.6L18.05 14.15L15.6 13.2L18.05 12.25L19 9.8Z" fill="url(#crestGoldFooter)"/>
+                <path d="M10.2 20.2H27.8M11.6 18.6H26.4" stroke="url(#crestGoldFooter)" stroke-width="1.15" stroke-linecap="round"/>
+                <path d="M13 20.2V31.4M25 20.2V31.4" stroke="url(#crestGoldFooter)" stroke-width="1.05" stroke-linecap="round"/>
+                <path d="M15.8 31.4C16.8 27.6 18.8 24.8 22.1 22.6" stroke="url(#crestGoldFooter)" stroke-width="0.95" stroke-linecap="round"/>
+                <ellipse cx="17.2" cy="27.2" rx="2.0" ry="0.9" transform="rotate(-36 17.2 27.2)" fill="url(#crestGoldFooter)"/>
+                <ellipse cx="20.2" cy="26.1" rx="2.0" ry="0.9" transform="rotate(24 20.2 26.1)" fill="url(#crestGoldFooter)"/>
+                <ellipse cx="19.6" cy="23.5" rx="1.8" ry="0.82" transform="rotate(-28 19.6 23.5)" fill="url(#crestGoldFooter)"/>
+                <path d="M10.2 31.6H27.8M8.4 34.2H29.6" stroke="url(#crestGoldFooter)" stroke-width="1.1" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-divider" style="height: 32px;" aria-hidden="true"></span>
             <div class="brand-wordmark">
-              <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 700; display: block; color: var(--ink-primary);">Alder &amp; Stone Landscapes</span>
-              <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-body);">ARCHITECTURAL LANDSCAPING &bull; SEQ</span>
+              <span class="brand-wordmark-title" style="font-size: 23px;">Alder &amp; Stone Landscapes</span>
+              <span class="brand-wordmark-sub">ARCHITECTURAL LANDSCAPING &bull; SEQ</span>
             </div>
           </div>
           <p style="max-width: 38ch;">Enduring sandstone courtyards, oiled Spotted Gum pavilions, and architectural gardens crafted across Queensland.</p>
@@ -3195,8 +3228,21 @@
 
   <!-- Responsive Mobile Navigation Drawer -->
   <dialog id="mobile-nav-drawer" class="mobile-drawer" closedby="any" aria-label="Mobile navigation menu">
-    <div style="display: flex; align-items: center; justify-content: space-between;">
-      <strong class="font-serif" style="font-size: 23px;">Navigation</strong>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+      <div class="brand-link">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 38 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 36.8V19C5 11.27 11.27 5 19 5C26.73 5 33 11.27 33 19V36.8H5Z" stroke="#D4AF6A" stroke-width="1.05" stroke-opacity="0.82"/>
+            <path d="M19 9.8L19.95 12.25L22.4 13.2L19.95 14.15L19 16.6L18.05 14.15L15.6 13.2L18.05 12.25L19 9.8Z" fill="#E8CA8C"/>
+            <path d="M10.2 20.2H27.8M11.6 18.6H26.4M13 20.2V31.4M25 20.2V31.4M10.2 31.6H27.8M8.4 34.2H29.6" stroke="#D4AF6A" stroke-width="1.05" stroke-linecap="round"/>
+            <path d="M15.8 31.4C16.8 27.6 18.8 24.8 22.1 22.6" stroke="#D4AF6A" stroke-width="0.95" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="brand-wordmark">
+          <span class="brand-wordmark-title" style="font-size: 20px;">Alder &amp; Stone</span>
+          <span class="brand-wordmark-sub">SEQ ATELIER</span>
+        </div>
+      </div>
       <button type="button" class="modal-close" id="btn-close-drawer" aria-label="Close navigation menu">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
@@ -3229,12 +3275,14 @@
       const cfg = window.ATELIER_CONFIG || {};
       if (cfg.logoUrl && cfg.logoUrl.trim()) {
         const logoImg = document.getElementById('nav-logo-img');
-        const mono = document.querySelector('#atelier-nav-shell .brand-monogram');
+        const crest = document.querySelector('#atelier-nav-shell .brand-crest');
+        const divider = document.querySelector('#atelier-nav-shell .brand-divider');
         const nameEl = document.getElementById('nav-salon-name');
         if (logoImg) {
           logoImg.src = cfg.logoUrl.trim();
           logoImg.style.display = 'block';
-          if (mono) mono.style.display = 'none';
+          if (crest) crest.style.display = 'none';
+          if (divider) divider.style.display = 'none';
           if (nameEl) nameEl.style.display = 'none';
         }
       }
@@ -3377,16 +3425,16 @@
         // C. Exact Pebble-Lined Koi Pond Clipping Polygon + 4 Gentle Silk-Tail Swimming Koi
         function clipPond() {
           ctx.beginPath();
-          ctx.moveTo(W * 0.19, H * 0.850);
+          ctx.moveTo(W * 0.20, H * 0.852);
           ctx.lineTo(W * 0.21, H * 0.796);
           ctx.lineTo(W * 0.34, H * 0.760);
           ctx.lineTo(W * 0.46, H * 0.742);
           ctx.lineTo(W * 0.66, H * 0.742);
           ctx.lineTo(W * 0.70, H * 0.758);
           ctx.lineTo(W * 0.78, H * 0.795);
-          ctx.lineTo(W * 0.85, H * 0.838);
-          ctx.lineTo(W * 0.86, H * 0.858);
-          ctx.lineTo(W * 0.19, H * 0.858);
+          ctx.lineTo(W * 0.84, H * 0.846);
+          ctx.lineTo(W * 0.76, H * 0.890);
+          ctx.lineTo(W * 0.28, H * 0.890);
           ctx.closePath();
           ctx.clip();
         }
@@ -3394,26 +3442,26 @@
         const koiFish = [
           {
             // 1. Ivory-Vermilion Kohaku
-            cx: 0.42, cy: 0.812, rx: 0.11, ry: 0.022, fx: 0.092, fy: 0.125, ph: 0.4,
+            cx: 0.43, cy: 0.828, rx: 0.12, ry: 0.026, fx: 0.092, fy: 0.125, ph: 0.4,
             sc: 1.00, base: '#FFF9EE', fin: 'rgba(255, 252, 244, 0.76)',
             spots: [{ pos: 0.16, r: 0.45, col: '#D94B24' }, { pos: 0.48, r: 0.48, col: '#E2622E' }, { pos: 0.74, r: 0.30, col: '#CA411F' }]
           },
           {
             // 2. Luminous Gold Yamabuki
-            cx: 0.53, cy: 0.826, rx: 0.12, ry: 0.020, fx: -0.084, fy: 0.112, ph: 2.2,
+            cx: 0.54, cy: 0.844, rx: 0.12, ry: 0.024, fx: -0.084, fy: 0.112, ph: 2.2,
             sc: 0.96, base: '#F2BE44', fin: 'rgba(255, 240, 192, 0.72)',
             spots: [{ pos: 0.24, r: 0.38, col: '#FDE28A' }, { pos: 0.58, r: 0.40, col: '#D48620' }]
           },
           {
             // 3. Pearl-White Tancho with Crimson Crown
-            cx: 0.63, cy: 0.818, rx: 0.10, ry: 0.020, fx: 0.088, fy: -0.118, ph: 4.0,
+            cx: 0.63, cy: 0.824, rx: 0.10, ry: 0.022, fx: 0.088, fy: -0.118, ph: 4.0,
             sc: 0.92, base: '#FFFFFF', fin: 'rgba(255, 255, 252, 0.80)',
             spots: [{ pos: 0.11, r: 0.36, col: '#D63E22' }, { pos: 0.54, r: 0.22, col: '#F5E4CA' }]
           },
           {
             // 4. Young Kohaku near upper pond ripples
-            cx: 0.54, cy: 0.774, rx: 0.09, ry: 0.016, fx: -0.102, fy: -0.132, ph: 5.5,
-            sc: 0.74, base: '#FCF5E8', fin: 'rgba(255, 250, 238, 0.70)',
+            cx: 0.52, cy: 0.780, rx: 0.10, ry: 0.018, fx: -0.102, fy: -0.132, ph: 5.5,
+            sc: 0.76, base: '#FCF5E8', fin: 'rgba(255, 250, 238, 0.70)',
             spots: [{ pos: 0.20, r: 0.42, col: '#DF5A28' }, { pos: 0.58, r: 0.34, col: '#E67B38' }]
           }
         ];
