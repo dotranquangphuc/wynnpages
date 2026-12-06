@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload responsive LCP Arch Hero image (Modern Web Guidance) -->
-  <link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-pergola-floral-m.webp?v=20261206pf" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-pergola-floral.webp?v=20261206pf" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean-m.webp?v=20261206lv" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean.webp?v=20261206lv" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
@@ -602,6 +602,57 @@
       z-index: 6;
     }
 
+    /* Gentle Right -> Left Drifting Golden Sunset Clouds (opposite to Left -> Right birds) */
+    .hero-clouds-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 33%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.52) 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.52) 60%, transparent 100%);
+    }
+
+    .hero-clouds-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      opacity: 0.48;
+      will-change: transform;
+    }
+
+    .hero-clouds-track img {
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-clouds-track {
+        animation: hero-clouds-rtl 68s linear infinite;
+      }
+      @keyframes hero-clouds-rtl {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(-50%, 0, 0); }
+      }
+    }
+
+    /* 60fps Living Hero Canvas (Curtains, Rockery Waterfall, Gentle Koi, Left->Right Birds) */
+    .hero-living-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      display: block;
+    }
+
     /* Slow-breathing warm golden sunlight glow drifting across upper arch */
     .hero-sunbeam-glow {
       position: absolute;
@@ -958,18 +1009,73 @@
       line-height: 1.7;
     }
 
+    /* Rich, Unhurried Multi-Directional Slow-Luxury Scroll Choreography */
     @media (prefers-reduced-motion: no-preference) {
       [data-reveal] {
         opacity: 0;
-        transform: translateY(24px);
+        transform: translate3d(0, 38px, 0) scale(0.985);
         transition:
-          opacity 0.72s var(--ease-out-expo),
-          transform 0.72s var(--ease-out-expo);
+          opacity 1.38s var(--ease-silk),
+          transform 1.52s var(--ease-silk);
         transition-delay: var(--delay, 0ms);
+        will-change: opacity, transform;
       }
+
+      [data-reveal="left"] {
+        transform: translate3d(-52px, 18px, 0) scale(0.975);
+      }
+
+      [data-reveal="right"] {
+        transform: translate3d(52px, 18px, 0) scale(0.975);
+      }
+
+      [data-reveal="zoom"] {
+        transform: translate3d(0, 36px, 0) scale(0.935);
+      }
+
+      [data-reveal="fan-left"] {
+        transform: translate3d(-38px, 42px, 0) rotate(-1.1deg) scale(0.96);
+      }
+
+      [data-reveal="fan-right"] {
+        transform: translate3d(38px, 42px, 0) rotate(1.1deg) scale(0.96);
+      }
+
+      [data-reveal="arch"] {
+        transform: translate3d(28px, 32px, 0) scale(0.95);
+      }
+
       [data-reveal].is-visible {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+
+      /* Release GPU layer once settled so sticky elements work natively on iOS */
+      [data-reveal].is-settled {
+        transform: none !important;
+        will-change: auto !important;
+      }
+
+      /* Slow brushed-gold rule draw-out when section header unveils */
+      .section-header[data-reveal] .gold-rule {
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 1.45s var(--ease-silk) 260ms;
+      }
+      .section-header.centered[data-reveal] .gold-rule {
+        transform-origin: center center;
+      }
+      .section-header[data-reveal].is-visible .gold-rule {
+        transform: scaleX(1);
+      }
+
+      /* Subtle portrait photo settle inside residence cards */
+      .residence-card[data-reveal] .residence-media img {
+        transform: scale(1.07);
+        transition: transform 1.85s var(--ease-silk) var(--delay, 0ms);
+      }
+      .residence-card[data-reveal].is-visible .residence-media img {
+        transform: scale(1);
       }
     }
 
@@ -1153,6 +1259,17 @@
       margin-top: 8px;
       font-variant-numeric: lining-nums tabular-nums;
       white-space: nowrap;
+      transition: color 0.25s ease, transform 0.25s var(--ease-out-expo);
+      transform-origin: left center;
+    }
+
+    .calc-price-display.is-counting {
+      color: var(--gold-light);
+      transform: scale(1.025);
+    }
+
+    .calc-mobile-meta-pill {
+      display: none;
     }
 
     .calc-price-display small {
@@ -2041,6 +2158,51 @@
       .espresso-cta-banner {
         grid-template-columns: 1fr;
       }
+      /* 1-Screen Calculator UX: Pin Live Espresso Readout at Top so price jumps are immediately visible */
+      .calc-grid {
+        gap: 12px;
+      }
+      .calc-summary-card {
+        order: -1;
+        position: sticky;
+        top: 62px;
+        z-index: 25;
+        padding: 15px 18px;
+        border-radius: 22px;
+        gap: 10px;
+        box-shadow: 0 18px 36px -14px rgba(35, 23, 16, 0.42);
+      }
+      .calc-summary-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .calc-price-display {
+        font-size: clamp(25px, 6.4vw, 34px);
+        margin-top: 3px;
+      }
+      .calc-mobile-meta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(212, 175, 106, 0.16);
+        border: 1px solid rgba(212, 175, 106, 0.38);
+        color: var(--gold-light);
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .calc-desktop-only {
+        display: none !important;
+      }
+      .calc-summary-card .btn-gold {
+        padding: 10px 16px;
+        font-size: 12px;
+      }
       .hero-arch-wrap {
         margin: 0 auto;
         max-width: 440px;
@@ -2145,15 +2307,66 @@
         padding: 56px 0;
       }
       .section-header {
-        margin-bottom: 28px;
+        margin-bottom: 24px;
       }
-      .calc-controls-card,
-      .calc-summary-card {
-        padding: 22px 18px;
-        border-radius: 22px;
+      /* Compact 1-Screen Mobile Controls so Summary + All 3 Steps fit on 1 viewport without scrolling */
+      .calc-summary-top-row {
+        flex-wrap: nowrap;
       }
-      .segmented-row,
-      .segmented-row.two-col,
+      .calc-summary-kicker {
+        font-size: 9.5px;
+        letter-spacing: 0.10em;
+        gap: 5px;
+      }
+      .calc-controls-card {
+        padding: 15px 14px;
+        border-radius: 20px;
+        gap: 13px;
+      }
+      .calc-group-head {
+        margin-bottom: 7px;
+      }
+      .calc-group-label {
+        font-size: 10px;
+        letter-spacing: 0.13em;
+      }
+      .calc-group-hint {
+        font-size: 10.5px;
+      }
+      .scope-pills {
+        gap: 6px;
+      }
+      .scope-pill {
+        padding: 8px 11px;
+        font-size: 11.5px;
+        gap: 6px;
+      }
+      .scope-pill .pill-check {
+        width: 14px;
+        height: 14px;
+        font-size: 9px;
+      }
+      .segmented-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .segmented-row.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .seg-btn {
+        padding: 9px 9px;
+        border-radius: 12px;
+      }
+      .seg-btn strong {
+        font-size: 11.5px;
+        line-height: 1.2;
+      }
+      .seg-btn span {
+        font-size: 10px;
+        line-height: 1.25;
+        margin-top: 2px;
+      }
       .materiality-bar,
       .concierge-sms-row {
         grid-template-columns: 1fr;
@@ -2239,6 +2452,7 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
+      .hero-clouds-track,
       .hero-foliage-shadow,
       .hero-sunbeam-glow,
       .hero-lantern-glow,
@@ -2362,14 +2576,15 @@
           </div>
 
           <!-- Right Tall Architectural Arched Frame (45%) -->
-          <div class="hero-arch-wrap" data-reveal style="--delay: 120ms;">
+          <div class="hero-arch-wrap" data-reveal="arch" style="--delay: 220ms;">
             <div class="golden-editorial-frame hero-arch-frame">
               <picture>
-                <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-pergola-floral-m.webp?v=20261206pf">
-                <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-pergola-floral.webp?v=20261206pf">
+                <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean-m.webp?v=20261206lv">
+                <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean.webp?v=20261206lv">
                 <img
-                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-pergola-floral.jpg?v=20261206pf"
-                  alt="Ultra-crisp sunlit Australian estate garden with Spotted Gum slatted pergola gazebo, warm festoon lights, 4 sheer white curtains, blooming roses around the 4 columns, timber swing on manicured lawn, rockery waterfall, and Koi pond"
+                  id="hero-base-img"
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean.jpg?v=20261206lv"
+                  alt="Sunlit Australian estate garden with Spotted Gum slatted pergola gazebo, warm festoon lights, 4 sheer white curtains, blooming roses around the 4 columns, timber swing on manicured lawn, rockery waterfall, and Koi pond"
                   width="896"
                   height="1200"
                   fetchpriority="high"
@@ -2377,7 +2592,18 @@
                 >
               </picture>
 
-              <!-- Double-hairline inner gold ring (static, crisp, zero hover effect — ready for custom layer animation) -->
+              <!-- Gentle Right -> Left Drifting Golden Sunset Clouds -->
+              <div class="hero-clouds-layer" aria-hidden="true">
+                <div class="hero-clouds-track">
+                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261206lv" alt="" decoding="async" width="760" height="256">
+                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261206lv" alt="" decoding="async" width="760" height="256">
+                </div>
+              </div>
+
+              <!-- 60fps Living Canvas: Billowing Gazebo Curtains, Cascading Rockery Waterfall, Gentle Koi & Left->Right Birds -->
+              <canvas id="hero-living-canvas" class="hero-living-canvas" aria-hidden="true"></canvas>
+
+              <!-- Double-hairline inner gold ring (static, crisp, zero hover effect) -->
               <div class="hero-arch-double-ring" aria-hidden="true"></div>
 
               <a href="#residences" class="hero-arch-badge" title="Explore selected architectural residences">
@@ -2407,13 +2633,13 @@
           <p class="section-lead">Select your desired elements, courtyard footprint, and block profile below for a realistic South East Queensland turnkey investment range prior to our site walk.</p>
         </div>
 
-        <div class="calc-grid" data-reveal style="--delay: 80ms;">
+        <div class="calc-grid">
           <!-- Left Selector Controls -->
-          <div class="calc-controls-card">
+          <div class="calc-controls-card" data-reveal="left" style="--delay: 120ms;">
             <div>
               <div class="calc-group-head">
                 <span class="calc-group-label">01 &bull; Primary Scope</span>
-                <span class="calc-group-hint">Select one or combine multiple</span>
+                <span class="calc-group-hint">Combine multiple</span>
               </div>
               <div class="scope-pills" id="calc-scope-group">
                 <button type="button" class="scope-pill" data-scope="paving" aria-pressed="true">
@@ -2449,11 +2675,11 @@
                   <span>&lt; 60m&sup2;</span>
                 </button>
                 <button type="button" class="seg-btn" data-area="family" aria-pressed="true">
-                  <strong>Family Residence</strong>
+                  <strong>Family</strong>
                   <span>60&ndash;140m&sup2;</span>
                 </button>
                 <button type="button" class="seg-btn" data-area="estate" aria-pressed="false">
-                  <strong>Acreage / Estate</strong>
+                  <strong>Estate</strong>
                   <span>140m&sup2;+</span>
                 </button>
               </div>
@@ -2465,32 +2691,35 @@
               </div>
               <div class="segmented-row two-col" id="calc-slope-group">
                 <button type="button" class="seg-btn" data-slope="flat" aria-pressed="true">
-                  <strong>Flat &amp; Clear Access</strong>
-                  <span>Standard machinery &amp; level pad</span>
+                  <strong>Flat &amp; Clear</strong>
+                  <span>Standard level pad</span>
                 </button>
                 <button type="button" class="seg-btn" data-slope="sloped" aria-pressed="false">
-                  <strong>Sloped / Retaining Required</strong>
-                  <span>Engineered stone walls &amp; drainage</span>
+                  <strong>Sloped / Retaining</strong>
+                  <span>Engineered stone walls</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Right Deep Espresso Summary Card -->
-          <aside class="calc-summary-card" aria-live="polite">
+          <!-- Right Deep Espresso Summary Card (Pinned at Top on Mobile for 1-Screen Live Feedback) -->
+          <aside class="calc-summary-card" data-reveal="right" style="--delay: 280ms;" aria-live="polite">
             <div>
-              <span class="calc-summary-kicker">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
-                <span>Indicative Turnkey Investment</span>
-              </span>
-              <div class="calc-price-display">
+              <div class="calc-summary-top-row">
+                <span class="calc-summary-kicker">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                  <span>Indicative Turnkey Investment</span>
+                </span>
+                <span class="calc-mobile-meta-pill" id="calc-mobile-weeks">4 &ndash; 6 Weeks</span>
+              </div>
+              <div class="calc-price-display" id="calc-price-box">
                 <span id="calc-price-range">$42,000 &ndash; $68,000</span>
                 <small>AUD</small>
               </div>
-              <p class="calc-subnote">Includes earthworks, engineered drainage, Class 1 hardwoods, natural stone &amp; licensed QBCC execution.</p>
+              <p class="calc-subnote calc-desktop-only">Includes earthworks, engineered drainage, Class 1 hardwoods, natural stone &amp; licensed QBCC execution.</p>
             </div>
 
-            <ul class="calc-specs">
+            <ul class="calc-specs calc-desktop-only">
               <li>
                 <span>Estimated Build Duration</span>
                 <strong id="calc-duration">4 &ndash; 6 Weeks</strong>
@@ -2510,7 +2739,7 @@
                 <span>Lock In Site Consultation</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </button>
-              <p class="calc-subnote" style="text-align: center; margin-top: 10px;">Fixed-price HIA/QBCC written proposal within 5 business days of site walk.</p>
+              <p class="calc-subnote calc-desktop-only" style="text-align: center; margin-top: 10px;">Fixed-price HIA/QBCC written proposal within 5 business days of site walk.</p>
             </div>
           </aside>
         </div>
@@ -2531,7 +2760,7 @@
 
         <div class="residences-grid">
           <!-- Card 1 -->
-          <button type="button" class="residence-card" data-reveal style="--delay: 0ms;"
+          <button type="button" class="residence-card" data-reveal="fan-left" style="--delay: 0ms;"
             data-res-title="The Noosa Timber Pavilion"
             data-res-sub="Noosa Heads, QLD • 7 Weeks • $92,000 AUD"
             data-res-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-noosa.webp?v=20261205ql"
@@ -2552,7 +2781,7 @@
           </button>
 
           <!-- Card 2 -->
-          <button type="button" class="residence-card" data-reveal style="--delay: 90ms;"
+          <button type="button" class="residence-card" data-reveal="zoom" style="--delay: 200ms;"
             data-res-title="New Farm Sandstone Courtyard"
             data-res-sub="New Farm, QLD • 5 Weeks • $58,000 AUD"
             data-res-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-newfarm.webp?v=20261205ql"
@@ -2573,7 +2802,7 @@
           </button>
 
           <!-- Card 3 -->
-          <button type="button" class="residence-card" data-reveal style="--delay: 180ms;"
+          <button type="button" class="residence-card" data-reveal="fan-right" style="--delay: 400ms;"
             data-res-title="Paddington Terraced Retreat"
             data-res-sub="Paddington, QLD • 6 Weeks • $76,000 AUD"
             data-res-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-paddington.webp?v=20261205ql"
@@ -2608,7 +2837,7 @@
           <p class="section-lead">Drag the brushed-brass handle across to compare an ungraded Brisbane rear yard prior to earthworks with the completed sandstone &amp; Spotted Gum sanctuary.</p>
         </div>
 
-        <div class="ba-card" data-reveal style="--delay: 80ms;">
+        <div class="ba-card" data-reveal="zoom" style="--delay: 180ms;">
           <div class="ba-stage" id="ba-stage" role="slider" tabindex="0" aria-label="Before and after backyard landscaping comparison" aria-valuemin="6" aria-valuemax="94" aria-valuenow="48">
             <img class="ba-before-img" src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/before-retreat.webp?v=20261205ql" alt="Tired, uneven Brisbane backyard before excavation and structural landscaping" loading="lazy" width="1376" height="768">
             <div class="ba-after-wrap" id="ba-after-wrap">
@@ -2647,26 +2876,26 @@
         </div>
 
         <div class="craft-process-grid">
-          <article class="craft-step-card" data-reveal style="--delay: 0ms;">
+          <article class="craft-step-card" data-reveal="left" style="--delay: 0ms;">
             <span class="craft-step-num">01 &bull; Consultation</span>
             <h3>01. Site Walk &amp; Concept</h3>
             <p>Our principal builder walks your property in person to assess laser levels, overland stormwater flow, sun orientation, and architectural sightlines before crafting a tailored 3D spatial concept.</p>
           </article>
 
-          <article class="craft-step-card" data-reveal style="--delay: 80ms;">
+          <article class="craft-step-card" data-reveal style="--delay: 200ms;">
             <span class="craft-step-num">02 &bull; Certainty</span>
             <h3>02. Transparent Fixed Quote</h3>
             <p>Inspect physical sandstone, travertine, and Spotted Gum samples alongside an itemised, fixed-price QBCC contract—complete with RPEQ engineering and council certification where required.</p>
           </article>
 
-          <article class="craft-step-card" data-reveal style="--delay: 160ms;">
+          <article class="craft-step-card" data-reveal="right" style="--delay: 400ms;">
             <span class="craft-step-num">03 &bull; Execution</span>
             <h3>03. Master-Led Build</h3>
             <p>Executed end-to-end by our full-time licensed stonemasons and carpenters. Expect punctual 7am starts, spotless daily driveway wash-downs, and a certified 6.5-year structural handover.</p>
           </article>
         </div>
 
-        <div class="materiality-bar" data-reveal style="--delay: 120ms;" aria-label="Signature Australian landscaping materials">
+        <div class="materiality-bar" data-reveal="zoom" style="--delay: 280ms;" aria-label="Signature Australian landscaping materials">
           <div class="mat-item">
             <span class="mat-swatch" style="background: linear-gradient(135deg, #F3ECE0 0%, #D9CCB6 100%);"></span>
             <div>
@@ -2711,7 +2940,7 @@
         </div>
 
         <div class="reviews-grid">
-          <article class="review-card" data-reveal style="--delay: 0ms;">
+          <article class="review-card" data-reveal="fan-left" style="--delay: 0ms;">
             <p class="review-quote">&ldquo;Every mitered joint on our Spotted Gum pavilion and every hand-pitched sandstone course feels like fine furniture. The crew arrived at 7am sharp every morning and left our Ascot street spotless.&rdquo;</p>
             <div class="review-meta">
               <div>
@@ -2722,7 +2951,7 @@
             </div>
           </article>
 
-          <article class="review-card" data-reveal style="--delay: 80ms;">
+          <article class="review-card" data-reveal style="--delay: 200ms;">
             <p class="review-quote">&ldquo;True to their word: zero surprise variations on the final invoice and finished three days ahead of schedule. Even through February’s subtropical downpours, their drainage engineering didn’t pool a drop.&rdquo;</p>
             <div class="review-meta">
               <div>
@@ -2733,7 +2962,7 @@
             </div>
           </article>
 
-          <article class="review-card" data-reveal style="--delay: 160ms;">
+          <article class="review-card" data-reveal="fan-right" style="--delay: 400ms;">
             <p class="review-quote">&ldquo;They transformed an awkward coastal block into an effortless travertine and olive-tree sanctuary that doubles our living space. Easily the calmest, most organised trade experience we have ever had.&rdquo;</p>
             <div class="review-meta">
               <div>
@@ -2755,8 +2984,8 @@
           <span class="gold-rule centered" aria-hidden="true"></span>
         </div>
 
-        <div class="faq-wrap" data-reveal style="--delay: 60ms;">
-          <div class="faq-card is-open">
+        <div class="faq-wrap">
+          <div class="faq-card is-open" data-reveal style="--delay: 0ms;">
             <h3 class="faq-heading">
               <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-ans-1" id="faq-btn-1">
                 <span>Are you fully QBCC-licensed and insured for structural landscaping?</span>
@@ -2770,7 +2999,7 @@
             </div>
           </div>
 
-          <div class="faq-card">
+          <div class="faq-card" data-reveal style="--delay: 150ms;">
             <h3 class="faq-heading">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2" id="faq-btn-2">
                 <span>Do you handle council approvals, RPEQ engineering, and Pool Safety compliance?</span>
@@ -2784,7 +3013,7 @@
             </div>
           </div>
 
-          <div class="faq-card">
+          <div class="faq-card" data-reveal style="--delay: 300ms;">
             <h3 class="faq-heading">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3" id="faq-btn-3">
                 <span>Are your contracts genuinely fixed-price with zero mid-build variations?</span>
@@ -2798,7 +3027,7 @@
             </div>
           </div>
 
-          <div class="faq-card">
+          <div class="faq-card" data-reveal style="--delay: 450ms;">
             <h3 class="faq-heading">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4" id="faq-btn-4">
                 <span>What is your current lead time and typical on-site build duration?</span>
@@ -2820,7 +3049,7 @@
          ====================================================================== -->
     <section class="section-space" style="padding-top: 16px;">
       <div class="container">
-        <div class="espresso-cta-banner" data-reveal>
+        <div class="espresso-cta-banner" data-reveal="zoom" style="--delay: 120ms;">
           <div>
             <span class="eyebrow" style="background: rgba(212, 175, 106, 0.14); color: var(--gold-light); border-color: rgba(212, 175, 106, 0.38);">PRIVATE SITE CONSULTATION</span>
             <h2>Ready to craft your <em>outdoor sanctuary?</em></h2>
@@ -3010,7 +3239,444 @@
         }
       }
 
-      // 1. Safari Fallback for <dialog closedby="any"> Light-Dismiss (Modern Web Guidance)
+      // 1A. 60FPS LIVING HERO ENGINE:
+      //     - 4 Sheer White Gazebo Curtains gently billowing in the breeze
+      //     - 3-Tier Natural Rockery Waterfall cascading + spreading ripples
+      //     - 4 Sleek Top-Down Silk-Tail Koi swimming gently over river pebbles
+      //     - 5 Distant Sunset Birds gliding Left -> Right (opposite to Right -> Left clouds)
+      (function initLivingHeroCanvas() {
+        const canvas = document.getElementById('hero-living-canvas');
+        const baseImg = document.getElementById('hero-base-img');
+        if (!canvas || !baseImg) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let W = 0, H = 0, dpr = 1;
+        let isVisible = true;
+
+        function resize() {
+          const rect = canvas.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = rect.width;
+          H = rect.height;
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        // A. 4 Sheer White Gazebo Curtains — seamless 2-wing cloth wave deformation from baseImg
+        const curtainZones = [
+          { x0: 0.546, x1: 0.625, y0: 0.445, y1: 0.562, freq: 1.35, ph: 0.3, amp: 0.068 },
+          { x0: 0.678, x1: 0.750, y0: 0.416, y1: 0.518, freq: 1.52, ph: 1.9, amp: 0.074 },
+          { x0: 0.784, x1: 0.834, y0: 0.448, y1: 0.540, freq: 1.28, ph: 3.4, amp: 0.062 },
+          { x0: 0.860, x1: 0.930, y0: 0.426, y1: 0.556, freq: 1.44, ph: 4.8, amp: 0.070 }
+        ];
+
+        function drawBillowingCurtains(t) {
+          if (!baseImg.complete || !baseImg.naturalWidth) return;
+          const iw = baseImg.naturalWidth;
+          const ih = baseImg.naturalHeight;
+          const slices = 14;
+
+          for (let c = 0; c < curtainZones.length; c++) {
+            const z = curtainZones[c];
+            const dx0 = z.x0 * W;
+            const dw = (z.x1 - z.x0) * W;
+            const dy0 = z.y0 * H;
+            const dhTotal = (z.y1 - z.y0) * H;
+
+            const sx0 = z.x0 * iw;
+            const sw = (z.x1 - z.x0) * iw;
+            const sy0 = z.y0 * ih;
+            const shTotal = (z.y1 - z.y0) * ih;
+
+            const dh = dhTotal / slices;
+            const sh = shTotal / slices;
+
+            for (let s = 0; s < slices; s++) {
+              const v = (s + 0.5) / slices;
+              // Zero displacement at top rafter (v=0) and lower tie (v=1), smooth billow in center
+              const env = Math.sin(v * Math.PI);
+              const wave = Math.sin(t * z.freq - v * 2.5 + z.ph) + 0.35 * Math.sin(t * z.freq * 1.8 + z.ph);
+              const shift = wave * (dw * z.amp) * env;
+
+              const sy = sy0 + s * sh;
+              const dy = dy0 + s * dh;
+              const leftW = Math.max(1, dw * 0.5 + shift);
+              const rightW = Math.max(1, dw - leftW);
+
+              // Left half & right half meet seamlessly while outer boundaries stay 100% locked
+              ctx.drawImage(baseImg, sx0, sy, sw * 0.5, sh + 0.4, dx0, dy, leftW, dh + 0.45);
+              ctx.drawImage(baseImg, sx0 + sw * 0.5, sy, sw * 0.5, sh + 0.4, dx0 + leftW, dy, rightW, dh + 0.45);
+            }
+
+            // Soft sunlit silk highlight breathing gently across billowing voile
+            const sheen = Math.max(0, Math.sin(t * z.freq + z.ph)) * 0.11;
+            if (sheen > 0.01) {
+              const sg = ctx.createRadialGradient(dx0 + dw * 0.5, dy0 + dhTotal * 0.48, 1, dx0 + dw * 0.5, dy0 + dhTotal * 0.48, dw * 0.65);
+              sg.addColorStop(0, `rgba(255, 252, 244, ${sheen.toFixed(3)})`);
+              sg.addColorStop(1, 'rgba(255, 252, 244, 0)');
+              ctx.fillStyle = sg;
+              ctx.fillRect(dx0, dy0, dw, dhTotal);
+            }
+          }
+
+          // Subtle warm golden twinkle on Pergola festoon bulbs & chandelier
+          const glowPulse = 0.85 + Math.sin(t * 2.2) * 0.15;
+          const lg = ctx.createRadialGradient(W * 0.756, H * 0.462, 1, W * 0.756, H * 0.462, W * 0.085 * glowPulse);
+          lg.addColorStop(0, 'rgba(255, 232, 156, 0.22)');
+          lg.addColorStop(0.55, 'rgba(238, 182, 78, 0.09)');
+          lg.addColorStop(1, 'rgba(238, 182, 78, 0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(W * 0.756, H * 0.462, W * 0.085 * glowPulse, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // B. 5 Distant Sunset Birds Flying Steadily in ONE Direction (Left -> Right, opposite to clouds)
+        const birds = [
+          { x0: 0.18, y0: 0.258, sp: 0.022, sc: 1.00, ph: 0.2, flap: 3.1, amp: 0.008 },
+          { x0: 0.12, y0: 0.282, sp: 0.021, sc: 0.86, ph: 1.6, flap: 3.4, amp: 0.007 },
+          { x0: 0.25, y0: 0.242, sp: 0.023, sc: 0.92, ph: 2.9, flap: 2.9, amp: 0.009 },
+          { x0: 0.32, y0: 0.266, sp: 0.020, sc: 0.80, ph: 4.1, flap: 3.3, amp: 0.007 },
+          { x0: 0.39, y0: 0.248, sp: 0.022, sc: 0.88, ph: 5.3, flap: 3.0, amp: 0.008 }
+        ];
+
+        function drawBirdsLTR(t) {
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          for (let i = 0; i < birds.length; i++) {
+            const b = birds[i];
+            const prog = (b.x0 + t * b.sp) % 1.24;
+            const bx = (prog - 0.12) * W;
+            const by = (b.y0 + Math.sin(t * 0.48 + b.ph) * b.amp) * H;
+            const fade = Math.min(1, prog / 0.12) * Math.min(1, (1.24 - prog) / 0.14);
+            if (fade <= 0.02) continue;
+
+            const glide = 0.42 + 0.58 * Math.max(0, Math.sin(t * 0.65 + b.ph));
+            const beat = Math.sin(t * b.flap + b.ph) * glide;
+            const span = W * 0.0115 * b.sc;
+            const lift = span * (0.30 + beat * 0.40);
+            const tip = span * (-0.05 + beat * 0.48);
+
+            ctx.strokeStyle = `rgba(74, 54, 38, ${(0.62 * fade).toFixed(3)})`;
+            ctx.lineWidth = Math.max(1.1, W * 0.0017 * b.sc);
+            ctx.beginPath();
+            ctx.moveTo(bx - span, by - tip);
+            ctx.quadraticCurveTo(bx - span * 0.44, by - lift, bx, by);
+            ctx.quadraticCurveTo(bx + span * 0.44, by - lift, bx + span, by - tip);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // C. Exact Pebble-Lined Koi Pond Clipping Polygon + 4 Gentle Silk-Tail Swimming Koi
+        function clipPond() {
+          ctx.beginPath();
+          ctx.moveTo(W * 0.19, H * 0.850);
+          ctx.lineTo(W * 0.21, H * 0.796);
+          ctx.lineTo(W * 0.34, H * 0.760);
+          ctx.lineTo(W * 0.46, H * 0.742);
+          ctx.lineTo(W * 0.66, H * 0.742);
+          ctx.lineTo(W * 0.70, H * 0.758);
+          ctx.lineTo(W * 0.78, H * 0.795);
+          ctx.lineTo(W * 0.85, H * 0.838);
+          ctx.lineTo(W * 0.86, H * 0.858);
+          ctx.lineTo(W * 0.19, H * 0.858);
+          ctx.closePath();
+          ctx.clip();
+        }
+
+        const koiFish = [
+          {
+            // 1. Ivory-Vermilion Kohaku
+            cx: 0.42, cy: 0.812, rx: 0.11, ry: 0.022, fx: 0.092, fy: 0.125, ph: 0.4,
+            sc: 1.00, base: '#FFF9EE', fin: 'rgba(255, 252, 244, 0.76)',
+            spots: [{ pos: 0.16, r: 0.45, col: '#D94B24' }, { pos: 0.48, r: 0.48, col: '#E2622E' }, { pos: 0.74, r: 0.30, col: '#CA411F' }]
+          },
+          {
+            // 2. Luminous Gold Yamabuki
+            cx: 0.53, cy: 0.826, rx: 0.12, ry: 0.020, fx: -0.084, fy: 0.112, ph: 2.2,
+            sc: 0.96, base: '#F2BE44', fin: 'rgba(255, 240, 192, 0.72)',
+            spots: [{ pos: 0.24, r: 0.38, col: '#FDE28A' }, { pos: 0.58, r: 0.40, col: '#D48620' }]
+          },
+          {
+            // 3. Pearl-White Tancho with Crimson Crown
+            cx: 0.63, cy: 0.818, rx: 0.10, ry: 0.020, fx: 0.088, fy: -0.118, ph: 4.0,
+            sc: 0.92, base: '#FFFFFF', fin: 'rgba(255, 255, 252, 0.80)',
+            spots: [{ pos: 0.11, r: 0.36, col: '#D63E22' }, { pos: 0.54, r: 0.22, col: '#F5E4CA' }]
+          },
+          {
+            // 4. Young Kohaku near upper pond ripples
+            cx: 0.54, cy: 0.774, rx: 0.09, ry: 0.016, fx: -0.102, fy: -0.132, ph: 5.5,
+            sc: 0.74, base: '#FCF5E8', fin: 'rgba(255, 250, 238, 0.70)',
+            spots: [{ pos: 0.20, r: 0.42, col: '#DF5A28' }, { pos: 0.58, r: 0.34, col: '#E67B38' }]
+          }
+        ];
+
+        function koiPos(k, time) {
+          const x = k.cx + Math.cos(time * k.fx + k.ph) * k.rx + Math.sin(time * k.fx * 0.5 + k.ph) * (k.rx * 0.15);
+          const y = k.cy + Math.sin(time * k.fy + k.ph * 1.25) * k.ry;
+          return { x: x * W, y: y * H };
+        }
+
+        function drawGentleKoi(k, t) {
+          const segs = 13;
+          const now = koiPos(k, t);
+          const ahead = koiPos(k, t + 0.30);
+          const behind = koiPos(k, t - 0.30);
+          const far = koiPos(k, t - 0.90);
+
+          const heading = Math.atan2(ahead.y - behind.y, ahead.x - behind.x);
+          const prevH = Math.atan2(now.y - far.y, now.x - far.x);
+          let turn = heading - prevH;
+          while (turn > Math.PI) turn -= Math.PI * 2;
+          while (turn < -Math.PI) turn += Math.PI * 2;
+          const clampedTurn = Math.max(-0.44, Math.min(0.44, turn));
+
+          const depthT = Math.max(0, Math.min(1, (now.y / H - 0.75) / 0.10));
+          const scale = (0.76 + depthT * 0.32) * k.sc;
+          const bodyLen = W * 0.088 * scale;
+          const step = bodyLen / (segs - 1);
+          const halfW = bodyLen * 0.142;
+
+          const spine = [{ x: now.x, y: now.y }];
+          const swimFreq = 2.35;
+          const back = heading + Math.PI;
+          for (let i = 1; i < segs; i++) {
+            const f = i / (segs - 1);
+            const bend = -clampedTurn * f * 1.12;
+            const wave = Math.sin(t * swimFreq - i * 0.45 + k.ph) * f * f * 0.26;
+            const ang = back + bend + wave;
+            const p = spine[i - 1];
+            spine.push({ x: p.x + Math.cos(ang) * step, y: p.y + Math.sin(ang) * step * 0.78 });
+          }
+
+          const profile = [0.28, 0.70, 0.95, 1.0, 0.93, 0.80, 0.65, 0.51, 0.37, 0.25, 0.16, 0.10, 0.055];
+          const leftE = [], rightE = [];
+          for (let i = 0; i < segs; i++) {
+            const p = spine[i];
+            const pr = spine[Math.max(0, i - 1)];
+            const nx = spine[Math.min(segs - 1, i + 1)];
+            const tang = Math.atan2(nx.y - pr.y, nx.x - pr.x);
+            const norm = tang + Math.PI / 2;
+            const hw = halfW * profile[i];
+            leftE.push({ x: p.x + Math.cos(norm) * hw, y: p.y + Math.sin(norm) * hw * 0.82, tang });
+            rightE.push({ x: p.x - Math.cos(norm) * hw, y: p.y - Math.sin(norm) * hw * 0.82, tang });
+          }
+
+          function pathBody(ox, oy) {
+            const sx = spine[0].x + Math.cos(heading) * (step * 0.82) + ox;
+            const sy = spine[0].y + Math.sin(heading) * (step * 0.82) * 0.78 + oy;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            for (let i = 0; i < segs - 1; i++) {
+              ctx.quadraticCurveTo(leftE[i].x + ox, leftE[i].y + oy, (leftE[i].x + leftE[i + 1].x) * 0.5 + ox, (leftE[i].y + leftE[i + 1].y) * 0.5 + oy);
+            }
+            ctx.lineTo(spine[segs - 1].x + ox, spine[segs - 1].y + oy);
+            for (let i = segs - 1; i > 0; i--) {
+              ctx.quadraticCurveTo(rightE[i].x + ox, rightE[i].y + oy, (rightE[i].x + rightE[i - 1].x) * 0.5 + ox, (rightE[i].y + rightE[i - 1].y) * 0.5 + oy);
+            }
+            ctx.quadraticCurveTo(rightE[0].x + ox, rightE[0].y + oy, sx, sy);
+            ctx.closePath();
+          }
+
+          // Soft shadow on river pebbles
+          ctx.save();
+          ctx.fillStyle = 'rgba(20, 26, 18, 0.22)';
+          pathBody(halfW * 0.45, halfW * 1.35);
+          ctx.fill();
+          ctx.restore();
+
+          // Pectoral fins + flowing silk veil tail
+          const fb = spine[3];
+          const st = leftE[3].tang;
+          const fl = Math.sin(t * swimFreq * 0.48 + k.ph) * 0.11;
+          ctx.save();
+          ctx.fillStyle = k.fin;
+          ctx.globalAlpha = 0.66;
+          for (const side of [-1, 1]) {
+            ctx.save();
+            ctx.translate(fb.x, fb.y);
+            ctx.rotate(st + side * (0.58 + fl));
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(halfW * 0.94, side * halfW * 0.82, halfW * 1.82, side * halfW * 0.44);
+            ctx.quadraticCurveTo(halfW * 1.0, side * halfW * 0.08, 0, 0);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          const tr = spine[segs - 3], tt = spine[segs - 1];
+          const tDir = Math.atan2(tt.y - tr.y, tt.x - tr.x);
+          const tWag = Math.sin(t * swimFreq - 5.4 + k.ph) * 0.22;
+          const tLen = halfW * 2.75, tSp = halfW * 1.38;
+          ctx.save();
+          ctx.translate(tt.x, tt.y);
+          ctx.rotate(tDir + tWag);
+          ctx.globalAlpha = 0.72;
+          ctx.beginPath();
+          ctx.moveTo(-halfW * 0.2, 0);
+          ctx.quadraticCurveTo(tLen * 0.44, -tSp * 0.88, tLen, -tSp * 0.80);
+          ctx.quadraticCurveTo(tLen * 0.54, 0, tLen, tSp * 0.80);
+          ctx.quadraticCurveTo(tLen * 0.44, tSp * 0.88, -halfW * 0.2, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+          ctx.restore();
+
+          // Body + dorsal markings + gentle water glaze
+          ctx.save();
+          ctx.globalAlpha = 0.92;
+          pathBody(0, 0);
+          ctx.fillStyle = k.base;
+          ctx.fill();
+          ctx.clip();
+          for (let s = 0; s < k.spots.length; s++) {
+            const sp = k.spots[s];
+            const idx = Math.min(segs - 3, Math.max(1, Math.round(sp.pos * (segs - 2))));
+            const p = spine[idx];
+            ctx.fillStyle = sp.col;
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, halfW * sp.r * 2.4, halfW * sp.r * 1.22, leftE[idx].tang, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.strokeStyle = 'rgba(255, 253, 240, 0.42)';
+          ctx.lineWidth = halfW * 0.34;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(spine[1].x, spine[1].y);
+          for (let i = 2; i < segs - 2; i++) ctx.lineTo(spine[i].x, spine[i].y);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(42, 58, 48, 0.11)';
+          ctx.fillRect(now.x - bodyLen * 1.5, now.y - bodyLen * 1.5, bodyLen * 3, bodyLen * 3);
+          ctx.restore();
+        }
+
+        // D. 3-Tier Natural Rockery ("Hòn Non Bộ") Waterfall + Spreading Pond Ripples
+        const wfTiers = [
+          { tx: 0.056, tw: 0.052, ty: 0.656, bx: 0.072, bw: 0.050, by: 0.688, count: 8 },
+          { tx: 0.154, tw: 0.064, ty: 0.700, bx: 0.174, bw: 0.066, by: 0.746, count: 11 },
+          { tx: 0.240, tw: 0.088, ty: 0.752, bx: 0.256, bw: 0.086, by: 0.796, count: 14 }
+        ];
+
+        function drawRockeryWaterfall(t) {
+          ctx.save();
+          ctx.lineCap = 'round';
+          for (let tierIdx = 0; tierIdx < wfTiers.length; tierIdx++) {
+            const tr = wfTiers[tierIdx];
+            for (let i = 0; i < tr.count; i++) {
+              const u = (i + 0.5) / tr.count;
+              const sp = 0.48 + (i % 4) * 0.07;
+              const hv = (t * sp + (i * 0.37) % 1) % 1.36;
+              const v0 = Math.max(0, hv - 0.42);
+              const v1 = Math.min(1, hv);
+              if (v1 <= v0) continue;
+
+              const xTop = (tr.tx + u * tr.tw) * W;
+              const yTop = tr.ty * H;
+              const xBot = (tr.bx + u * tr.bw) * W;
+              const yBot = tr.by * H;
+              const cx = (xTop + xBot) * 0.5 + W * 0.004;
+              const cy = yTop + (yBot - yTop) * 0.42;
+
+              const pt = (v) => {
+                const o = 1 - v;
+                return {
+                  x: o * o * xTop + 2 * o * v * cx + v * v * xBot,
+                  y: o * o * yTop + 2 * o * v * cy + v * v * yBot
+                };
+              };
+              const p0 = pt(v0), pm = pt((v0 + v1) * 0.5), p1 = pt(v1);
+              const alpha = Math.sin(v1 * Math.PI * 0.92) * (0.30 + (i % 3) * 0.08);
+              ctx.strokeStyle = i % 3 === 0
+                ? `rgba(255, 246, 218, ${alpha.toFixed(3)})`
+                : `rgba(255, 255, 253, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = (1.0 + (i % 2) * 0.55) * (W / 440);
+              ctx.beginPath();
+              ctx.moveTo(p0.x, p0.y);
+              ctx.quadraticCurveTo(pm.x, pm.y, p1.x, p1.y);
+              ctx.stroke();
+            }
+          }
+
+          // Aerated white foam mist at lower rockery plunge
+          const pulse = 0.92 + Math.sin(t * 1.9) * 0.08;
+          const fg = ctx.createRadialGradient(W * 0.298, H * 0.794, 1, W * 0.298, H * 0.794, W * 0.068 * pulse);
+          fg.addColorStop(0, 'rgba(255, 254, 248, 0.55)');
+          fg.addColorStop(0.55, 'rgba(246, 234, 204, 0.22)');
+          fg.addColorStop(1, 'rgba(246, 234, 204, 0)');
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.ellipse(W * 0.298, H * 0.794, W * 0.068 * pulse, H * 0.015 * pulse, -0.08, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawPondRipples(t) {
+          const ox = W * 0.305;
+          const oy = H * 0.796;
+          ctx.save();
+          ctx.lineCap = 'round';
+          for (let i = 0; i < 5; i++) {
+            const p = (t * 0.115 + i / 5) % 1;
+            const ease = 1 - Math.pow(1 - p, 2.1);
+            const alpha = Math.sin(p * Math.PI) * 0.34;
+            const rx = W * (0.04 + ease * 0.36);
+            const ry = H * (0.008 + ease * 0.052);
+            ctx.strokeStyle = i % 2 === 0
+              ? `rgba(255, 252, 240, ${alpha.toFixed(3)})`
+              : `rgba(242, 218, 162, ${(alpha * 0.88).toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.9, (1.6 - p * 0.7) * (W / 460));
+            ctx.setLineDash([W * 0.05, W * 0.025, W * 0.08, W * 0.03]);
+            ctx.lineDashOffset = -i * 16;
+            ctx.beginPath();
+            ctx.ellipse(ox + ease * W * 0.09, oy + ease * H * 0.012, rx, ry, 0.02, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
+
+        function renderHero(ms) {
+          if (!W || !H) resize();
+          const t = ms * 0.001;
+          ctx.clearRect(0, 0, W, H);
+          drawBillowingCurtains(t);
+          drawBirdsLTR(t);
+          ctx.save();
+          clipPond();
+          for (let i = 0; i < koiFish.length; i++) drawGentleKoi(koiFish[i], t);
+          drawPondRipples(t);
+          ctx.restore();
+          drawRockeryWaterfall(t);
+        }
+
+        if (prefersReduced) {
+          if (baseImg.complete) renderHero(4200);
+          else baseImg.addEventListener('load', () => renderHero(4200), { once: true });
+          return;
+        }
+
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            isVisible = entries[0] ? entries[0].isIntersecting : true;
+          }, { threshold: 0.02 }).observe(canvas);
+        }
+
+        function tick(ms) {
+          if (isVisible) renderHero(ms);
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
+
+      // 1B. Safari Fallback for <dialog closedby="any"> Light-Dismiss (Modern Web Guidance)
       function attachLightDismissFallback(dlg) {
         if (!dlg || ('closedBy' in HTMLDialogElement.prototype)) return;
         dlg.addEventListener('click', (event) => {
@@ -3047,8 +3713,10 @@
         slope: 'flat'
       };
 
+      const priceBoxEl = document.getElementById('calc-price-box');
       const priceRangeEl = document.getElementById('calc-price-range');
       const durationEl = document.getElementById('calc-duration');
+      const mobileWeeksEl = document.getElementById('calc-mobile-weeks');
       const siteSummaryEl = document.getElementById('calc-site-summary');
 
       let shownLo = 42000;
@@ -3066,12 +3734,16 @@
           shownLo = targetLo;
           shownHi = targetHi;
           if (priceRangeEl) priceRangeEl.textContent = `${fmtCurrency(targetLo)} – ${fmtCurrency(targetHi)}`;
+          if (priceBoxEl) priceBoxEl.classList.remove('is-counting');
           return;
         }
         const startLo = shownLo;
         const startHi = shownHi;
         const t0 = performance.now();
-        const dur = 420;
+        const dur = 460;
+        if (priceBoxEl && (Math.round(startLo) !== Math.round(targetLo) || Math.round(startHi) !== Math.round(targetHi))) {
+          priceBoxEl.classList.add('is-counting');
+        }
 
         function step(now) {
           const p = Math.min(1, (now - t0) / dur);
@@ -3079,7 +3751,11 @@
           shownLo = startLo + (targetLo - startLo) * ease;
           shownHi = startHi + (targetHi - startHi) * ease;
           priceRangeEl.textContent = `${fmtCurrency(shownLo)} – ${fmtCurrency(shownHi)}`;
-          if (p < 1) animRaf = requestAnimationFrame(step);
+          if (p < 1) {
+            animRaf = requestAnimationFrame(step);
+          } else if (priceBoxEl) {
+            priceBoxEl.classList.remove('is-counting');
+          }
         }
         animRaf = requestAnimationFrame(step);
       }
@@ -3105,9 +3781,11 @@
         const finalHi = Math.round((baseHi * area.mult + slope.addHi) / 1000) * 1000;
         const minWeeks = Math.max(2, Math.min(12, Math.round(wLo * 0.85) + (area.wAdd ? 1 : 0) + (slope.wAdd ? 1 : 0)));
         const maxWeeks = Math.max(minWeeks + 2, Math.min(16, wHi + area.wAdd + slope.wAdd));
+        const weeksLabel = `${minWeeks} – ${maxWeeks} Weeks`;
 
         animatePriceTo(finalLo, finalHi);
-        if (durationEl) durationEl.textContent = `${minWeeks} – ${maxWeeks} Weeks`;
+        if (durationEl) durationEl.textContent = weeksLabel;
+        if (mobileWeeksEl) mobileWeeksEl.textContent = weeksLabel;
         if (siteSummaryEl) siteSummaryEl.textContent = `${area.short} • ${slope.short}`;
 
         return {
@@ -3331,14 +4009,42 @@
         const revealObserver = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              revealObserver.unobserve(entry.target);
+              const el = entry.target;
+              el.classList.add('is-visible');
+              revealObserver.unobserve(el);
+              setTimeout(() => {
+                el.removeAttribute('data-reveal');
+                el.classList.remove('is-visible');
+              }, 2350);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+        }, { threshold: 0.14, rootMargin: '0px 0px -52px 0px' });
         revealNodes.forEach((node) => revealObserver.observe(node));
+
+        // Gentle one-time Before/After curtain glide (64% -> 48%) when Transformation enters view
+        if (baStage) {
+          let baIntroPlayed = false;
+          applyBaPosition(64);
+          const baObserver = new IntersectionObserver((entries) => {
+            if (entries[0] && entries[0].isIntersecting && !baIntroPlayed) {
+              baIntroPlayed = true;
+              baObserver.disconnect();
+              const tStart = performance.now();
+              const introDur = 1450;
+              function glideBa(now) {
+                if (baDragging) return;
+                const p = Math.min(1, (now - tStart) / introDur);
+                const ease = 1 - Math.pow(1 - p, 3);
+                applyBaPosition(64 + (48 - 64) * ease);
+                if (p < 1) requestAnimationFrame(glideBa);
+              }
+              setTimeout(() => requestAnimationFrame(glideBa), 260);
+            }
+          }, { threshold: 0.32 });
+          baObserver.observe(baStage);
+        }
       } else {
-        revealNodes.forEach((node) => node.classList.add('is-visible'));
+        revealNodes.forEach((node) => node.removeAttribute('data-reveal'));
       }
 
       const spyLinks = [...document.querySelectorAll('[data-nav-spy]')];
