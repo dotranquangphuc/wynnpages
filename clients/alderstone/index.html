@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload responsive LCP Arch Hero image (Modern Web Guidance) -->
-  <link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-golden-vein-m.webp?v=20261206gv" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-golden-vein.webp?v=20261206gv" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi-m.webp?v=20261206wk" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi.webp?v=20261206wk" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
@@ -654,10 +654,149 @@
       pointer-events: none;
       user-select: none;
       mix-blend-mode: multiply;
-      opacity: 0.21;
+      opacity: 0.20;
       filter: blur(1.5px);
       transform-origin: top right;
       will-change: transform;
+    }
+
+    /* 60fps Pure CSS/SVG Waterfall Cascade Mist & Sparkling Spray Overlay */
+    .hero-waterfall-fx {
+      position: absolute;
+      left: 20%;
+      top: 48.5%;
+      width: 25%;
+      height: 23%;
+      z-index: 4;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .wf-cascade-sheen {
+      position: absolute;
+      left: 10%;
+      top: 3%;
+      width: 76%;
+      height: 86%;
+      background: repeating-linear-gradient(
+        98deg,
+        transparent 0%,
+        rgba(255, 252, 242, 0.22) 12%,
+        transparent 24%,
+        rgba(245, 222, 172, 0.18) 36%,
+        transparent 50%
+      );
+      clip-path: polygon(4% 0%, 78% 3%, 98% 84%, 20% 100%);
+      filter: blur(1px);
+      opacity: 0.16;
+      will-change: transform, opacity;
+    }
+
+    .wf-mist-plume {
+      position: absolute;
+      left: -6%;
+      right: -10%;
+      bottom: -8%;
+      height: 44%;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at 52% 62%,
+        rgba(255, 252, 244, 0.95) 0%,
+        rgba(244, 225, 184, 0.55) 45%,
+        transparent 76%
+      );
+      filter: blur(4px);
+      opacity: 0.15;
+      will-change: transform, opacity;
+    }
+
+    .wf-spray-sparkles {
+      position: absolute;
+      left: 2%;
+      right: -4%;
+      bottom: -4%;
+      height: 48%;
+      width: 100%;
+      opacity: 0.15;
+      filter: blur(0.6px);
+      will-change: transform, opacity;
+    }
+
+    /* 60fps Pure GPU Clipped Koi Pool Water Ripples & Slow-Pulsing Golden Shimmer */
+    .hero-pool-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      clip-path: polygon(
+        0% 80.8%,
+        29.8% 71.2%,
+        27.2% 69.0%,
+        42.0% 65.2%,
+        50.2% 65.2%,
+        55.5% 63.4%,
+        97.5% 65.0%,
+        92.2% 84.8%,
+        0% 84.8%
+      );
+      overflow: hidden;
+    }
+
+    .hero-pool-ripples {
+      position: absolute;
+      left: -6%;
+      top: 61%;
+      width: 112%;
+      height: 27%;
+      opacity: 0.28;
+      will-change: transform, opacity;
+    }
+
+    .hero-pool-ripples.layer-b {
+      opacity: 0.20;
+    }
+
+    @media (min-width: 768px) {
+      .hero-pool-ripples.layer-a {
+        filter: url(#arch-water-turbulence);
+      }
+    }
+
+    /* Delicate slow-pulsing gold/sunlight reflections on water surface (0.05 -> 0.15) */
+    .hero-water-shimmer {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      will-change: transform, opacity;
+    }
+
+    .hero-water-shimmer.shimmer-a {
+      left: 22%;
+      top: 66%;
+      width: 52%;
+      height: 15%;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(255, 236, 178, 0.95) 0%,
+        rgba(212, 175, 106, 0.55) 42%,
+        transparent 74%
+      );
+      opacity: 0.08;
+    }
+
+    .hero-water-shimmer.shimmer-b {
+      left: 46%;
+      top: 68%;
+      width: 46%;
+      height: 14%;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(248, 222, 152, 0.92) 0%,
+        rgba(197, 160, 89, 0.48) 46%,
+        transparent 76%
+      );
+      opacity: 0.06;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -667,23 +806,65 @@
       .hero-sunbeam-glow {
         animation: hero-sunbeam-breathe 10s ease-in-out infinite alternate;
       }
+      .wf-cascade-sheen {
+        animation: wf-sheen-fall 3.6s linear infinite;
+      }
+      .wf-mist-plume {
+        animation: wf-mist-rise 5.4s ease-in-out infinite alternate;
+      }
+      .wf-spray-sparkles {
+        animation: wf-spray-float 4.6s ease-in-out infinite;
+      }
+      .hero-pool-ripples.layer-a {
+        animation: pool-ripple-drift-a 11s ease-in-out infinite alternate;
+      }
+      .hero-pool-ripples.layer-b {
+        animation: pool-ripple-drift-b 15s ease-in-out -3s infinite alternate;
+      }
+      .hero-water-shimmer.shimmer-a {
+        animation: gold-water-pulse-a 7.2s ease-in-out infinite alternate;
+      }
+      .hero-water-shimmer.shimmer-b {
+        animation: gold-water-pulse-b 9.6s ease-in-out -2.4s infinite alternate;
+      }
+
       @keyframes hero-foliage-sway {
-        0% {
-          transform: rotate(-2deg) translate3d(0, 0, 0);
-        }
-        100% {
-          transform: rotate(2.5deg) translate3d(-3px, 2px, 0);
-        }
+        0% { transform: rotate(-2deg) translate3d(0, 0, 0); }
+        100% { transform: rotate(2.5deg) translate3d(-3px, 2px, 0); }
       }
       @keyframes hero-sunbeam-breathe {
-        0% {
-          opacity: 0.10;
-          transform: translate3d(-2%, -1%, 0) scale(0.98);
-        }
-        100% {
-          opacity: 0.15;
-          transform: translate3d(2.5%, 2%, 0) scale(1.05);
-        }
+        0% { opacity: 0.10; transform: translate3d(-2%, -1%, 0) scale(0.98); }
+        100% { opacity: 0.15; transform: translate3d(2.5%, 2%, 0) scale(1.05); }
+      }
+      @keyframes wf-sheen-fall {
+        0% { transform: translate3d(0, -6%, 0); opacity: 0.13; }
+        50% { opacity: 0.19; }
+        100% { transform: translate3d(3%, 8%, 0); opacity: 0.13; }
+      }
+      @keyframes wf-mist-rise {
+        0% { opacity: 0.11; transform: translate3d(-2%, 3px, 0) scale(0.94); }
+        100% { opacity: 0.17; transform: translate3d(3%, -9px, 0) scale(1.10); }
+      }
+      @keyframes wf-spray-float {
+        0% { opacity: 0.08; transform: translate3d(0, 4px, 0) scale(0.96); }
+        50% { opacity: 0.16; transform: translate3d(2px, -5px, 0) scale(1.03); }
+        100% { opacity: 0.09; transform: translate3d(-2px, -11px, 0) scale(1.07); }
+      }
+      @keyframes pool-ripple-drift-a {
+        0% { transform: translate3d(-1.8%, 0, 0) scale(1, 0.97); opacity: 0.22; }
+        100% { transform: translate3d(2.2%, 1.2%, 0) scale(1.04, 1.03); opacity: 0.32; }
+      }
+      @keyframes pool-ripple-drift-b {
+        0% { transform: translate3d(2.0%, 0.8%, 0) scale(1.03, 1); opacity: 0.16; }
+        100% { transform: translate3d(-2.2%, -1.0%, 0) scale(0.98, 1.04); opacity: 0.25; }
+      }
+      @keyframes gold-water-pulse-a {
+        0% { opacity: 0.05; transform: translate3d(-2%, 0, 0) scale(0.92, 0.90); }
+        100% { opacity: 0.15; transform: translate3d(3%, 1%, 0) scale(1.10, 1.06); }
+      }
+      @keyframes gold-water-pulse-b {
+        0% { opacity: 0.05; transform: translate3d(2%, -1%, 0) scale(0.94, 0.92); }
+        100% { opacity: 0.14; transform: translate3d(-3%, 1.5%, 0) scale(1.12, 1.08); }
       }
     }
 
@@ -1955,7 +2136,7 @@
         width: 100%;
       }
       .hero-arch-frame {
-        aspect-ratio: 4 / 5;
+        aspect-ratio: 3 / 4;
       }
       .hero-arch-frame::after {
         inset: 8px;
@@ -2071,7 +2252,12 @@
         scroll-behavior: auto !important;
       }
       .hero-foliage-shadow,
-      .hero-sunbeam-glow {
+      .hero-sunbeam-glow,
+      .wf-cascade-sheen,
+      .wf-mist-plume,
+      .wf-spray-sparkles,
+      .hero-pool-ripples,
+      .hero-water-shimmer {
         animation: none !important;
       }
       [data-reveal] {
@@ -2190,11 +2376,11 @@
           <div class="hero-arch-wrap" data-reveal style="--delay: 120ms;">
             <div class="golden-editorial-frame hero-arch-frame">
               <picture>
-                <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-golden-vein-m.webp?v=20261206gv">
-                <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-golden-vein.webp?v=20261206gv">
+                <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi-m.webp?v=20261206wk">
+                <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi.webp?v=20261206wk">
                 <img
-                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-golden-vein.jpg?v=20261206gv"
-                  alt="Sunlit Australian travertine courtyard with subtle golden mineral veining, oiled Spotted Gum pavilion with cream linen curtains, reflective plunge pool, and olive trees"
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi.jpg?v=20261206wk"
+                  alt="Sunlit Australian Kintsugi-veined travertine waterfall, tranquil Koi sanctuary pond, and oiled Spotted Gum pavilion with cream linen curtains"
                   width="896"
                   height="1200"
                   fetchpriority="high"
@@ -2204,6 +2390,64 @@
 
               <!-- Slow-breathing warm golden-hour sunbeam glow -->
               <div class="hero-sunbeam-glow" aria-hidden="true"></div>
+
+              <!-- Clipped Koi Pool Overlay: Slow-Moving SVG Wave/Turbulence Ripples + Pulsing Golden Reflections -->
+              <div class="hero-pool-overlay" aria-hidden="true">
+                <svg class="hero-pool-ripples layer-a" viewBox="0 0 500 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <filter id="arch-water-turbulence" x="-8%" y="-8%" width="116%" height="116%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.058" numOctaves="2" seed="9" result="waterNoise"/>
+                      <feDisplacementMap in="SourceGraphic" in2="waterNoise" scale="5.5" xChannelSelector="R" yChannelSelector="G"/>
+                    </filter>
+                  </defs>
+                  <!-- Concentric waterfall plunge ripples -->
+                  <ellipse cx="170" cy="42" rx="46" ry="12" stroke="rgba(255,251,240,0.62)" stroke-width="1.3" stroke-dasharray="28 14 42 18"/>
+                  <ellipse cx="176" cy="48" rx="84" ry="21" stroke="rgba(244,220,164,0.52)" stroke-width="1.15" stroke-dasharray="38 18 54 22"/>
+                  <ellipse cx="188" cy="56" rx="132" ry="32" stroke="rgba(255,250,236,0.42)" stroke-width="1.05" stroke-dasharray="48 24 64 26"/>
+                  <!-- Gentle Koi swim-zone surface wave filaments -->
+                  <path d="M235 66 Q290 59 348 66 T456 64" stroke="rgba(255,248,230,0.48)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M210 92 Q278 84 344 93 T468 90" stroke="rgba(236,205,138,0.46)" stroke-width="1.15" stroke-linecap="round"/>
+                  <path d="M95 116 Q182 108 268 117 T432 114" stroke="rgba(255,250,238,0.38)" stroke-width="1.05" stroke-linecap="round"/>
+                  <path d="M148 138 Q240 130 332 139 T460 136" stroke="rgba(212,175,106,0.40)" stroke-width="1.0" stroke-linecap="round"/>
+                </svg>
+
+                <svg class="hero-pool-ripples layer-b" viewBox="0 0 500 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="174" cy="45" rx="64" ry="16" stroke="rgba(255,249,232,0.50)" stroke-width="1.1" stroke-dasharray="34 20 46 20"/>
+                  <ellipse cx="196" cy="60" rx="164" ry="39" stroke="rgba(236,205,138,0.36)" stroke-width="1.0" stroke-dasharray="56 26 72 28"/>
+                  <ellipse cx="316" cy="88" rx="52" ry="14" stroke="rgba(255,252,242,0.42)" stroke-width="1.05" stroke-dasharray="24 16 36 18"/>
+                  <path d="M180 78 Q256 71 332 79 T462 76" stroke="rgba(255,248,228,0.40)" stroke-width="1.1" stroke-linecap="round"/>
+                  <path d="M126 104 Q215 96 306 105 T448 102" stroke="rgba(228,194,122,0.38)" stroke-width="1.0" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Slow-pulsing golden sunlight reflections (opacity 0.05 -> 0.15) -->
+                <div class="hero-water-shimmer shimmer-a"></div>
+                <div class="hero-water-shimmer shimmer-b"></div>
+              </div>
+
+              <!-- Subtle Rising Mist & Sparkling Spray over the Waterfall Cascade -->
+              <div class="hero-waterfall-fx" aria-hidden="true">
+                <div class="wf-cascade-sheen"></div>
+                <div class="wf-mist-plume"></div>
+                <svg class="wf-spray-sparkles" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g fill="#FFFDF6">
+                    <circle cx="34" cy="68" r="1.8" opacity="0.85"/>
+                    <circle cx="52" cy="58" r="1.4" opacity="0.72"/>
+                    <circle cx="68" cy="72" r="2.1" opacity="0.90"/>
+                    <circle cx="86" cy="54" r="1.5" opacity="0.76"/>
+                    <circle cx="104" cy="64" r="1.9" opacity="0.88"/>
+                    <circle cx="122" cy="50" r="1.3" opacity="0.70"/>
+                    <circle cx="138" cy="58" r="1.7" opacity="0.82"/>
+                    <circle cx="154" cy="46" r="1.4" opacity="0.68"/>
+                    <circle cx="76" cy="42" r="1.2" opacity="0.62"/>
+                    <circle cx="112" cy="38" r="1.3" opacity="0.65"/>
+                  </g>
+                  <g fill="#F3D899">
+                    <circle cx="44" cy="64" r="1.5" opacity="0.80"/>
+                    <circle cx="94" cy="66" r="1.7" opacity="0.84"/>
+                    <circle cx="130" cy="44" r="1.4" opacity="0.74"/>
+                  </g>
+                </svg>
+              </div>
 
               <!-- 60fps Pure CSS/SVG Swaying Olive & Silver-Dollar Eucalyptus Shadow Silhouette -->
               <svg class="hero-foliage-shadow" viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
