@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload responsive LCP Arch Hero image (Modern Web Guidance) -->
-  <link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi-m.webp?v=20261206wk" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi.webp?v=20261206wk" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-estate-sanctuary-m.webp?v=20261206es" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" href="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-estate-sanctuary.webp?v=20261206es" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
@@ -643,30 +643,51 @@
       will-change: transform, opacity;
     }
 
-    /* 60fps Pure CSS/SVG Swaying Olive & Eucalyptus Foliage Shadow Overlay */
+    /* 60fps Pure CSS/SVG Swaying Olive & Eucalyptus Foliage Shadow Overlay (Airy Top-Right) */
     .hero-foliage-shadow {
       position: absolute;
-      top: -3%;
-      right: -4%;
-      width: 58%;
+      top: -4%;
+      right: -5%;
+      width: 38%;
       height: auto;
       z-index: 4;
       pointer-events: none;
       user-select: none;
       mix-blend-mode: multiply;
-      opacity: 0.20;
+      opacity: 0.11;
       filter: blur(1.5px);
       transform-origin: top right;
       will-change: transform;
     }
 
-    /* 60fps Pure CSS/SVG Waterfall Cascade Mist & Sparkling Spray Overlay */
+    /* Warm Golden Gazebo Lantern & Garden Bollard Light Breathing Aura */
+    .hero-lantern-glow {
+      position: absolute;
+      left: 67%;
+      top: 40.5%;
+      width: 17%;
+      height: 13%;
+      border-radius: 50%;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        rgba(255, 224, 132, 0.92) 0%,
+        rgba(235, 178, 72, 0.44) 44%,
+        transparent 74%
+      );
+      mix-blend-mode: screen;
+      opacity: 0.24;
+      will-change: transform, opacity;
+    }
+
+    /* 60fps Pure CSS/SVG Natural Rockery ("Hòn Non Bộ") Waterfall Mist & Spray Overlay */
     .hero-waterfall-fx {
       position: absolute;
-      left: 20%;
-      top: 48.5%;
-      width: 25%;
-      height: 23%;
+      left: 5%;
+      top: 64.5%;
+      width: 33%;
+      height: 17.5%;
       z-index: 4;
       pointer-events: none;
       overflow: visible;
@@ -674,19 +695,19 @@
 
     .wf-cascade-sheen {
       position: absolute;
-      left: 10%;
-      top: 3%;
-      width: 76%;
-      height: 86%;
+      left: 4%;
+      top: 4%;
+      width: 88%;
+      height: 90%;
       background: repeating-linear-gradient(
-        98deg,
+        118deg,
         transparent 0%,
-        rgba(255, 252, 242, 0.22) 12%,
+        rgba(255, 252, 242, 0.24) 12%,
         transparent 24%,
         rgba(245, 222, 172, 0.18) 36%,
         transparent 50%
       );
-      clip-path: polygon(4% 0%, 78% 3%, 98% 84%, 20% 100%);
+      clip-path: polygon(0% 6%, 28% 2%, 94% 72%, 68% 98%, 24% 58%, 0% 26%);
       filter: blur(1px);
       opacity: 0.16;
       will-change: transform, opacity;
@@ -694,10 +715,10 @@
 
     .wf-mist-plume {
       position: absolute;
-      left: -6%;
-      right: -10%;
+      left: 34%;
+      right: -8%;
       bottom: -8%;
-      height: 44%;
+      height: 54%;
       border-radius: 50%;
       background: radial-gradient(
         ellipse at 52% 62%,
@@ -712,42 +733,43 @@
 
     .wf-spray-sparkles {
       position: absolute;
-      left: 2%;
-      right: -4%;
+      left: 26%;
+      right: -6%;
       bottom: -4%;
-      height: 48%;
-      width: 100%;
+      height: 56%;
+      width: 78%;
       opacity: 0.15;
-      filter: blur(0.6px);
+      filter: blur(0.5px);
       will-change: transform, opacity;
     }
 
-    /* 60fps Pure GPU Clipped Koi Pool Water Ripples & Slow-Pulsing Golden Shimmer */
+    /* 60fps Pure GPU Clipped Koi Pond Water Ripples & Slow-Pulsing Golden Shimmer */
     .hero-pool-overlay {
       position: absolute;
       inset: 0;
       z-index: 3;
       pointer-events: none;
       clip-path: polygon(
-        0% 80.8%,
-        29.8% 71.2%,
-        27.2% 69.0%,
-        42.0% 65.2%,
-        50.2% 65.2%,
-        55.5% 63.4%,
-        97.5% 65.0%,
-        92.2% 84.8%,
-        0% 84.8%
+        18% 85.5%,
+        21% 79.2%,
+        33% 75.8%,
+        46% 74.2%,
+        66% 74.2%,
+        70% 75.6%,
+        78% 79.2%,
+        86% 83.4%,
+        91% 88.8%,
+        20% 88.8%
       );
       overflow: hidden;
     }
 
     .hero-pool-ripples {
       position: absolute;
-      left: -6%;
-      top: 61%;
-      width: 112%;
-      height: 27%;
+      left: 12%;
+      top: 72.5%;
+      width: 82%;
+      height: 18%;
       opacity: 0.28;
       will-change: transform, opacity;
     }
@@ -772,10 +794,10 @@
     }
 
     .hero-water-shimmer.shimmer-a {
-      left: 22%;
-      top: 66%;
-      width: 52%;
-      height: 15%;
+      left: 25%;
+      top: 74.8%;
+      width: 44%;
+      height: 12%;
       background: radial-gradient(
         ellipse at 50% 50%,
         rgba(255, 236, 178, 0.95) 0%,
@@ -787,9 +809,9 @@
 
     .hero-water-shimmer.shimmer-b {
       left: 46%;
-      top: 68%;
-      width: 46%;
-      height: 14%;
+      top: 76.5%;
+      width: 40%;
+      height: 11.5%;
       background: radial-gradient(
         ellipse at 50% 50%,
         rgba(248, 222, 152, 0.92) 0%,
@@ -806,8 +828,11 @@
       .hero-sunbeam-glow {
         animation: hero-sunbeam-breathe 10s ease-in-out infinite alternate;
       }
+      .hero-lantern-glow {
+        animation: hero-lantern-pulse 5.2s ease-in-out infinite alternate;
+      }
       .wf-cascade-sheen {
-        animation: wf-sheen-fall 3.6s linear infinite;
+        animation: wf-sheen-fall 3.8s linear infinite;
       }
       .wf-mist-plume {
         animation: wf-mist-rise 5.4s ease-in-out infinite alternate;
@@ -835,6 +860,10 @@
       @keyframes hero-sunbeam-breathe {
         0% { opacity: 0.10; transform: translate3d(-2%, -1%, 0) scale(0.98); }
         100% { opacity: 0.15; transform: translate3d(2.5%, 2%, 0) scale(1.05); }
+      }
+      @keyframes hero-lantern-pulse {
+        0% { opacity: 0.18; transform: scale(0.92); }
+        100% { opacity: 0.34; transform: scale(1.10); }
       }
       @keyframes wf-sheen-fall {
         0% { transform: translate3d(0, -6%, 0); opacity: 0.13; }
@@ -870,17 +899,17 @@
 
     .hero-arch-badge {
       position: absolute;
-      left: 22px;
-      right: 22px;
-      bottom: 22px;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
       z-index: 8;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 13px 16px;
-      border-radius: 18px;
-      background: rgba(252, 249, 244, 0.91);
+      padding: 11px 15px;
+      border-radius: 16px;
+      background: rgba(252, 249, 244, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(197, 160, 89, 0.45);
@@ -2253,6 +2282,7 @@
       }
       .hero-foliage-shadow,
       .hero-sunbeam-glow,
+      .hero-lantern-glow,
       .wf-cascade-sheen,
       .wf-mist-plume,
       .wf-spray-sparkles,
@@ -2376,11 +2406,11 @@
           <div class="hero-arch-wrap" data-reveal style="--delay: 120ms;">
             <div class="golden-editorial-frame hero-arch-frame">
               <picture>
-                <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi-m.webp?v=20261206wk">
-                <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi.webp?v=20261206wk">
+                <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-estate-sanctuary-m.webp?v=20261206es">
+                <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-estate-sanctuary.webp?v=20261206es">
                 <img
-                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-waterfall-koi.jpg?v=20261206wk"
-                  alt="Sunlit Australian Kintsugi-veined travertine waterfall, tranquil Koi sanctuary pond, and oiled Spotted Gum pavilion with cream linen curtains"
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-arch-estate-sanctuary.jpg?v=20261206es"
+                  alt="Spacious sunlit Australian outdoor estate garden with 4-pillar wooden gazebo and sheer white curtains, timber garden swing on manicured lawn, natural rockery waterfall, and Koi pond under warm sunset clouds with birds"
                   width="896"
                   height="1200"
                   fetchpriority="high"
@@ -2388,8 +2418,9 @@
                 >
               </picture>
 
-              <!-- Slow-breathing warm golden-hour sunbeam glow -->
+              <!-- Slow-breathing warm golden-hour sunbeam & gazebo lantern glow -->
               <div class="hero-sunbeam-glow" aria-hidden="true"></div>
+              <div class="hero-lantern-glow" aria-hidden="true"></div>
 
               <!-- Clipped Koi Pool Overlay: Slow-Moving SVG Wave/Turbulence Ripples + Pulsing Golden Reflections -->
               <div class="hero-pool-overlay" aria-hidden="true">
@@ -2488,7 +2519,7 @@
               <a href="#residences" class="hero-arch-badge" title="Explore selected architectural residences">
                 <div>
                   <span class="hero-arch-badge-kicker">SIGNATURE CRAFT</span>
-                  <span class="hero-arch-badge-title">Natural Sandstone &amp; Spotted Gum</span>
+                  <span class="hero-arch-badge-title">Spotted Gum Gazebo &amp; Koi Sanctuary</span>
                 </div>
                 <span class="hero-arch-arrow" aria-hidden="true">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
