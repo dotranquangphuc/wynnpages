@@ -3488,65 +3488,67 @@
 
         // A3. Alternating Even / Odd Gazebo Festoon Warm Bulbs ("nhấp nháy bóng chẵn - bóng lẻ")
         const gazeboBulbs = [
-          // Left bay festoon strand (5 bulbs: Even, Odd, Even, Odd, Even)
-          { x: 0.5647, y: 0.4408, r: 0.0066, p: 0 },
-          { x: 0.5826, y: 0.4425, r: 0.0068, p: 1 },
-          { x: 0.5938, y: 0.4433, r: 0.0070, p: 0 },
-          { x: 0.6127, y: 0.4400, r: 0.0068, p: 1 },
-          { x: 0.6228, y: 0.4342, r: 0.0070, p: 0 },
-          // Main ceiling hero festoon strand (7 bulbs: Even, Odd, Even, Odd, Even, Odd, Even)
-          { x: 0.7444, y: 0.4225, r: 0.0082, p: 0 },
-          { x: 0.7690, y: 0.4267, r: 0.0088, p: 1 },
-          { x: 0.7902, y: 0.4317, r: 0.0088, p: 0 },
-          { x: 0.8136, y: 0.4350, r: 0.0088, p: 1 },
-          { x: 0.8359, y: 0.4342, r: 0.0086, p: 0 },
-          { x: 0.8549, y: 0.4342, r: 0.0084, p: 1 },
-          { x: 0.8772, y: 0.4308, r: 0.0082, p: 0 },
-          // Rear catenary festoon strand (8 bulbs: Even, Odd, Even, Odd, Even, Odd, Even, Odd)
-          { x: 0.7801, y: 0.4492, r: 0.0060, p: 0 },
-          { x: 0.7913, y: 0.4508, r: 0.0060, p: 1 },
-          { x: 0.8013, y: 0.4533, r: 0.0062, p: 0 },
-          { x: 0.8237, y: 0.4575, r: 0.0062, p: 1 },
-          { x: 0.8371, y: 0.4558, r: 0.0064, p: 0 },
-          { x: 0.8504, y: 0.4550, r: 0.0064, p: 1 },
-          { x: 0.8650, y: 0.4508, r: 0.0064, p: 0 },
-          { x: 0.8806, y: 0.4475, r: 0.0062, p: 1 }
+          // Left bay festoon strand under timber rafters (5 bulbs: Even, Odd, Even, Odd, Even)
+          { x: 0.5647, y: 0.4408, r: 0.0058, p: 0, timber: true },
+          { x: 0.5826, y: 0.4425, r: 0.0060, p: 1, timber: true },
+          { x: 0.5938, y: 0.4433, r: 0.0062, p: 0, timber: true },
+          { x: 0.6127, y: 0.4400, r: 0.0060, p: 1, timber: true },
+          { x: 0.6228, y: 0.4342, r: 0.0062, p: 0, timber: true },
+          // Main ceiling hero festoon strand under timber rafters (7 bulbs: Even, Odd, Even, Odd, Even, Odd, Even)
+          { x: 0.7444, y: 0.4225, r: 0.0072, p: 0, timber: true },
+          { x: 0.7690, y: 0.4267, r: 0.0076, p: 1, timber: true },
+          { x: 0.7902, y: 0.4317, r: 0.0076, p: 0, timber: true },
+          { x: 0.8136, y: 0.4350, r: 0.0076, p: 1, timber: true },
+          { x: 0.8359, y: 0.4342, r: 0.0074, p: 0, timber: true },
+          { x: 0.8549, y: 0.4342, r: 0.0072, p: 1, timber: true },
+          { x: 0.8772, y: 0.4308, r: 0.0070, p: 0, timber: true },
+          // Rear catenary festoon strand against open sky (8 subtle bulbs: Even, Odd, ...)
+          { x: 0.7801, y: 0.4492, r: 0.0050, p: 0, timber: false },
+          { x: 0.7913, y: 0.4508, r: 0.0050, p: 1, timber: false },
+          { x: 0.8013, y: 0.4533, r: 0.0052, p: 0, timber: false },
+          { x: 0.8237, y: 0.4575, r: 0.0052, p: 1, timber: false },
+          { x: 0.8371, y: 0.4558, r: 0.0054, p: 0, timber: false },
+          { x: 0.8504, y: 0.4550, r: 0.0054, p: 1, timber: false },
+          { x: 0.8650, y: 0.4508, r: 0.0054, p: 0, timber: false },
+          { x: 0.8806, y: 0.4475, r: 0.0052, p: 1, timber: false }
         ];
 
         function drawEvenOddGazeboBulbs(t) {
-          // Smooth rhythmic Chẵn <-> Lẻ alternation (~1.23s per half-cycle)
-          const wave = 0.5 + 0.5 * Math.sin(t * 2.55);
+          // Slow, dreamy ~6.8s warm candle-dimmer cycle between Even & Odd bulbs
+          const wave = 0.5 + 0.5 * Math.sin(t * 0.92);
           ctx.save();
           for (let i = 0; i < gazeboBulbs.length; i++) {
             const b = gazeboBulbs[i];
             const bx = b.x * W;
             const by = b.y * H;
-            const br = Math.max(2.2, b.r * W);
-            const lit = b.p === 0 ? Math.pow(wave, 1.35) : Math.pow(1 - wave, 1.35);
+            const br = Math.max(1.8, b.r * W);
+            // Smooth cosine ease so bulbs crossfade gently without snapping or harsh peaks
+            const raw = b.p === 0 ? wave : 1 - wave;
+            const lit = raw * raw * (3 - 2 * raw);
             const dim = 1 - lit;
 
-            // Off-phase warm smoked-amber filament dimming over painted bulb
-            if (dim > 0.06) {
-              const dg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 1.25);
-              dg.addColorStop(0, `rgba(74, 44, 18, ${(0.68 * dim).toFixed(3)})`);
-              dg.addColorStop(0.7, `rgba(88, 54, 24, ${(0.42 * dim).toFixed(3)})`);
-              dg.addColorStop(1, 'rgba(88, 54, 24, 0)');
+            // Gentle warm honey-amber mellowing ONLY inside the tiny filament core under dark timber ceiling
+            if (b.timber && dim > 0.08) {
+              const dg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 0.82);
+              dg.addColorStop(0, `rgba(148, 96, 38, ${(0.28 * dim).toFixed(3)})`);
+              dg.addColorStop(1, 'rgba(148, 96, 38, 0)');
               ctx.fillStyle = dg;
               ctx.beginPath();
-              ctx.arc(bx, by, br * 1.25, 0, Math.PI * 2);
+              ctx.arc(bx, by, br * 0.82, 0, Math.PI * 2);
               ctx.fill();
             }
 
-            // On-phase warm Edison-gold ceiling halo + incandescent filament core
-            if (lit > 0.05) {
-              const hg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 3.6);
-              hg.addColorStop(0, `rgba(255, 252, 234, ${(0.95 * lit).toFixed(3)})`);
-              hg.addColorStop(0.28, `rgba(255, 224, 132, ${(0.72 * lit).toFixed(3)})`);
-              hg.addColorStop(0.62, `rgba(242, 178, 66, ${(0.32 * lit).toFixed(3)})`);
-              hg.addColorStop(1, 'rgba(242, 178, 66, 0)');
+            // Soft, velvety 2200K champagne-gold aura (never glaring white)
+            if (lit > 0.04) {
+              const scale = b.timber ? 1.0 : 0.68;
+              const hg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 2.25);
+              hg.addColorStop(0, `rgba(255, 244, 204, ${(0.44 * lit * scale).toFixed(3)})`);
+              hg.addColorStop(0.38, `rgba(244, 196, 102, ${(0.24 * lit * scale).toFixed(3)})`);
+              hg.addColorStop(0.75, `rgba(232, 172, 72, ${(0.09 * lit * scale).toFixed(3)})`);
+              hg.addColorStop(1, 'rgba(232, 172, 72, 0)');
               ctx.fillStyle = hg;
               ctx.beginPath();
-              ctx.arc(bx, by, br * 3.6, 0, Math.PI * 2);
+              ctx.arc(bx, by, br * 2.25, 0, Math.PI * 2);
               ctx.fill();
             }
           }
@@ -3594,9 +3596,9 @@
 
           // Warm breathing glow on Gazebo Chandelier + 2 Brass Garden Bollards
           const warmLights = [
-            { x: 0.758, y: 0.472, r: 0.068, a: 0.22, sp: 1.5, ph: 0.2 }, // Central Chandelier
-            { x: 0.474, y: 0.659, r: 0.036, a: 0.34, sp: 1.8, ph: 1.4 }, // Pond Brass Bollard
-            { x: 0.479, y: 0.587, r: 0.022, a: 0.26, sp: 1.6, ph: 2.9 }  // Distant Lawn Bollard
+            { x: 0.758, y: 0.472, r: 0.058, a: 0.14, sp: 0.85, ph: 0.2 }, // Central Chandelier
+            { x: 0.474, y: 0.659, r: 0.030, a: 0.22, sp: 0.95, ph: 1.4 }, // Pond Brass Bollard
+            { x: 0.479, y: 0.587, r: 0.018, a: 0.17, sp: 0.90, ph: 2.9 }  // Distant Lawn Bollard
           ];
           for (let i = 0; i < warmLights.length; i++) {
             const l = warmLights[i];
