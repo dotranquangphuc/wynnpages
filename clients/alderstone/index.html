@@ -1772,21 +1772,25 @@
     }
 
     .faq-plus {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
+      padding: 0;
       border-radius: 999px;
       background: var(--bg-canvas);
       border: 1px solid var(--border-gold);
       color: var(--terracotta);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      font-weight: 500;
-      line-height: 1;
+      display: inline-grid;
+      place-items: center;
+      line-height: 0;
       flex-shrink: 0;
-      transition: transform 0.32s var(--ease-out-expo), background-color 0.25s ease, color 0.25s ease;
+      transform-origin: 50% 50%;
+      transition: transform 0.34s var(--ease-out-expo), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .faq-plus svg {
+      width: 14px;
+      height: 14px;
+      display: block;
     }
 
     .faq-card.is-open .faq-plus {
@@ -1968,15 +1972,20 @@
     .modal-close {
       width: 36px;
       height: 36px;
+      padding: 0;
+      line-height: 0;
       border-radius: 999px;
       border: 1px solid var(--border-warm-strong);
       background: var(--bg-canvas);
       color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline-grid;
+      place-items: center;
       cursor: pointer;
       flex-shrink: 0;
+    }
+
+    .modal-close svg {
+      display: block;
     }
 
     .concierge-brief-box {
@@ -2578,7 +2587,7 @@
       <div class="nav-center-links">
         <a href="#craft" data-nav-spy="craft">Craft</a>
         <a href="#investment" data-nav-spy="investment">Investment Guide</a>
-        <a href="#residences" data-nav-spy="residences">Residences</a>
+        <a href="#residences" data-nav-spy="residences">Signature Builds</a>
         <a href="#transformation" data-nav-spy="transformation">Transformation</a>
         <a href="#faq" data-nav-spy="faq">FAQ</a>
       </div>
@@ -2812,77 +2821,77 @@
     </section>
 
     <!-- ======================================================================
-         D. CURATED ARCHITECTURAL RESIDENCES (3 TALL EDITORIAL CARDS)
+         D. SIGNATURE ARCHITECTURAL BUILD SCOPES (EVERGREEN CAPABILITIES)
          ====================================================================== -->
     <section id="residences" class="section-space">
       <div class="container">
         <div class="section-header centered" data-reveal>
-          <span class="eyebrow">SELECTED COMMISSIONS</span>
-          <h2 class="section-title">Architectural residences across <em>South East Queensland.</em></h2>
+          <span class="eyebrow">SIGNATURE BUILD SCOPES</span>
+          <h2 class="section-title">Architectural outdoor spaces <em>we design &amp; build.</em></h2>
           <span class="gold-rule centered" aria-hidden="true"></span>
-          <p class="section-lead">Crafted in close dialogue with Queensland’s coastal light, sub-tropical downpours, and enduring natural stone.</p>
+          <p class="section-lead">Every timber structure, stone terrace, and retaining wall is custom-engineered for Queensland’s climate and built in-house by our licensed trades.</p>
         </div>
 
         <div class="residences-grid">
-          <!-- Card 1 -->
+          <!-- Scope 01 -->
           <button type="button" class="residence-card" data-reveal="fan-left" style="--delay: 0ms;"
-            data-res-title="The Noosa Timber Pavilion"
-            data-res-sub="Noosa Heads, QLD • 7 Weeks • $92,000 AUD"
+            data-res-title="Hardwood Pavilions & Pool Surrounds"
+            data-res-sub="Scope 01 • Typical Build: 4–7 Weeks • AS 1926.1 Compliant"
             data-res-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-noosa.webp?v=20261205ql"
-            data-res-desc="Cantilevered oiled Class 1 Spotted Gum architectural pavilion set beside a sunlit mineral plunge terrace with honed Roman travertine coping, kentia palms, and mature Mediterranean olive trees.">
+            data-res-desc="Architectural Class 1 Spotted Gum and Blackbutt gazebos, slatted pergolas, and insulated alfresco rooflines paired with cool-underfoot honed Roman travertine pool coping, concealed slot drainage, and compliant pool-zone detailing.">
             <div class="golden-editorial-frame residence-media">
-              <span class="residence-tag">Noosa Heads</span>
-              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-noosa.webp?v=20261205ql" alt="The Noosa Timber Pavilion crafted in oiled Spotted Gum and honed travertine in golden-hour sunlight" loading="lazy" width="896" height="1200">
+              <span class="residence-tag">Scope 01 &bull; Pool &amp; Pavilion</span>
+              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-noosa.webp?v=20261205ql" alt="Architectural Class 1 Spotted Gum timber pavilion and honed travertine pool surround in golden-hour sunlight" loading="lazy" width="896" height="1200">
             </div>
             <div class="residence-body">
-              <span class="residence-Specs">Spotted Gum &bull; Travertine &bull; Subtropical</span>
-              <h3>The Noosa Timber Pavilion</h3>
-              <p>Cantilevered hardwood batten pavilion, honed Roman travertine coping &amp; lush coastal planting.</p>
+              <span class="residence-Specs">Class 1 Hardwood &bull; Travertine &bull; Pool Zone</span>
+              <h3>Hardwood Pavilions &amp; Pool Surrounds</h3>
+              <p>Custom Spotted Gum pergolas, insulated alfresco rooflines &amp; cool-underfoot travertine pool coping.</p>
               <div class="residence-footer">
-                <span>7 Weeks &bull; $92k Turnkey</span>
-                <span class="inspect-link">View Commission &rarr;</span>
+                <span>4&ndash;7 Weeks &bull; In-House Carpentry</span>
+                <span class="inspect-link">Inspect Scope &rarr;</span>
               </div>
             </div>
           </button>
 
-          <!-- Card 2 -->
+          <!-- Scope 02 -->
           <button type="button" class="residence-card" data-reveal="zoom" style="--delay: 130ms;"
-            data-res-title="New Farm Sandstone Courtyard"
-            data-res-sub="New Farm, QLD • 5 Weeks • $58,000 AUD"
+            data-res-title="Sandstone Courtyards & Garden Rooms"
+            data-res-sub="Scope 02 • Typical Build: 3–5 Weeks • Turnkey Stone & Lighting"
             data-res-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-newfarm.webp?v=20261205ql"
-            data-res-desc="Intimate walled inner-Brisbane sanctuary paved in hand-laid Australian sandstone crazy paving, framed by mineral limewash garden walls, floating Spotted Gum seating, mature olives, and 12V aged-brass lighting.">
+            data-res-desc="Intimate architectural courtyards paved in hand-pitched Australian sandstone crazy paving or large-format travertine, framed by mineral limewash garden walls, floating hardwood benches, mature olive/subtropical planting, and marine-grade 12V aged-brass lighting.">
             <div class="golden-editorial-frame residence-media">
-              <span class="residence-tag">New Farm</span>
-              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-newfarm.webp?v=20261205ql" alt="New Farm Sandstone Courtyard with organic crazy paving, olive trees, and aged brass wall light" loading="lazy" width="896" height="1200">
+              <span class="residence-tag">Scope 02 &bull; Courtyard</span>
+              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-newfarm.webp?v=20261205ql" alt="Architectural sandstone crazy-paved courtyard with olive trees, custom bench seating, and warm 12V brass garden lighting" loading="lazy" width="896" height="1200">
             </div>
             <div class="residence-body">
-              <span class="residence-Specs">Crazy Pave &bull; Olive Trees &bull; Brass Lighting</span>
-              <h3>New Farm Sandstone Courtyard</h3>
-              <p>Hand-pitched sandstone crazy paving, limewash courtyard walls, custom hardwood bench &amp; 12V brass glow.</p>
+              <span class="residence-Specs">Crazy Pave &bull; Garden Walls &bull; 12V Brass</span>
+              <h3>Sandstone Courtyards &amp; Garden Rooms</h3>
+              <p>Hand-pitched sandstone paving, mineral courtyard walls, custom timber seating &amp; warm 12V garden lighting.</p>
               <div class="residence-footer">
-                <span>5 Weeks &bull; $58k Turnkey</span>
-                <span class="inspect-link">View Commission &rarr;</span>
+                <span>3&ndash;5 Weeks &bull; Stonemasonry</span>
+                <span class="inspect-link">Inspect Scope &rarr;</span>
               </div>
             </div>
           </button>
 
-          <!-- Card 3 -->
+          <!-- Scope 03 -->
           <button type="button" class="residence-card" data-reveal="fan-right" style="--delay: 260ms;"
-            data-res-title="Paddington Terraced Retreat"
-            data-res-sub="Paddington, QLD • 6 Weeks • $76,000 AUD"
+            data-res-title="Sloped-Block Retaining & Firepit Lounges"
+            data-res-sub="Scope 03 • Typical Build: 4–6 Weeks • RPEQ Structural Engineering"
             data-res-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-paddington.webp?v=20261205ql"
-            data-res-desc="Steep inner-west Paddington slope engineered into multi-tiered dressed Helidon sandstone retaining walls, cantilevered travertine steps, a curved sunken firepit lounge, and feathery native grasses.">
+            data-res-desc="Challenging sloped blocks transformed into usable multi-level living zones using RPEQ-engineered dressed Helidon sandstone retaining walls, sub-surface agi-pipe stormwater drainage, cantilevered stone stairways, and curved sunken firepit lounges.">
             <div class="golden-editorial-frame residence-media">
-              <span class="residence-tag">Paddington</span>
-              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-paddington.webp?v=20261205ql" alt="Paddington Terraced Retreat with dressed sandstone retaining walls, floating steps, sunken firepit, and native grasses" loading="lazy" width="896" height="1200">
+              <span class="residence-tag">Scope 03 &bull; Retaining</span>
+              <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-paddington.webp?v=20261205ql" alt="Engineered dressed sandstone retaining walls, floating stone steps, and sunken architectural firepit lounge" loading="lazy" width="896" height="1200">
             </div>
             <div class="residence-body">
-              <span class="residence-Specs">Bespoke Retaining &bull; Firepit &bull; Native Grasses</span>
-              <h3>Paddington Terraced Retreat</h3>
-              <p>Engineered Helidon sandstone tiers, floating travertine stairways &amp; sunken sandstone firepit lounge.</p>
+              <span class="residence-Specs">RPEQ Retaining &bull; Stormwater &bull; Firepits</span>
+              <h3>Sloped-Block Retaining &amp; Firepits</h3>
+              <p>Engineered dressed sandstone tiers, agi-pipe stormwater drainage, floating steps &amp; sunken firepit lounges.</p>
               <div class="residence-footer">
-                <span>6 Weeks &bull; $76k Turnkey</span>
-                <span class="inspect-link">View Commission &rarr;</span>
+                <span>4&ndash;6 Weeks &bull; Engineered</span>
+                <span class="inspect-link">Inspect Scope &rarr;</span>
               </div>
             </div>
           </button>
@@ -2896,32 +2905,32 @@
     <section id="transformation" class="section-space">
       <div class="container">
         <div class="section-header centered" data-reveal>
-          <span class="eyebrow">SITE TRANSFORMATION</span>
+          <span class="eyebrow">TRANSFORMATION POTENTIAL</span>
           <h2 class="section-title">From unloved block to <em>architectural retreat.</em></h2>
           <span class="gold-rule centered" aria-hidden="true"></span>
-          <p class="section-lead">Drag the brushed-brass handle across to compare an ungraded Brisbane rear yard prior to earthworks with the completed sandstone &amp; Spotted Gum sanctuary.</p>
+          <p class="section-lead">Drag the brushed-brass handle across to see how full-scope excavation, stormwater drainage, natural stone, and hardwood framing reimagine a tired rear yard.</p>
         </div>
 
-        <div class="ba-card" data-reveal="zoom" style="--delay: 180ms;">
+        <div class="ba-card" data-reveal="zoom" style="--delay: 140ms;">
           <div class="ba-stage" id="ba-stage" role="slider" tabindex="0" aria-label="Before and after backyard landscaping comparison" aria-valuemin="6" aria-valuemax="94" aria-valuenow="48">
-            <img class="ba-before-img" src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/before-retreat.webp?v=20261205ql" alt="Tired, uneven Brisbane backyard before excavation and structural landscaping" loading="lazy" width="1376" height="768">
+            <img class="ba-before-img" src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/before-retreat.webp?v=20261205ql" alt="Tired, uneven backyard before excavation and structural landscaping" loading="lazy" width="1376" height="768">
             <div class="ba-after-wrap" id="ba-after-wrap">
               <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/after-retreat.webp?v=20261205ql" alt="Completed golden-hour architectural courtyard with Spotted Gum pergola, honed travertine paving, and sunken sandstone firepit" loading="lazy" width="1376" height="768">
             </div>
             <span class="ba-pill before">Before Earthworks</span>
-            <span class="ba-pill after">After &bull; 5 Weeks</span>
+            <span class="ba-pill after">Turnkey Masterbuild</span>
             <div class="ba-divider-line" id="ba-divider-line" aria-hidden="true"></div>
             <div class="ba-drag-knob" id="ba-drag-knob" aria-hidden="true">&lsaquo;&nbsp;&rsaquo;</div>
           </div>
 
           <div class="ba-caption-bar">
             <div>
-              <h3>The Ashgrove Courtyard Commission</h3>
-              <p style="font-size: 13.5px; color: var(--ink-body);">Sub-surface agi-pipe stormwater engineering, honed Roman travertine terrace, oiled Spotted Gum pergola &amp; sunken firepit.</p>
+              <h3>Complete Backyard Architectural Masterbuild</h3>
+              <p style="font-size: 13.5px; color: var(--ink-body);">Laser earthworks, sub-surface agi-pipe stormwater drainage, honed travertine terrace, Spotted Gum pergola &amp; sunken firepit.</p>
             </div>
             <div class="ba-caption-pills">
-              <span>95 m&sup2; Footprint</span>
-              <span>5-Week Build</span>
+              <span>Full Drainage</span>
+              <span>Stone &amp; Hardwood</span>
               <span>Zero Variations</span>
             </div>
           </div>
@@ -3054,7 +3063,7 @@
             <h3 class="faq-heading">
               <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-ans-1" id="faq-btn-1">
                 <span>Are you fully QBCC-licensed and insured for structural landscaping?</span>
-                <span class="faq-plus" aria-hidden="true">+</span>
+                <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3.25V12.75M3.25 8H12.75"/></svg></span>
               </button>
             </h3>
             <div class="faq-panel" id="faq-ans-1" role="region" aria-labelledby="faq-btn-1">
@@ -3068,7 +3077,7 @@
             <h3 class="faq-heading">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2" id="faq-btn-2">
                 <span>Do you handle council approvals, RPEQ engineering, and Pool Safety compliance?</span>
-                <span class="faq-plus" aria-hidden="true">+</span>
+                <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3.25V12.75M3.25 8H12.75"/></svg></span>
               </button>
             </h3>
             <div class="faq-panel" id="faq-ans-2" role="region" aria-labelledby="faq-btn-2">
@@ -3082,7 +3091,7 @@
             <h3 class="faq-heading">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3" id="faq-btn-3">
                 <span>Are your contracts genuinely fixed-price with zero mid-build variations?</span>
-                <span class="faq-plus" aria-hidden="true">+</span>
+                <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3.25V12.75M3.25 8H12.75"/></svg></span>
               </button>
             </h3>
             <div class="faq-panel" id="faq-ans-3" role="region" aria-labelledby="faq-btn-3">
@@ -3096,7 +3105,7 @@
             <h3 class="faq-heading">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4" id="faq-btn-4">
                 <span>What is your current lead time and typical on-site build duration?</span>
-                <span class="faq-plus" aria-hidden="true">+</span>
+                <span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3.25V12.75M3.25 8H12.75"/></svg></span>
               </button>
             </h3>
             <div class="faq-panel" id="faq-ans-4" role="region" aria-labelledby="faq-btn-4">
@@ -3257,15 +3266,15 @@
     </div>
   </dialog>
 
-  <!-- Residence Commission Lightbox Dialog -->
+  <!-- Architectural Build Scope Specification Lightbox Dialog -->
   <dialog id="residence-dialog" class="atelier-modal lightbox-modal" closedby="any" aria-labelledby="res-modal-title">
     <div class="modal-body">
       <div class="modal-head">
         <div>
-          <span class="eyebrow" id="res-modal-sub" style="margin-bottom: 8px;">Selected Commission</span>
-          <h2 id="res-modal-title">Residence Title</h2>
+          <span class="eyebrow" id="res-modal-sub" style="margin-bottom: 8px;">Signature Build Scope</span>
+          <h2 id="res-modal-title">Architectural Scope</h2>
         </div>
-        <button type="button" class="modal-close" id="btn-close-res" aria-label="Close commission preview">
+        <button type="button" class="modal-close" id="btn-close-res" aria-label="Close scope specification">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -3275,7 +3284,7 @@
       <p id="res-modal-desc" style="font-size: 14.5px; color: var(--ink-body); line-height: 1.7; margin-bottom: 18px;"></p>
       <div style="display: flex; justify-content: flex-end;">
         <button type="button" class="btn btn-terracotta" id="btn-enquire-res">
-          <span>Enquire About Similar Build &rarr;</span>
+          <span>Book Free Site Walk For This Scope &rarr;</span>
         </button>
       </div>
     </div>
@@ -3305,7 +3314,7 @@
     <div class="drawer-links">
       <a href="#craft" class="drawer-nav-link"><span>Craft &amp; Process</span><span>01</span></a>
       <a href="#investment" class="drawer-nav-link"><span>Investment Calculator</span><span>02</span></a>
-      <a href="#residences" class="drawer-nav-link"><span>Selected Residences</span><span>03</span></a>
+      <a href="#residences" class="drawer-nav-link"><span>Signature Build Scopes</span><span>03</span></a>
       <a href="#transformation" class="drawer-nav-link"><span>Before &amp; After</span><span>04</span></a>
       <a href="#faq" class="drawer-nav-link"><span>Homeowner FAQ</span><span>05</span></a>
     </div>
@@ -4243,7 +4252,7 @@
       document.getElementById('btn-close-res')?.addEventListener('click', () => resDialog?.close());
       document.getElementById('btn-enquire-res')?.addEventListener('click', () => {
         resDialog?.close();
-        openConsultation(`Similar Commission to ${currentResTitle}`);
+        openConsultation(`Signature Build Scope: ${currentResTitle}`);
       });
 
       // Mobile Drawer
