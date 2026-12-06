@@ -514,13 +514,13 @@
        5. ASYMMETRIC ARCHITECTURAL ARCH HERO (55% LEFT / 45% RIGHT)
        ========================================================================== */
     .hero-section {
-      padding: 36px 0 64px;
+      padding: 20px 0 52px;
     }
 
     .hero-split {
       display: grid;
       grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
-      gap: 48px;
+      gap: 44px;
       align-items: center;
     }
 
@@ -528,7 +528,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 20px;
+      gap: 18px;
     }
 
     .hero-headline {
@@ -607,11 +607,11 @@
       font-size: 10px;
     }
 
-    /* Right Column: Tall Architectural Arched Frame + Swaying Botanical Shadow & Double-Gold Ring */
+    /* Right Column: Tall Architectural Arched Frame + Double-Gold Ring */
     .hero-arch-wrap {
       position: relative;
       width: 100%;
-      max-width: 470px;
+      max-width: 446px;
       margin-left: auto;
     }
 
@@ -1002,58 +1002,55 @@
       line-height: 1.7;
     }
 
-    /* Rich, Unhurried Multi-Directional Slow-Luxury Scroll Choreography */
+    /* Airy Glide + Soft Blur-to-Clear Scroll Choreography ("bay nhẹ vào & mờ đến rõ") */
     @media (prefers-reduced-motion: no-preference) {
       [data-reveal] {
         opacity: 0;
-        transform: translate3d(0, 38px, 0) scale(0.985);
+        filter: blur(8px);
+        transform: translate3d(0, 24px, 0) scale(0.988);
         transition:
-          opacity 1.38s var(--ease-silk),
-          transform 1.52s var(--ease-silk);
+          opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 1.12s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 1.16s cubic-bezier(0.22, 1, 0.36, 1);
         transition-delay: var(--delay, 0ms);
-        will-change: opacity, transform;
+        will-change: opacity, filter, transform;
       }
 
       [data-reveal="left"] {
-        transform: translate3d(-52px, 18px, 0) scale(0.975);
+        transform: translate3d(-28px, 14px, 0) scale(0.986);
       }
 
       [data-reveal="right"] {
-        transform: translate3d(52px, 18px, 0) scale(0.975);
+        transform: translate3d(28px, 14px, 0) scale(0.986);
       }
 
       [data-reveal="zoom"] {
-        transform: translate3d(0, 36px, 0) scale(0.935);
+        transform: translate3d(0, 22px, 0) scale(0.962);
       }
 
       [data-reveal="fan-left"] {
-        transform: translate3d(-38px, 42px, 0) rotate(-1.1deg) scale(0.96);
+        transform: translate3d(-24px, 26px, 0) rotate(-0.65deg) scale(0.975);
       }
 
       [data-reveal="fan-right"] {
-        transform: translate3d(38px, 42px, 0) rotate(1.1deg) scale(0.96);
+        transform: translate3d(24px, 26px, 0) rotate(0.65deg) scale(0.975);
       }
 
       [data-reveal="arch"] {
-        transform: translate3d(28px, 32px, 0) scale(0.95);
+        transform: translate3d(18px, 20px, 0) scale(0.975);
       }
 
       [data-reveal].is-visible {
         opacity: 1;
+        filter: blur(0px);
         transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
       }
 
-      /* Release GPU layer once settled so sticky elements work natively on iOS */
-      [data-reveal].is-settled {
-        transform: none !important;
-        will-change: auto !important;
-      }
-
-      /* Slow brushed-gold rule draw-out when section header unveils */
+      /* Brushed-gold rule draw-out when section header unveils */
       .section-header[data-reveal] .gold-rule {
         transform: scaleX(0);
         transform-origin: left center;
-        transition: transform 1.45s var(--ease-silk) 260ms;
+        transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
       }
       .section-header.centered[data-reveal] .gold-rule {
         transform-origin: center center;
@@ -1064,8 +1061,8 @@
 
       /* Subtle portrait photo settle inside residence cards */
       .residence-card[data-reveal] .residence-media img {
-        transform: scale(1.07);
-        transition: transform 1.85s var(--ease-silk) var(--delay, 0ms);
+        transform: scale(1.05);
+        transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
       }
       .residence-card[data-reveal].is-visible .residence-media img {
         transform: scale(1);
@@ -2197,8 +2194,39 @@
         font-size: 12px;
       }
       .hero-arch-wrap {
+        order: 3;
+        margin: 2px auto 4px;
+        max-width: 380px;
+      }
+      /* Showcase-First Mobile Hero: Elevate Living Arch right beneath Headline so it is 100% visible on instant load */
+      .hero-copy {
+        display: contents;
+      }
+      .hero-copy > .eyebrow {
+        order: 1;
+        justify-self: center;
+      }
+      .hero-copy > .hero-headline {
+        order: 2;
+        text-align: center;
+      }
+      .hero-copy > .hero-cta-group {
+        order: 4;
+        justify-content: center;
+      }
+      .hero-copy > .hero-subheadline {
+        order: 5;
+        text-align: center;
         margin: 0 auto;
-        max-width: 440px;
+      }
+      .hero-copy > .scarcity-pill {
+        order: 6;
+        justify-self: center;
+      }
+      .hero-copy > .hero-trust-strip {
+        order: 7;
+        justify-content: center;
+        text-align: center;
       }
       .residences-grid,
       .craft-process-grid,
@@ -2263,39 +2291,64 @@
         gap: 5px;
       }
 
+      .eyebrow {
+        font-size: 9.5px;
+        letter-spacing: 0.13em;
+        padding: 5px 12px;
+        gap: 6px;
+        white-space: nowrap;
+      }
       .hero-section {
-        padding: 20px 0 44px;
+        padding: 12px 0 38px;
       }
       .hero-split {
-        gap: 28px;
-      }
-      .hero-copy {
-        gap: 15px;
+        gap: 11px;
       }
       .hero-headline {
-        font-size: 38px;
+        font-size: clamp(32px, 8.4vw, 37px);
+        line-height: 1.04;
       }
-      .hero-subheadline {
-        font-size: 14.5px;
+      .hero-arch-wrap {
+        max-width: min(318px, 84vw);
+        margin: 2px auto;
+      }
+      .hero-arch-frame {
+        aspect-ratio: 3 / 3.85;
+      }
+      .hero-arch-frame::after {
+        inset: 7px;
+        border-radius: 999px 999px 20px 20px;
+      }
+      .hero-arch-double-ring {
+        inset: 10.5px;
+        border-radius: 999px 999px 17px 17px;
       }
       .hero-cta-group {
         width: 100%;
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: 1.28fr 0.92fr;
+        gap: 8px;
+        padding-top: 2px;
       }
       .hero-cta-group .btn {
         width: 100%;
+        padding: 12px 12px;
+        font-size: 12px;
+        gap: 6px;
       }
-      .hero-arch-frame {
-        aspect-ratio: 3 / 4;
+      .hero-subheadline {
+        font-size: 13.5px;
+        line-height: 1.56;
       }
-      .hero-arch-frame::after {
-        inset: 8px;
-        border-radius: 999px 999px 21px 21px;
+      .scarcity-pill {
+        font-size: 11px;
+        padding: 6px 12px;
+        gap: 7px;
       }
-      .hero-arch-double-ring {
-        inset: 11.5px;
-        border-radius: 999px 999px 18px 18px;
+      .hero-trust-strip {
+        padding-top: 12px;
+        gap: 5px 10px;
+        font-size: 11.5px;
       }
 
       .section-space {
@@ -2549,37 +2602,37 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-split">
-          <!-- Left Editorial Column (55%) -->
+          <!-- Left Editorial Column (55% Desktop / Showcase-First Instant Above-the-Fold on Mobile) -->
           <div class="hero-copy">
-            <span class="eyebrow" data-reveal style="--delay: 0ms;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
-              <span>SOUTH EAST QUEENSLAND &bull; ARCHITECTURAL LANDSCAPING</span>
+            <span class="eyebrow">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              <span>BRISBANE &bull; NOOSA &bull; GOLD COAST</span>
             </span>
 
-            <h1 class="hero-headline" data-reveal style="--delay: 70ms;">
+            <h1 class="hero-headline">
               Outdoor sanctuaries crafted in <em>stone &amp; timber.</em>
             </h1>
 
-            <p class="hero-subheadline" data-reveal style="--delay: 140ms;">
-              Bespoke sandstone courtyards, Australian hardwood pavilions, and subtropical planting—built to endure Queensland’s climate with QBCC-licensed precision.
+            <p class="hero-subheadline">
+              Bespoke sandstone courtyards, Class 1 Spotted Gum pavilions, and subtropical gardens—built in-house under a fixed-price QBCC contract with zero mid-build variations.
             </p>
 
-            <div class="hero-cta-group" data-reveal style="--delay: 200ms;">
+            <div class="hero-cta-group">
               <button type="button" class="btn btn-terracotta" data-open-consultation="">
-                <span>Request Site Consultation</span>
+                <span>Book Free Site Walk</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </button>
               <a href="#investment" class="btn btn-cream">
-                <span>Estimate Your Scope</span>
+                <span>Estimate Scope</span>
               </a>
             </div>
 
-            <div class="scarcity-pill" data-reveal style="--delay: 260ms;">
+            <div class="scarcity-pill">
               <span class="scarcity-dot" aria-hidden="true"></span>
-              <span>Limited to 6 bespoke residential builds per quarter &mdash; Now booking Autumn/Winter</span>
+              <span>2 Autumn/Winter build slots left &bull; Capped at 6 per quarter</span>
             </div>
 
-            <div class="hero-trust-strip" data-reveal style="--delay: 320ms;">
+            <div class="hero-trust-strip">
               <span class="trust-rating">
                 <span class="gold-stars" aria-label="5 out of 5 stars">
                   <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.59 5.25 5.79.84-4.19 4.08.99 5.77L10 14.72l-5.18 2.72.99-5.77-4.19-4.08 5.79-.84L10 1.5z"/></svg>
@@ -2588,17 +2641,17 @@
                   <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.59 5.25 5.79.84-4.19 4.08.99 5.77L10 14.72l-5.18 2.72.99-5.77-4.19-4.08 5.79-.84L10 1.5z"/></svg>
                   <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.59 5.25 5.79.84-4.19 4.08.99 5.77L10 14.72l-5.18 2.72.99-5.77-4.19-4.08 5.79-.84L10 1.5z"/></svg>
                 </span>
-                <span>4.9 Google Rating (80+ Homeowners)</span>
+                <span>4.9 Google Rating (80+ QLD Homes)</span>
               </span>
               <span class="trust-sep" aria-hidden="true">&#10022;</span>
-              <span>QBCC Structural Landscape Licence</span>
+              <span>QBCC Structural Licence</span>
               <span class="trust-sep" aria-hidden="true">&#10022;</span>
-              <span>6.5-Year Structural Warranty</span>
+              <span>6.5-Year Warranty</span>
             </div>
           </div>
 
-          <!-- Right Tall Architectural Arched Frame (45%) -->
-          <div class="hero-arch-wrap" data-reveal="arch" style="--delay: 220ms;">
+          <!-- Right Tall Architectural Arched Frame (100% Instant Render, Zero Load Delay) -->
+          <div class="hero-arch-wrap">
             <div class="golden-editorial-frame hero-arch-frame">
               <picture>
                 <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean-m.webp?v=20261206lv">
@@ -2639,15 +2692,15 @@
     <section id="investment" class="section-space" style="padding-top: 28px;">
       <div class="container">
         <div class="section-header centered" data-reveal>
-          <span class="eyebrow">INDICATIVE INVESTMENT GUIDE</span>
+          <span class="eyebrow">INVESTMENT &amp; SCOPE GUIDE</span>
           <h2 class="section-title">Plan your architectural scope &amp; <em>indicative investment.</em></h2>
           <span class="gold-rule centered" aria-hidden="true"></span>
-          <p class="section-lead">Select your desired elements, courtyard footprint, and block profile below for a realistic South East Queensland turnkey investment range prior to our site walk.</p>
+          <p class="section-lead">Select your elements, courtyard footprint, and block profile below for a realistic Queensland turnkey investment range prior to our complimentary site walk.</p>
         </div>
 
         <div class="calc-grid">
           <!-- Left Selector Controls -->
-          <div class="calc-controls-card" data-reveal="left" style="--delay: 120ms;">
+          <div class="calc-controls-card" data-reveal="left" style="--delay: 90ms;">
             <div>
               <div class="calc-group-head">
                 <span class="calc-group-label">01 &bull; Primary Scope</span>
@@ -2748,10 +2801,10 @@
 
             <div>
               <button type="button" class="btn btn-gold" style="width: 100%;" id="btn-lock-consultation">
-                <span>Lock In Site Consultation</span>
+                <span>Book Free Site Walk With This Scope</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </button>
-              <p class="calc-subnote calc-desktop-only" style="text-align: center; margin-top: 10px;">Fixed-price HIA/QBCC written proposal within 5 business days of site walk.</p>
+              <p class="calc-subnote calc-desktop-only" style="text-align: center; margin-top: 10px;">Complimentary principal site walk &bull; Itemised fixed-price QBCC quote within 5 business days.</p>
             </div>
           </aside>
         </div>
@@ -2786,14 +2839,14 @@
               <h3>The Noosa Timber Pavilion</h3>
               <p>Cantilevered hardwood batten pavilion, honed Roman travertine coping &amp; lush coastal planting.</p>
               <div class="residence-footer">
-                <span>7 Weeks &bull; Turnkey</span>
+                <span>7 Weeks &bull; $92k Turnkey</span>
                 <span class="inspect-link">View Commission &rarr;</span>
               </div>
             </div>
           </button>
 
           <!-- Card 2 -->
-          <button type="button" class="residence-card" data-reveal="zoom" style="--delay: 200ms;"
+          <button type="button" class="residence-card" data-reveal="zoom" style="--delay: 130ms;"
             data-res-title="New Farm Sandstone Courtyard"
             data-res-sub="New Farm, QLD • 5 Weeks • $58,000 AUD"
             data-res-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-newfarm.webp?v=20261205ql"
@@ -2807,14 +2860,14 @@
               <h3>New Farm Sandstone Courtyard</h3>
               <p>Hand-pitched sandstone crazy paving, limewash courtyard walls, custom hardwood bench &amp; 12V brass glow.</p>
               <div class="residence-footer">
-                <span>5 Weeks &bull; Courtyard</span>
+                <span>5 Weeks &bull; $58k Turnkey</span>
                 <span class="inspect-link">View Commission &rarr;</span>
               </div>
             </div>
           </button>
 
           <!-- Card 3 -->
-          <button type="button" class="residence-card" data-reveal="fan-right" style="--delay: 400ms;"
+          <button type="button" class="residence-card" data-reveal="fan-right" style="--delay: 260ms;"
             data-res-title="Paddington Terraced Retreat"
             data-res-sub="Paddington, QLD • 6 Weeks • $76,000 AUD"
             data-res-img="https://wynnpages.com.au/assets/atelier/tradie-landscaping/residence-paddington.webp?v=20261205ql"
@@ -2828,7 +2881,7 @@
               <h3>Paddington Terraced Retreat</h3>
               <p>Engineered Helidon sandstone tiers, floating travertine stairways &amp; sunken sandstone firepit lounge.</p>
               <div class="residence-footer">
-                <span>6 Weeks &bull; Sloped Block</span>
+                <span>6 Weeks &bull; $76k Turnkey</span>
                 <span class="inspect-link">View Commission &rarr;</span>
               </div>
             </div>
@@ -2882,32 +2935,32 @@
     <section id="craft" class="section-space">
       <div class="container">
         <div class="section-header" data-reveal>
-          <span class="eyebrow">OUR METHODOLOGY &amp; PALETTE</span>
+          <span class="eyebrow">CRAFT &amp; MATERIALITY</span>
           <h2 class="section-title">Master-led craft from <em>first level check to handover.</em></h2>
           <span class="gold-rule" aria-hidden="true"></span>
         </div>
 
         <div class="craft-process-grid">
           <article class="craft-step-card" data-reveal="left" style="--delay: 0ms;">
-            <span class="craft-step-num">01 &bull; Consultation</span>
+            <span class="craft-step-num">01 &bull; Complimentary Walk</span>
             <h3>01. Site Walk &amp; Concept</h3>
-            <p>Our principal builder walks your property in person to assess laser levels, overland stormwater flow, sun orientation, and architectural sightlines before crafting a tailored 3D spatial concept.</p>
+            <p>Our principal builder walks your block in person—at zero cost—to assess laser levels, stormwater fall, sun orientation, and sightlines before crafting a tailored 3D spatial concept.</p>
           </article>
 
-          <article class="craft-step-card" data-reveal style="--delay: 200ms;">
-            <span class="craft-step-num">02 &bull; Certainty</span>
-            <h3>02. Transparent Fixed Quote</h3>
-            <p>Inspect physical sandstone, travertine, and Spotted Gum samples alongside an itemised, fixed-price QBCC contract—complete with RPEQ engineering and council certification where required.</p>
+          <article class="craft-step-card" data-reveal style="--delay: 130ms;">
+            <span class="craft-step-num">02 &bull; Price Certainty</span>
+            <h3>02. Fixed-Price QBCC Quote</h3>
+            <p>Inspect physical sandstone, travertine, and Spotted Gum samples alongside an itemised, fixed-price QBCC contract—complete with RPEQ engineering, Home Warranty insurance, and council approvals.</p>
           </article>
 
-          <article class="craft-step-card" data-reveal="right" style="--delay: 400ms;">
-            <span class="craft-step-num">03 &bull; Execution</span>
-            <h3>03. Master-Led Build</h3>
-            <p>Executed end-to-end by our full-time licensed stonemasons and carpenters. Expect punctual 7am starts, spotless daily driveway wash-downs, and a certified 6.5-year structural handover.</p>
+          <article class="craft-step-card" data-reveal="right" style="--delay: 260ms;">
+            <span class="craft-step-num">03 &bull; In-House Build</span>
+            <h3>03. Master-Led Execution</h3>
+            <p>Built exclusively by our full-time licensed stonemasons and carpenters—never sub-contracted out. Expect punctual 7am starts, spotless daily street wash-downs, and a 6.5-year structural warranty.</p>
           </article>
         </div>
 
-        <div class="materiality-bar" data-reveal="zoom" style="--delay: 280ms;" aria-label="Signature Australian landscaping materials">
+        <div class="materiality-bar" data-reveal="zoom" style="--delay: 180ms;" aria-label="Signature Australian landscaping materials">
           <div class="mat-item">
             <span class="mat-swatch" style="background: linear-gradient(135deg, #F3ECE0 0%, #D9CCB6 100%);"></span>
             <div>
@@ -2946,14 +2999,14 @@
     <section id="reviews" class="section-space" style="padding-top: 24px;">
       <div class="container">
         <div class="section-header centered" data-reveal>
-          <span class="eyebrow">HOMEOWNER WORDS</span>
+          <span class="eyebrow">CLIENT REVIEWS</span>
           <h2 class="section-title">Trusted across Brisbane, <em>Noosa &amp; the Coast.</em></h2>
           <span class="gold-rule centered" aria-hidden="true"></span>
         </div>
 
         <div class="reviews-grid">
           <article class="review-card" data-reveal="fan-left" style="--delay: 0ms;">
-            <p class="review-quote">&ldquo;Every mitered joint on our Spotted Gum pavilion and every hand-pitched sandstone course feels like fine furniture. The crew arrived at 7am sharp every morning and left our Ascot street spotless.&rdquo;</p>
+            <p class="review-quote">&ldquo;Every mitred joint on our Spotted Gum pavilion and every hand-pitched sandstone course feels like fine furniture. The crew arrived at 7am sharp every morning and left our Ascot street spotless.&rdquo;</p>
             <div class="review-meta">
               <div>
                 <strong>Claire &amp; Lachlan M.</strong>
@@ -2963,7 +3016,7 @@
             </div>
           </article>
 
-          <article class="review-card" data-reveal style="--delay: 200ms;">
+          <article class="review-card" data-reveal style="--delay: 130ms;">
             <p class="review-quote">&ldquo;True to their word: zero surprise variations on the final invoice and finished three days ahead of schedule. Even through February’s subtropical downpours, their drainage engineering didn’t pool a drop.&rdquo;</p>
             <div class="review-meta">
               <div>
@@ -2974,7 +3027,7 @@
             </div>
           </article>
 
-          <article class="review-card" data-reveal="fan-right" style="--delay: 400ms;">
+          <article class="review-card" data-reveal="fan-right" style="--delay: 260ms;">
             <p class="review-quote">&ldquo;They transformed an awkward coastal block into an effortless travertine and olive-tree sanctuary that doubles our living space. Easily the calmest, most organised trade experience we have ever had.&rdquo;</p>
             <div class="review-meta">
               <div>
@@ -3061,16 +3114,16 @@
          ====================================================================== -->
     <section class="section-space" style="padding-top: 16px;">
       <div class="container">
-        <div class="espresso-cta-banner" data-reveal="zoom" style="--delay: 120ms;">
+        <div class="espresso-cta-banner" data-reveal="zoom" style="--delay: 90ms;">
           <div>
-            <span class="eyebrow" style="background: rgba(212, 175, 106, 0.14); color: var(--gold-light); border-color: rgba(212, 175, 106, 0.38);">PRIVATE SITE CONSULTATION</span>
+            <span class="eyebrow" style="background: rgba(212, 175, 106, 0.14); color: var(--gold-light); border-color: rgba(212, 175, 106, 0.38);">COMPLIMENTARY SITE WALK</span>
             <h2>Ready to craft your <em>outdoor sanctuary?</em></h2>
-            <p>Walk your block with our principal landscaper to explore natural stone samples, spatial possibilities, and a transparent fixed-price build schedule.</p>
+            <p>Walk your block with our principal builder—complimentary and obligation-free—to inspect stone &amp; Spotted Gum samples and receive an itemised fixed-price QBCC quote within 5 days.</p>
           </div>
 
           <div class="espresso-cta-actions">
             <button type="button" class="btn btn-gold" data-open-consultation="">
-              <span>Book Site Walk</span>
+              <span>Book Free Site Walk</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </button>
             <a href="tel:1300999999" class="btn btn-espresso-outline">
@@ -3164,8 +3217,9 @@
     <div class="modal-body">
       <div class="modal-head">
         <div>
-          <span class="eyebrow" style="margin-bottom: 8px;">PRIVATE SITE CONSULTATION</span>
-          <h2 id="consult-modal-title">Book your <em>site walk.</em></h2>
+          <span class="eyebrow" style="margin-bottom: 8px;">COMPLIMENTARY SITE WALK</span>
+          <h2 id="consult-modal-title">Book your <em>free site walk.</em></h2>
+          <p style="font-size: 12.5px; color: var(--ink-body); margin-top: 6px;">&#10003; Principal Builder Attends &bull; &#10003; Stone &amp; Timber Samples &bull; &#10003; Fixed Quote in 5 Days</p>
         </div>
         <button type="button" class="modal-close" id="btn-close-consult" aria-label="Close consultation modal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -3372,17 +3426,192 @@
               ctx.fillRect(dx0, dy0, dw, dhTotal);
             }
           }
+        }
 
-          // Subtle warm golden twinkle on Pergola festoon bulbs & chandelier
-          const glowPulse = 0.85 + Math.sin(t * 2.2) * 0.15;
-          const lg = ctx.createRadialGradient(W * 0.756, H * 0.462, 1, W * 0.756, H * 0.462, W * 0.085 * glowPulse);
-          lg.addColorStop(0, 'rgba(255, 232, 156, 0.22)');
-          lg.addColorStop(0.55, 'rgba(238, 182, 78, 0.09)');
-          lg.addColorStop(1, 'rgba(238, 182, 78, 0)');
-          ctx.fillStyle = lg;
+        // A2. Gentle Timber Swing Pendulum Sway (Rigid outer A-frame posts stay 100% locked)
+        function drawSwingingBench(t) {
+          if (!baseImg.complete || !baseImg.naturalWidth) return;
+          const iw = baseImg.naturalWidth;
+          const ih = baseImg.naturalHeight;
+          const x0 = 0.146, x1 = 0.258, y0 = 0.502, y1 = 0.597;
+          const slices = 16;
+
+          const dx0 = x0 * W;
+          const dw = (x1 - x0) * W;
+          const dy0 = y0 * H;
+          const dhTotal = (y1 - y0) * H;
+
+          const sx0 = x0 * iw;
+          const sw = (x1 - x0) * iw;
+          const sy0 = y0 * ih;
+          const shTotal = (y1 - y0) * ih;
+
+          const dh = dhTotal / slices;
+          const sh = shTotal / slices;
+          // Slow ~6.4s pendulum breeze rhythm matching the Gazebo curtains
+          const swingPhase = Math.sin(t * 0.98 + 0.6);
+          const maxShift = dw * 0.036;
+
+          for (let s = 0; s < slices; s++) {
+            const v = (s + 0.5) / slices;
+            // Pendulum rod increases from 0 at top hook (v=0) to peak at seat (v=0.82), tapering smoothly into shadow at v=1
+            const env = v < 0.84
+              ? Math.sin((v / 0.84) * Math.PI * 0.5)
+              : Math.cos(((v - 0.84) / 0.16) * Math.PI * 0.5);
+            const shift = swingPhase * maxShift * env;
+
+            const sy = sy0 + s * sh;
+            const dy = dy0 + s * dh;
+            const leftW = Math.max(1, dw * 0.5 + shift);
+            const rightW = Math.max(1, dw - leftW);
+
+            ctx.drawImage(baseImg, sx0, sy, sw * 0.5, sh + 0.4, dx0, dy, leftW, dh + 0.45);
+            ctx.drawImage(baseImg, sx0 + sw * 0.5, sy, sw * 0.5, sh + 0.4, dx0 + leftW, dy, rightW, dh + 0.45);
+          }
+
+          // Subtle synced shadow sway on lawn directly beneath the suspended bench
+          ctx.save();
+          ctx.fillStyle = 'rgba(28, 42, 18, 0.10)';
           ctx.beginPath();
-          ctx.arc(W * 0.756, H * 0.462, W * 0.085 * glowPulse, 0, Math.PI * 2);
+          ctx.ellipse(
+            W * 0.204 + swingPhase * maxShift * 0.85,
+            H * 0.603,
+            W * 0.048,
+            H * 0.0055,
+            0,
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
+          ctx.restore();
+        }
+
+        // A3. Alternating Even / Odd Gazebo Festoon Warm Bulbs ("nhấp nháy bóng chẵn - bóng lẻ")
+        const gazeboBulbs = [
+          // Left bay festoon strand (5 bulbs: Even, Odd, Even, Odd, Even)
+          { x: 0.5647, y: 0.4408, r: 0.0066, p: 0 },
+          { x: 0.5826, y: 0.4425, r: 0.0068, p: 1 },
+          { x: 0.5938, y: 0.4433, r: 0.0070, p: 0 },
+          { x: 0.6127, y: 0.4400, r: 0.0068, p: 1 },
+          { x: 0.6228, y: 0.4342, r: 0.0070, p: 0 },
+          // Main ceiling hero festoon strand (7 bulbs: Even, Odd, Even, Odd, Even, Odd, Even)
+          { x: 0.7444, y: 0.4225, r: 0.0082, p: 0 },
+          { x: 0.7690, y: 0.4267, r: 0.0088, p: 1 },
+          { x: 0.7902, y: 0.4317, r: 0.0088, p: 0 },
+          { x: 0.8136, y: 0.4350, r: 0.0088, p: 1 },
+          { x: 0.8359, y: 0.4342, r: 0.0086, p: 0 },
+          { x: 0.8549, y: 0.4342, r: 0.0084, p: 1 },
+          { x: 0.8772, y: 0.4308, r: 0.0082, p: 0 },
+          // Rear catenary festoon strand (8 bulbs: Even, Odd, Even, Odd, Even, Odd, Even, Odd)
+          { x: 0.7801, y: 0.4492, r: 0.0060, p: 0 },
+          { x: 0.7913, y: 0.4508, r: 0.0060, p: 1 },
+          { x: 0.8013, y: 0.4533, r: 0.0062, p: 0 },
+          { x: 0.8237, y: 0.4575, r: 0.0062, p: 1 },
+          { x: 0.8371, y: 0.4558, r: 0.0064, p: 0 },
+          { x: 0.8504, y: 0.4550, r: 0.0064, p: 1 },
+          { x: 0.8650, y: 0.4508, r: 0.0064, p: 0 },
+          { x: 0.8806, y: 0.4475, r: 0.0062, p: 1 }
+        ];
+
+        function drawEvenOddGazeboBulbs(t) {
+          // Smooth rhythmic Chẵn <-> Lẻ alternation (~1.23s per half-cycle)
+          const wave = 0.5 + 0.5 * Math.sin(t * 2.55);
+          ctx.save();
+          for (let i = 0; i < gazeboBulbs.length; i++) {
+            const b = gazeboBulbs[i];
+            const bx = b.x * W;
+            const by = b.y * H;
+            const br = Math.max(2.2, b.r * W);
+            const lit = b.p === 0 ? Math.pow(wave, 1.35) : Math.pow(1 - wave, 1.35);
+            const dim = 1 - lit;
+
+            // Off-phase warm smoked-amber filament dimming over painted bulb
+            if (dim > 0.06) {
+              const dg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 1.25);
+              dg.addColorStop(0, `rgba(74, 44, 18, ${(0.68 * dim).toFixed(3)})`);
+              dg.addColorStop(0.7, `rgba(88, 54, 24, ${(0.42 * dim).toFixed(3)})`);
+              dg.addColorStop(1, 'rgba(88, 54, 24, 0)');
+              ctx.fillStyle = dg;
+              ctx.beginPath();
+              ctx.arc(bx, by, br * 1.25, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // On-phase warm Edison-gold ceiling halo + incandescent filament core
+            if (lit > 0.05) {
+              const hg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 3.6);
+              hg.addColorStop(0, `rgba(255, 252, 234, ${(0.95 * lit).toFixed(3)})`);
+              hg.addColorStop(0.28, `rgba(255, 224, 132, ${(0.72 * lit).toFixed(3)})`);
+              hg.addColorStop(0.62, `rgba(242, 178, 66, ${(0.32 * lit).toFixed(3)})`);
+              hg.addColorStop(1, 'rgba(242, 178, 66, 0)');
+              ctx.fillStyle = hg;
+              ctx.beginPath();
+              ctx.arc(bx, by, br * 3.6, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+
+        // A4. Golden Sunbeam Dust Motes & Warm Candlelight Bollards
+        const sunMotes = Array.from({ length: 20 }, (_, i) => ({
+          x0: 0.06 + ((i * 0.137) % 0.56),
+          y0: 0.30 + ((i * 0.193) % 0.38),
+          vx: 0.007 + (i % 4) * 0.0022,
+          vy: 0.0035 + (i % 3) * 0.0016,
+          r: 1.0 + (i % 4) * 0.42,
+          ph: i * 1.17
+        }));
+
+        function drawSunbeamMotesAndBollards(t) {
+          ctx.save();
+          // Soft breathing golden-hour sunbeam wash from upper-left sun
+          const rayAlpha = 0.055 + Math.sin(t * 0.65) * 0.022;
+          const rg = ctx.createRadialGradient(W * 0.05, H * 0.42, W * 0.02, W * 0.24, H * 0.52, W * 0.56);
+          rg.addColorStop(0, `rgba(255, 236, 178, ${(rayAlpha * 1.5).toFixed(3)})`);
+          rg.addColorStop(0.55, `rgba(246, 212, 132, ${rayAlpha.toFixed(3)})`);
+          rg.addColorStop(1, 'rgba(246, 212, 132, 0)');
+          ctx.fillStyle = rg;
+          ctx.fillRect(0, H * 0.24, W * 0.72, H * 0.50);
+
+          // Floating golden pollen / dust bokeh motes catching afternoon sunlight
+          for (let i = 0; i < sunMotes.length; i++) {
+            const m = sunMotes[i];
+            const mx = ((m.x0 + t * m.vx) % 0.62 + 0.04) * W;
+            const my = ((m.y0 + t * m.vy + Math.sin(t * 0.9 + m.ph) * 0.008) % 0.40 + 0.30) * H;
+            const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.75 + m.ph));
+            const mr = m.r * (W / 440) * 1.15;
+
+            const mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr * 2.8);
+            mg.addColorStop(0, `rgba(255, 252, 232, ${(0.72 * twinkle).toFixed(3)})`);
+            mg.addColorStop(0.45, `rgba(250, 218, 134, ${(0.34 * twinkle).toFixed(3)})`);
+            mg.addColorStop(1, 'rgba(250, 218, 134, 0)');
+            ctx.fillStyle = mg;
+            ctx.beginPath();
+            ctx.arc(mx, my, mr * 2.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Warm breathing glow on Gazebo Chandelier + 2 Brass Garden Bollards
+          const warmLights = [
+            { x: 0.758, y: 0.472, r: 0.068, a: 0.22, sp: 1.5, ph: 0.2 }, // Central Chandelier
+            { x: 0.474, y: 0.659, r: 0.036, a: 0.34, sp: 1.8, ph: 1.4 }, // Pond Brass Bollard
+            { x: 0.479, y: 0.587, r: 0.022, a: 0.26, sp: 1.6, ph: 2.9 }  // Distant Lawn Bollard
+          ];
+          for (let i = 0; i < warmLights.length; i++) {
+            const l = warmLights[i];
+            const pulse = 0.82 + 0.18 * Math.sin(t * l.sp + l.ph);
+            const lx = l.x * W, ly = l.y * H, lr = l.r * W * pulse;
+            const lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
+            lg.addColorStop(0, `rgba(255, 244, 196, ${(l.a * pulse).toFixed(3)})`);
+            lg.addColorStop(0.5, `rgba(238, 182, 78, ${(l.a * 0.42 * pulse).toFixed(3)})`);
+            lg.addColorStop(1, 'rgba(238, 182, 78, 0)');
+            ctx.fillStyle = lg;
+            ctx.beginPath();
+            ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
         }
 
         // B. 5 Distant Sunset Birds Flying Steadily in ONE Direction (Left -> Right, opposite to clouds)
@@ -3696,7 +3925,10 @@
           if (!W || !H) resize();
           const t = ms * 0.001;
           ctx.clearRect(0, 0, W, H);
+          drawSwingingBench(t);
           drawBillowingCurtains(t);
+          drawEvenOddGazeboBulbs(t);
+          drawSunbeamMotesAndBollards(t);
           drawBirdsLTR(t);
           ctx.save();
           clipPond();
@@ -4064,10 +4296,10 @@
               setTimeout(() => {
                 el.removeAttribute('data-reveal');
                 el.classList.remove('is-visible');
-              }, 2350);
+              }, 1750);
             }
           });
-        }, { threshold: 0.14, rootMargin: '0px 0px -52px 0px' });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
         revealNodes.forEach((node) => revealObserver.observe(node));
 
         // Gentle one-time Before/After curtain glide (64% -> 48%) when Transformation enters view
