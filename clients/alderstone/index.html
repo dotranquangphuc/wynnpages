@@ -315,14 +315,25 @@
     }
 
     /* ==========================================================================
-       4. STICKY GLASSMORPHIC FLOATING PILL NAVBAR
+       4. STICKY SOLID + FROSTED BLUR NAVBAR (ZERO BACKGROUND BLEED-THROUGH)
        ========================================================================== */
     #atelier-header {
       position: sticky;
-      top: 12px;
+      top: 0;
       z-index: 60;
-      padding: 0 16px;
-      margin-top: 12px;
+      padding: 10px 16px;
+      margin-top: 0;
+      background: rgba(247, 243, 236, 0.90);
+      backdrop-filter: blur(20px) saturate(1.15);
+      -webkit-backdrop-filter: blur(20px) saturate(1.15);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.16);
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    #atelier-header:has(#atelier-nav-shell.is-scrolled) {
+      background: rgba(247, 243, 236, 0.96);
+      border-bottom-color: rgba(197, 160, 89, 0.30);
+      box-shadow: 0 12px 30px -18px rgba(44, 30, 22, 0.18);
     }
 
     #atelier-nav-shell {
@@ -332,19 +343,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 9px 12px 9px 16px;
+      padding: 8px 12px 8px 15px;
       border-radius: 999px;
-      background: var(--bg-card-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: #FCF9F4;
       border: 1px solid var(--border-gold);
-      box-shadow: 0 14px 36px -18px rgba(44, 30, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-      transition: box-shadow 0.3s ease, background-color 0.3s ease;
+      box-shadow: 0 10px 26px -16px rgba(44, 30, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
     }
 
     #atelier-nav-shell.is-scrolled {
-      background: rgba(252, 249, 244, 0.93);
-      box-shadow: 0 18px 42px -16px rgba(44, 30, 22, 0.22), 0 0 0 1px rgba(197, 160, 89, 0.28);
+      background: #FCF9F4;
+      border-color: rgba(197, 160, 89, 0.48);
+      box-shadow: 0 14px 34px -16px rgba(44, 30, 22, 0.20);
     }
 
     .brand-link {
@@ -649,25 +659,25 @@
       z-index: 6;
     }
 
-    /* Gentle Right -> Left Drifting Golden Sunset Clouds (opposite to Left -> Right birds) */
+    /* Gentle Right -> Left Drifting Golden Sunset Clouds (clearly moving opposite to Left -> Right birds) */
     .hero-clouds-layer {
       position: absolute;
       left: 0;
       right: 0;
       top: 0;
-      height: 33%;
+      height: 34%;
       overflow: hidden;
       pointer-events: none;
       z-index: 2;
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.52) 60%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.52) 60%, transparent 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.86) 58%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.86) 58%, transparent 100%);
     }
 
     .hero-clouds-track {
       display: flex;
       width: 200%;
       height: 100%;
-      opacity: 0.48;
+      opacity: 0.90;
       will-change: transform;
     }
 
@@ -681,7 +691,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .hero-clouds-track {
-        animation: hero-clouds-rtl 68s linear infinite;
+        animation: hero-clouds-rtl 78s linear infinite;
       }
       @keyframes hero-clouds-rtl {
         from { transform: translate3d(0, 0, 0); }
@@ -1002,42 +1012,42 @@
       line-height: 1.7;
     }
 
-    /* Airy Glide + Soft Blur-to-Clear Scroll Choreography ("bay nhẹ vào & mờ đến rõ") */
+    /* Unhurried, Ultra-Graceful Glide + Soft Blur-to-Clear Scroll Choreography */
     @media (prefers-reduced-motion: no-preference) {
       [data-reveal] {
         opacity: 0;
-        filter: blur(8px);
-        transform: translate3d(0, 24px, 0) scale(0.988);
+        filter: blur(9px);
+        transform: translate3d(0, 26px, 0) scale(0.986);
         transition:
-          opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-          filter 1.12s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 1.16s cubic-bezier(0.22, 1, 0.36, 1);
+          opacity 1.85s cubic-bezier(0.16, 1, 0.3, 1),
+          filter 1.95s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 2.10s cubic-bezier(0.16, 1, 0.3, 1);
         transition-delay: var(--delay, 0ms);
         will-change: opacity, filter, transform;
       }
 
       [data-reveal="left"] {
-        transform: translate3d(-28px, 14px, 0) scale(0.986);
+        transform: translate3d(-28px, 16px, 0) scale(0.985);
       }
 
       [data-reveal="right"] {
-        transform: translate3d(28px, 14px, 0) scale(0.986);
+        transform: translate3d(28px, 16px, 0) scale(0.985);
       }
 
       [data-reveal="zoom"] {
-        transform: translate3d(0, 22px, 0) scale(0.962);
+        transform: translate3d(0, 24px, 0) scale(0.962);
       }
 
       [data-reveal="fan-left"] {
-        transform: translate3d(-24px, 26px, 0) rotate(-0.65deg) scale(0.975);
+        transform: translate3d(-24px, 28px, 0) rotate(-0.6deg) scale(0.975);
       }
 
       [data-reveal="fan-right"] {
-        transform: translate3d(24px, 26px, 0) rotate(0.65deg) scale(0.975);
+        transform: translate3d(24px, 28px, 0) rotate(0.6deg) scale(0.975);
       }
 
       [data-reveal="arch"] {
-        transform: translate3d(18px, 20px, 0) scale(0.975);
+        transform: translate3d(18px, 22px, 0) scale(0.975);
       }
 
       [data-reveal].is-visible {
@@ -1046,11 +1056,11 @@
         transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
       }
 
-      /* Brushed-gold rule draw-out when section header unveils */
+      /* Brushed-gold rule slow draw-out when section header unveils */
       .section-header[data-reveal] .gold-rule {
         transform: scaleX(0);
         transform-origin: left center;
-        transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+        transition: transform 1.95s cubic-bezier(0.16, 1, 0.3, 1) 280ms;
       }
       .section-header.centered[data-reveal] .gold-rule {
         transform-origin: center center;
@@ -1059,10 +1069,10 @@
         transform: scaleX(1);
       }
 
-      /* Subtle portrait photo settle inside residence cards */
+      /* Unhurried portrait photo settle inside scope cards */
       .residence-card[data-reveal] .residence-media img {
-        transform: scale(1.05);
-        transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+        transform: scale(1.055);
+        transition: transform 2.25s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms);
       }
       .residence-card[data-reveal].is-visible .residence-media img {
         transform: scale(1);
@@ -2261,9 +2271,9 @@
         padding: 0 16px;
       }
       #atelier-header {
-        top: 8px;
-        margin-top: 8px;
-        padding: 0 10px;
+        top: 0;
+        margin-top: 0;
+        padding: 8px 10px;
       }
       #atelier-nav-shell {
         padding: 7px 9px 7px 11px;
@@ -2663,12 +2673,12 @@
           <div class="hero-arch-wrap">
             <div class="golden-editorial-frame hero-arch-frame">
               <picture>
-                <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean-m.webp?v=20261206lv">
-                <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean.webp?v=20261206lv">
+                <source type="image/webp" media="(max-width: 767px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-pot-m.webp?v=20261207pt">
+                <source type="image/webp" media="(min-width: 768px)" srcset="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-pot.webp?v=20261207pt">
                 <img
                   id="hero-base-img"
-                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean.jpg?v=20261206lv"
-                  alt="Sunlit Australian estate garden with Spotted Gum slatted pergola gazebo, warm festoon lights, 4 sheer white curtains, blooming roses around the 4 columns, timber swing on manicured lawn, rockery waterfall, and Koi pond"
+                  src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-pot.jpg?v=20261207pt"
+                  alt="Sunlit Australian estate garden with Spotted Gum slatted pergola gazebo, warm festoon lights, 4 sheer white curtains, blooming roses around the 4 columns, timber swing on manicured lawn, rockery waterfall, Koi pond, and potted Mediterranean olive tree on foreground travertine terrace"
                   width="896"
                   height="1200"
                   fetchpriority="high"
@@ -2676,11 +2686,11 @@
                 >
               </picture>
 
-              <!-- Gentle Right -> Left Drifting Golden Sunset Clouds -->
+              <!-- Gentle Right -> Left Drifting Golden Sunset Clouds (opposite to Left -> Right birds) -->
               <div class="hero-clouds-layer" aria-hidden="true">
                 <div class="hero-clouds-track">
-                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261206lv" alt="" decoding="async" width="760" height="256">
-                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261206lv" alt="" decoding="async" width="760" height="256">
+                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261207pt" alt="" decoding="async" width="896" height="305">
+                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261207pt" alt="" decoding="async" width="896" height="305">
                 </div>
               </div>
 
@@ -3379,12 +3389,12 @@
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        // A. 4 Sheer White Gazebo Curtains — seamless 2-wing cloth wave deformation from baseImg
+        // A. 4 Sheer White Gazebo Curtains — unhurried, graceful ~10.5s afternoon breeze
         const curtainZones = [
-          { x0: 0.546, x1: 0.625, y0: 0.445, y1: 0.562, freq: 1.35, ph: 0.3, amp: 0.068 },
-          { x0: 0.678, x1: 0.750, y0: 0.416, y1: 0.518, freq: 1.52, ph: 1.9, amp: 0.074 },
-          { x0: 0.784, x1: 0.834, y0: 0.448, y1: 0.540, freq: 1.28, ph: 3.4, amp: 0.062 },
-          { x0: 0.860, x1: 0.930, y0: 0.426, y1: 0.556, freq: 1.44, ph: 4.8, amp: 0.070 }
+          { x0: 0.546, x1: 0.625, y0: 0.445, y1: 0.562, freq: 0.58, ph: 0.3, amp: 0.052 },
+          { x0: 0.678, x1: 0.750, y0: 0.416, y1: 0.518, freq: 0.64, ph: 1.9, amp: 0.056 },
+          { x0: 0.784, x1: 0.834, y0: 0.448, y1: 0.540, freq: 0.53, ph: 3.4, amp: 0.048 },
+          { x0: 0.860, x1: 0.930, y0: 0.426, y1: 0.556, freq: 0.60, ph: 4.8, amp: 0.054 }
         ];
 
         function drawBillowingCurtains(t) {
@@ -3457,9 +3467,9 @@
 
           const dh = dhTotal / slices;
           const sh = shTotal / slices;
-          // Slow ~6.4s pendulum breeze rhythm matching the Gazebo curtains
-          const swingPhase = Math.sin(t * 0.98 + 0.6);
-          const maxShift = dw * 0.036;
+          // Serene ~11.6s pendulum breeze rhythm matching the slow Gazebo curtains
+          const swingPhase = Math.sin(t * 0.54 + 0.6);
+          const maxShift = dw * 0.028;
 
           for (let s = 0; s < slices; s++) {
             const v = (s + 0.5) / slices;
@@ -3495,82 +3505,143 @@
           ctx.restore();
         }
 
-        // A3. Alternating Even / Odd Gazebo Festoon Warm Bulbs ("nhấp nháy bóng chẵn - bóng lẻ")
+        // A2b. Foreground Potted Mediterranean Olive Tree Swaying Leaves & Terrace Shadow (Bottom-Right Corner)
+        function drawSwayingTerraceOlive(t) {
+          if (!baseImg.complete || !baseImg.naturalWidth) return;
+          const iw = baseImg.naturalWidth;
+          const ih = baseImg.naturalHeight;
+          const x0 = 0.812, x1 = 0.996, y0 = 0.684, y1 = 0.848;
+          const slices = 16;
+
+          const dx0 = x0 * W;
+          const dw = (x1 - x0) * W;
+          const dy0 = y0 * H;
+          const dhTotal = (y1 - y0) * H;
+
+          const sx0 = x0 * iw;
+          const sw = (x1 - x0) * iw;
+          const sy0 = y0 * ih;
+          const shTotal = (y1 - y0) * ih;
+
+          const dh = dhTotal / slices;
+          const sh = shTotal / slices;
+          const breeze = Math.sin(t * 0.58 + 1.1) + 0.32 * Math.sin(t * 1.05 + 2.4);
+          const maxShift = dw * 0.034;
+
+          for (let s = 0; s < slices; s++) {
+            const v = (s + 0.5) / slices;
+            // Smooth 0px boundary at top sky/bush edge (v=0) and woody stem at pot rim (v=1), peak leaf sway in crown
+            const topTaper = Math.sin(Math.min(1, v / 0.22) * Math.PI * 0.5);
+            const stemTaper = Math.pow(1 - v, 1.25);
+            const env = topTaper * stemTaper;
+            const branchWave = breeze * Math.cos(v * 1.6);
+            const shift = branchWave * maxShift * env;
+
+            const sy = sy0 + s * sh;
+            const dy = dy0 + s * dh;
+            const leftW = Math.max(1, dw * 0.5 + shift);
+            const rightW = Math.max(1, dw - leftW);
+
+            ctx.drawImage(baseImg, sx0, sy, sw * 0.5, sh + 0.4, dx0, dy, leftW, dh + 0.45);
+            ctx.drawImage(baseImg, sx0 + sw * 0.5, sy, sw * 0.5, sh + 0.4, dx0 + leftW, dy, rightW, dh + 0.45);
+          }
+
+          // Subtle dappled foliage shadow swaying on sunlit foreground travertine beside the pot
+          ctx.save();
+          ctx.fillStyle = 'rgba(62, 46, 28, 0.085)';
+          ctx.beginPath();
+          ctx.ellipse(
+            W * 0.885 + breeze * maxShift * 0.65,
+            H * 0.964,
+            W * 0.056,
+            H * 0.011,
+            -0.14,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // A3. Distinct, Classy Even / Odd Blinking Gazebo Festoon Warm Bulbs ("chớp tắt bóng chẵn - bóng lẻ")
         const gazeboBulbs = [
-          // Left bay festoon strand under timber rafters (5 bulbs: Even, Odd, Even, Odd, Even)
-          { x: 0.5647, y: 0.4408, r: 0.0058, p: 0, timber: true },
-          { x: 0.5826, y: 0.4425, r: 0.0060, p: 1, timber: true },
-          { x: 0.5938, y: 0.4433, r: 0.0062, p: 0, timber: true },
-          { x: 0.6127, y: 0.4400, r: 0.0060, p: 1, timber: true },
-          { x: 0.6228, y: 0.4342, r: 0.0062, p: 0, timber: true },
-          // Main ceiling hero festoon strand under timber rafters (7 bulbs: Even, Odd, Even, Odd, Even, Odd, Even)
-          { x: 0.7444, y: 0.4225, r: 0.0072, p: 0, timber: true },
-          { x: 0.7690, y: 0.4267, r: 0.0076, p: 1, timber: true },
-          { x: 0.7902, y: 0.4317, r: 0.0076, p: 0, timber: true },
-          { x: 0.8136, y: 0.4350, r: 0.0076, p: 1, timber: true },
-          { x: 0.8359, y: 0.4342, r: 0.0074, p: 0, timber: true },
-          { x: 0.8549, y: 0.4342, r: 0.0072, p: 1, timber: true },
-          { x: 0.8772, y: 0.4308, r: 0.0070, p: 0, timber: true },
-          // Rear catenary festoon strand against open sky (8 subtle bulbs: Even, Odd, ...)
-          { x: 0.7801, y: 0.4492, r: 0.0050, p: 0, timber: false },
-          { x: 0.7913, y: 0.4508, r: 0.0050, p: 1, timber: false },
-          { x: 0.8013, y: 0.4533, r: 0.0052, p: 0, timber: false },
-          { x: 0.8237, y: 0.4575, r: 0.0052, p: 1, timber: false },
-          { x: 0.8371, y: 0.4558, r: 0.0054, p: 0, timber: false },
-          { x: 0.8504, y: 0.4550, r: 0.0054, p: 1, timber: false },
-          { x: 0.8650, y: 0.4508, r: 0.0054, p: 0, timber: false },
-          { x: 0.8806, y: 0.4475, r: 0.0052, p: 1, timber: false }
+          // Left bay festoon strand (Even, Odd, Even, Odd, Even)
+          { x: 0.5647, y: 0.4408, r: 0.0058, p: 0, timber: true, off: '96,46,9' },
+          { x: 0.5826, y: 0.4425, r: 0.0060, p: 1, timber: true, off: '152,91,37' },
+          { x: 0.5938, y: 0.4433, r: 0.0062, p: 0, timber: true, off: '141,79,30' },
+          { x: 0.6127, y: 0.4400, r: 0.0060, p: 1, timber: true, off: '124,51,6' },
+          { x: 0.6228, y: 0.4342, r: 0.0062, p: 0, timber: true, off: '92,48,0' },
+          // Main ceiling hero festoon strand (Even, Odd, Even, Odd, Even, Odd, Even)
+          { x: 0.7444, y: 0.4225, r: 0.0072, p: 0, timber: true, off: '154,88,30' },
+          { x: 0.7690, y: 0.4267, r: 0.0076, p: 1, timber: true, off: '140,62,0' },
+          { x: 0.7902, y: 0.4317, r: 0.0076, p: 0, timber: true, off: '138,55,3' },
+          { x: 0.8136, y: 0.4350, r: 0.0076, p: 1, timber: true, off: '130,59,17' },
+          { x: 0.8359, y: 0.4342, r: 0.0074, p: 0, timber: true, off: '120,56,12' },
+          { x: 0.8549, y: 0.4342, r: 0.0072, p: 1, timber: true, off: '131,55,6' },
+          { x: 0.8772, y: 0.4308, r: 0.0070, p: 0, timber: true, off: '178,114,53' },
+          // Rear catenary festoon strand (Even, Odd, Even, Odd, Even, Odd, Even, Odd)
+          { x: 0.7801, y: 0.4492, r: 0.0050, p: 0, timber: false, off: '157,71,12' },
+          { x: 0.7913, y: 0.4508, r: 0.0050, p: 1, timber: false, off: '175,82,5' },
+          { x: 0.8013, y: 0.4533, r: 0.0052, p: 0, timber: false, off: '204,111,41' },
+          { x: 0.8237, y: 0.4575, r: 0.0052, p: 1, timber: false, off: '207,157,86' },
+          { x: 0.8371, y: 0.4558, r: 0.0054, p: 0, timber: false, off: '231,197,159' },
+          { x: 0.8504, y: 0.4550, r: 0.0054, p: 1, timber: false, off: '226,196,160' },
+          { x: 0.8650, y: 0.4508, r: 0.0054, p: 0, timber: false, off: '201,171,137' },
+          { x: 0.8806, y: 0.4475, r: 0.0052, p: 1, timber: false, off: '192,161,133' }
         ];
 
         function drawEvenOddGazeboBulbs(t) {
-          // Slow, dreamy ~6.8s warm candle-dimmer cycle between Even & Odd bulbs
-          const wave = 0.5 + 0.5 * Math.sin(t * 0.92);
+          // Graceful ~4.4s full cycle (~2.2s Even ON / Odd OFF, ~2.2s Odd ON / Even OFF) with clear ON-OFF hold
+          const wave = 0.5 + 0.5 * Math.sin(t * 1.42);
           ctx.save();
           for (let i = 0; i < gazeboBulbs.length; i++) {
             const b = gazeboBulbs[i];
             const bx = b.x * W;
             const by = b.y * H;
-            const br = Math.max(1.8, b.r * W);
-            // Smooth cosine ease so bulbs crossfade gently without snapping or harsh peaks
+            const br = Math.max(2.0, b.r * W);
             const raw = b.p === 0 ? wave : 1 - wave;
-            const lit = raw * raw * (3 - 2 * raw);
-            const dim = 1 - lit;
+            // Steep cubic hold so ON bulbs stay clearly lit and OFF bulbs genuinely extinguish
+            const lit = raw < 0.5
+              ? 4 * raw * raw * raw
+              : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+            const offAmt = 1 - lit;
 
-            // Gentle warm honey-amber mellowing ONLY inside the tiny filament core under dark timber ceiling
-            if (b.timber && dim > 0.08) {
-              const dg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 0.82);
-              dg.addColorStop(0, `rgba(148, 96, 38, ${(0.28 * dim).toFixed(3)})`);
-              dg.addColorStop(1, 'rgba(148, 96, 38, 0)');
+            // True OFF extinguish: blend painted white dot seamlessly into its exact local timber/sky color
+            if (offAmt > 0.04) {
+              const dg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 1.18);
+              dg.addColorStop(0, `rgba(${b.off}, ${(0.95 * offAmt).toFixed(3)})`);
+              dg.addColorStop(0.68, `rgba(${b.off}, ${(0.82 * offAmt).toFixed(3)})`);
+              dg.addColorStop(1, `rgba(${b.off}, 0)`);
               ctx.fillStyle = dg;
               ctx.beginPath();
-              ctx.arc(bx, by, br * 0.82, 0, Math.PI * 2);
+              ctx.arc(bx, by, br * 1.18, 0, Math.PI * 2);
               ctx.fill();
             }
 
-            // Soft, velvety 2200K champagne-gold aura (never glaring white)
+            // True ON warm 2300K Edison glow: clear golden filament + soft warm aura (not harsh white)
             if (lit > 0.04) {
-              const scale = b.timber ? 1.0 : 0.68;
-              const hg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 2.25);
-              hg.addColorStop(0, `rgba(255, 244, 204, ${(0.44 * lit * scale).toFixed(3)})`);
-              hg.addColorStop(0.38, `rgba(244, 196, 102, ${(0.24 * lit * scale).toFixed(3)})`);
-              hg.addColorStop(0.75, `rgba(232, 172, 72, ${(0.09 * lit * scale).toFixed(3)})`);
-              hg.addColorStop(1, 'rgba(232, 172, 72, 0)');
+              const scale = b.timber ? 1.0 : 0.78;
+              const hg = ctx.createRadialGradient(bx, by, 0, bx, by, br * 2.55);
+              hg.addColorStop(0, `rgba(255, 249, 218, ${(0.82 * lit * scale).toFixed(3)})`);
+              hg.addColorStop(0.32, `rgba(250, 206, 104, ${(0.48 * lit * scale).toFixed(3)})`);
+              hg.addColorStop(0.70, `rgba(236, 174, 68, ${(0.18 * lit * scale).toFixed(3)})`);
+              hg.addColorStop(1, 'rgba(236, 174, 68, 0)');
               ctx.fillStyle = hg;
               ctx.beginPath();
-              ctx.arc(bx, by, br * 2.25, 0, Math.PI * 2);
+              ctx.arc(bx, by, br * 2.55, 0, Math.PI * 2);
               ctx.fill();
             }
           }
           ctx.restore();
         }
 
-        // A4. Golden Sunbeam Dust Motes & Warm Candlelight Bollards
-        const sunMotes = Array.from({ length: 20 }, (_, i) => ({
+        // A4. Golden Sunbeam Dust Motes & Warm Candlelight Bollards (Unhurried Drift)
+        const sunMotes = Array.from({ length: 18 }, (_, i) => ({
           x0: 0.06 + ((i * 0.137) % 0.56),
           y0: 0.30 + ((i * 0.193) % 0.38),
-          vx: 0.007 + (i % 4) * 0.0022,
-          vy: 0.0035 + (i % 3) * 0.0016,
-          r: 1.0 + (i % 4) * 0.42,
+          vx: 0.0032 + (i % 4) * 0.0010,
+          vy: 0.0016 + (i % 3) * 0.0008,
+          r: 1.0 + (i % 4) * 0.38,
           ph: i * 1.17
         }));
 
@@ -3625,13 +3696,13 @@
           ctx.restore();
         }
 
-        // B. 5 Distant Sunset Birds Flying Steadily in ONE Direction (Left -> Right, opposite to clouds)
+        // B. 5 Distant Sunset Birds Gliding Slowly Left -> Right (opposite to Right -> Left clouds)
         const birds = [
-          { x0: 0.18, y0: 0.258, sp: 0.022, sc: 1.00, ph: 0.2, flap: 3.1, amp: 0.008 },
-          { x0: 0.12, y0: 0.282, sp: 0.021, sc: 0.86, ph: 1.6, flap: 3.4, amp: 0.007 },
-          { x0: 0.25, y0: 0.242, sp: 0.023, sc: 0.92, ph: 2.9, flap: 2.9, amp: 0.009 },
-          { x0: 0.32, y0: 0.266, sp: 0.020, sc: 0.80, ph: 4.1, flap: 3.3, amp: 0.007 },
-          { x0: 0.39, y0: 0.248, sp: 0.022, sc: 0.88, ph: 5.3, flap: 3.0, amp: 0.008 }
+          { x0: 0.18, y0: 0.258, sp: 0.0115, sc: 1.00, ph: 0.2, flap: 1.85, amp: 0.006 },
+          { x0: 0.12, y0: 0.282, sp: 0.0108, sc: 0.86, ph: 1.6, flap: 1.98, amp: 0.005 },
+          { x0: 0.25, y0: 0.242, sp: 0.0120, sc: 0.92, ph: 2.9, flap: 1.75, amp: 0.007 },
+          { x0: 0.32, y0: 0.266, sp: 0.0105, sc: 0.80, ph: 4.1, flap: 1.92, amp: 0.005 },
+          { x0: 0.39, y0: 0.248, sp: 0.0112, sc: 0.88, ph: 5.3, flap: 1.80, amp: 0.006 }
         ];
 
         function drawBirdsLTR(t) {
@@ -3663,7 +3734,7 @@
           ctx.restore();
         }
 
-        // C. Exact Pebble-Lined Koi Pond Clipping Polygon + 4 Gentle Silk-Tail Swimming Koi
+        // C. Exact Pebble-Lined Koi Pond Clipping Polygon (keeps clear of bottom-right olive pot)
         function clipPond() {
           ctx.beginPath();
           ctx.moveTo(W * 0.20, H * 0.852);
@@ -3672,36 +3743,36 @@
           ctx.lineTo(W * 0.46, H * 0.742);
           ctx.lineTo(W * 0.66, H * 0.742);
           ctx.lineTo(W * 0.70, H * 0.758);
-          ctx.lineTo(W * 0.78, H * 0.795);
-          ctx.lineTo(W * 0.84, H * 0.846);
-          ctx.lineTo(W * 0.76, H * 0.890);
-          ctx.lineTo(W * 0.28, H * 0.890);
+          ctx.lineTo(W * 0.76, H * 0.798);
+          ctx.lineTo(W * 0.79, H * 0.848);
+          ctx.lineTo(W * 0.74, H * 0.888);
+          ctx.lineTo(W * 0.28, H * 0.888);
           ctx.closePath();
           ctx.clip();
         }
 
         const koiFish = [
           {
-            // 1. Ivory-Vermilion Kohaku
-            cx: 0.43, cy: 0.828, rx: 0.12, ry: 0.026, fx: 0.092, fy: 0.125, ph: 0.4,
+            // 1. Ivory-Vermilion Kohaku (slow, meditative glide)
+            cx: 0.42, cy: 0.828, rx: 0.11, ry: 0.024, fx: 0.050, fy: 0.068, ph: 0.4,
             sc: 1.00, base: '#FFF9EE', fin: 'rgba(255, 252, 244, 0.76)',
             spots: [{ pos: 0.16, r: 0.45, col: '#D94B24' }, { pos: 0.48, r: 0.48, col: '#E2622E' }, { pos: 0.74, r: 0.30, col: '#CA411F' }]
           },
           {
             // 2. Luminous Gold Yamabuki
-            cx: 0.54, cy: 0.844, rx: 0.12, ry: 0.024, fx: -0.084, fy: 0.112, ph: 2.2,
+            cx: 0.53, cy: 0.844, rx: 0.11, ry: 0.022, fx: -0.046, fy: 0.060, ph: 2.2,
             sc: 0.96, base: '#F2BE44', fin: 'rgba(255, 240, 192, 0.72)',
             spots: [{ pos: 0.24, r: 0.38, col: '#FDE28A' }, { pos: 0.58, r: 0.40, col: '#D48620' }]
           },
           {
             // 3. Pearl-White Tancho with Crimson Crown
-            cx: 0.63, cy: 0.824, rx: 0.10, ry: 0.022, fx: 0.088, fy: -0.118, ph: 4.0,
+            cx: 0.60, cy: 0.822, rx: 0.09, ry: 0.020, fx: 0.048, fy: -0.064, ph: 4.0,
             sc: 0.92, base: '#FFFFFF', fin: 'rgba(255, 255, 252, 0.80)',
             spots: [{ pos: 0.11, r: 0.36, col: '#D63E22' }, { pos: 0.54, r: 0.22, col: '#F5E4CA' }]
           },
           {
             // 4. Young Kohaku near upper pond ripples
-            cx: 0.52, cy: 0.780, rx: 0.10, ry: 0.018, fx: -0.102, fy: -0.132, ph: 5.5,
+            cx: 0.51, cy: 0.780, rx: 0.09, ry: 0.017, fx: -0.054, fy: -0.070, ph: 5.5,
             sc: 0.76, base: '#FCF5E8', fin: 'rgba(255, 250, 238, 0.70)',
             spots: [{ pos: 0.20, r: 0.42, col: '#DF5A28' }, { pos: 0.58, r: 0.34, col: '#E67B38' }]
           }
@@ -3734,7 +3805,7 @@
           const halfW = bodyLen * 0.142;
 
           const spine = [{ x: now.x, y: now.y }];
-          const swimFreq = 2.35;
+          const swimFreq = 1.32;
           const back = heading + Math.PI;
           for (let i = 1; i < segs; i++) {
             const f = i / (segs - 1);
@@ -3861,7 +3932,7 @@
             const tr = wfTiers[tierIdx];
             for (let i = 0; i < tr.count; i++) {
               const u = (i + 0.5) / tr.count;
-              const sp = 0.48 + (i % 4) * 0.07;
+              const sp = 0.26 + (i % 4) * 0.038;
               const hv = (t * sp + (i * 0.37) % 1) % 1.36;
               const v0 = Math.max(0, hv - 0.42);
               const v1 = Math.min(1, hv);
@@ -3913,7 +3984,7 @@
           ctx.save();
           ctx.lineCap = 'round';
           for (let i = 0; i < 5; i++) {
-            const p = (t * 0.115 + i / 5) % 1;
+            const p = (t * 0.062 + i / 5) % 1;
             const ease = 1 - Math.pow(1 - p, 2.1);
             const alpha = Math.sin(p * Math.PI) * 0.34;
             const rx = W * (0.04 + ease * 0.36);
@@ -3947,6 +4018,7 @@
           drawPondRipples(t);
           ctx.restore();
           drawRockeryWaterfall(t);
+          drawSwayingTerraceOlive(t);
         }
 
         if (prefersReduced) {
@@ -4307,13 +4379,13 @@
               setTimeout(() => {
                 el.removeAttribute('data-reveal');
                 el.classList.remove('is-visible');
-              }, 1750);
+              }, 2850);
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.13, rootMargin: '0px 0px -48px 0px' });
         revealNodes.forEach((node) => revealObserver.observe(node));
 
-        // Gentle one-time Before/After curtain glide (64% -> 48%) when Transformation enters view
+        // Unhurried one-time Before/After curtain glide (64% -> 48%) when Transformation enters view
         if (baStage) {
           let baIntroPlayed = false;
           applyBaPosition(64);
@@ -4322,7 +4394,7 @@
               baIntroPlayed = true;
               baObserver.disconnect();
               const tStart = performance.now();
-              const introDur = 1450;
+              const introDur = 2250;
               function glideBa(now) {
                 if (baDragging) return;
                 const p = Math.min(1, (now - tStart) / introDur);

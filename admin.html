@@ -2845,7 +2845,7 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
 
         const isPurged = c.dealStatus === 'purged';
         const isDealActive = c.dealStatus === 'flash_deal' && c.dealExpiresAt && new Date(c.dealExpiresAt).getTime() > Date.now();
-        const isExpired = c.dealStatus === 'expired' || isPurged || Boolean(c.step5LockedAt) || (c.dealExpiresAt && new Date(c.dealExpiresAt).getTime() <= Date.now());
+        const isExpired = c.dealStatus === 'expired' || isPurged || Boolean(c.step5LockedAt);
         const expiresTs = c.dealExpiresAt ? new Date(c.dealExpiresAt).getTime() : 0;
 
         let statusBadge = '';
@@ -2871,13 +2871,14 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
         const due = getClientDueAction(c);
         let dueBannerHtml = '';
         if (due) {
+          const isHandsFreeAuto = !due.isFb && autoEnabled;
           dueBannerHtml = `
-            <div class="px-3.5 py-2.5 rounded-xl ${due.isFb ? 'bg-blue-50 border-2 border-[#1877f2] text-blue-950' : 'bg-gradient-to-r from-amber-500/20 via-rose-500/15 to-amber-500/10 border-2 border-amber-400 text-stone-900'} flex flex-wrap items-center justify-between gap-2 shadow-2xs animate-pulse">
+            <div class="px-3.5 py-2.5 rounded-xl ${due.isFb ? 'bg-blue-50 border-2 border-[#1877f2] text-blue-950' : (isHandsFreeAuto ? 'bg-emerald-50/90 border border-emerald-300 text-emerald-950' : 'bg-gradient-to-r from-amber-500/20 via-rose-500/15 to-amber-500/10 border-2 border-amber-400 text-stone-900 animate-pulse')} flex flex-wrap items-center justify-between gap-2 shadow-2xs">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="text-base shrink-0">${due.isFb ? '💬' : '🔔'}</span>
-                <span class="text-xs font-black leading-snug">${due.isFb ? 'ĐẾN HẠN GỬI FACEBOOK:' : 'HÔM NAY ĐẾN HẠN:'} ${escapeHtml(due.label)}</span>
+                <span class="text-base shrink-0">${due.isFb ? '💬' : (isHandsFreeAuto ? '🤖' : '🔔')}</span>
+                <span class="text-xs font-black leading-snug">${due.isFb ? 'ĐẾN HẠN GỬI FACEBOOK:' : (isHandsFreeAuto ? 'TỰ ĐỘNG CHẠY NGẦM (CLOUD AUTOPILOT):' : 'HÔM NAY ĐẾN HẠN:')} ${escapeHtml(due.label)}</span>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full ${due.isFb ? 'bg-[#1877f2]' : 'bg-rose-600'} text-white text-[10px] font-black uppercase tracking-wider shrink-0">Bấm Xử Lý Ngay</span>
+              <span class="px-2.5 py-0.5 rounded-full ${due.isFb ? 'bg-[#1877f2]' : (isHandsFreeAuto ? 'bg-emerald-700' : 'bg-rose-600')} text-white text-[10px] font-black uppercase tracking-wider shrink-0">${isHandsFreeAuto ? 'Đang Tự Động Xử Lý' : 'Bấm Xử Lý Ngay'}</span>
             </div>
           `;
         }
@@ -9089,20 +9090,77 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
         });
       }
 
-      // Initial feed load + refresh only on tab focus / visibility return (cooldown 60s to avoid polling)
+      // Silent background sync + hands-free Autopilot catch-up on tab focus & periodic heartbeat
       let _lastActivityFetchAt = 0;
+      let _lastSilentClientSyncAt = 0;
+      let _isSilentSyncing = false;
+
+      async function syncClientsSilently() {
+        if (_isSilentSyncing || document.hidden || !adminKey) return;
+        const activeEl = document.activeElement;
+        if (activeEl && /^(INPUT|TEXTAREA|SELECT)$/.test(activeEl.tagName) && activeEl.id !== 'search-input') {
+          return;
+        }
+        _isSilentSyncing = true;
+        _lastSilentClientSyncAt = Date.now();
+        try {
+          let res = await fetch(`/api/briefs?key=${encodeURIComponent(adminKey)}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          let data = await res.json();
+          let nextClients = Array.isArray(data.clients) ? data.clients : [];
+
+          // If any SMS/Auto-enabled client has a due step, trigger Cloud Autopilot hands-free immediately!
+          const hasAutoSmsDue = nextClients.some((c) => {
+            if (!c || c.nurtureAutoEnabled === false) return false;
+            const due = getClientDueAction(c);
+            return Boolean(due && !due.isFb);
+          });
+          if (hasAutoSmsDue) {
+            await fetch('/api/admin/autopilot', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ key: adminKey, action: 'run_now' })
+            }).catch(() => null);
+            const res2 = await fetch(`/api/briefs?key=${encodeURIComponent(adminKey)}`, { cache: 'no-store' });
+            if (res2.ok) {
+              const data2 = await res2.json();
+              if (Array.isArray(data2.clients)) nextClients = data2.clients;
+            }
+          }
+
+          const prevSig = JSON.stringify((clientsCache || []).map((c) => [c.id, c.nurtureStep, c.dealStatus, c.step2SentAt, c.step3SentAt, c.step4SentAt, c.step5LockedAt, c.demoViewCount, c.paymentStatus, c.stage]));
+          const nextSig = JSON.stringify(nextClients.map((c) => [c.id, c.nurtureStep, c.dealStatus, c.step2SentAt, c.step3SentAt, c.step4SentAt, c.step5LockedAt, c.demoViewCount, c.paymentStatus, c.stage]));
+          clientsCache = nextClients;
+          if (prevSig !== nextSig) {
+            updateMetrics(clientsCache);
+            applyFiltersAndRender();
+            if (typeof loadAutopilotSettings === 'function') loadAutopilotSettings();
+          }
+        } catch (_) {
+        } finally {
+          _isSilentSyncing = false;
+        }
+      }
+
       function refreshFeedIfVisible(force = false) {
         if (document.hidden && !force) return;
         const now = Date.now();
-        if (!force && now - _lastActivityFetchAt < 60000) return;
-        _lastActivityFetchAt = now;
-        fetchActivityFeed();
+        if (force || now - _lastActivityFetchAt >= 45000) {
+          _lastActivityFetchAt = now;
+          fetchActivityFeed();
+        }
+        if (force || now - _lastSilentClientSyncAt >= 25000) {
+          syncClientsSilently();
+        }
       }
       refreshFeedIfVisible(true);
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) refreshFeedIfVisible(false);
       });
       window.addEventListener('focus', () => refreshFeedIfVisible(false));
+      setInterval(() => {
+        if (!document.hidden) syncClientsSilently();
+      }, 90000);
 
       // Register PWA Service Worker for iOS & Desktop
       if ('serviceWorker' in navigator) {
