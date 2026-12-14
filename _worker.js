@@ -4582,6 +4582,17 @@ function buildClaimBarSnippet(client) {
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .claim-sub-mobile {
+      display: none;
+      font-size: 9.5px;
+      font-weight: 500;
+      line-height: 1.15;
+      color: rgba(235, 206, 148, 0.84);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
     .claim-cd-pill {
       display: inline-flex;
       align-items: center;
@@ -4922,17 +4933,19 @@ function buildClaimBarSnippet(client) {
       .claim-copy-stack {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0;
+        gap: 1px;
+        width: 100%;
       }
       .claim-biz-highlight {
         font-size: 12px;
         line-height: 1.15;
+        max-width: 100%;
       }
       .claim-sub-note {
+        display: none;
+      }
+      .claim-sub-mobile {
         display: block;
-        font-size: 9.5px;
-        line-height: 1.15;
-        color: rgba(235, 206, 148, 0.82);
       }
       .claim-cd-pill {
         display: none;
@@ -4964,7 +4977,7 @@ function buildClaimBarSnippet(client) {
       /* Keep collapsed pill cleanly ABOVE mobile Call/SMS/Book sticky dock */
       .claim-restore-tab {
         right: 12px;
-        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px));
         padding: 7.5px 13px;
         font-size: 11.5px;
       }
@@ -4983,6 +4996,7 @@ function buildClaimBarSnippet(client) {
             <div class="claim-copy-stack">
               <strong class="claim-biz-highlight">${bizName}</strong>
               <span class="claim-sub-note">100% client ownership &bull; Ready to customise</span>
+              <span class="claim-sub-mobile">100% yours &bull; Ready to launch</span>
             </div>
           ` : `
             ${isFlashDeal
@@ -4991,6 +5005,7 @@ function buildClaimBarSnippet(client) {
             <div class="claim-copy-stack">
               <strong class="claim-biz-highlight">${bizName}</strong>
               <span class="claim-sub-note">${isFlashDeal ? '72-hr flash offer • $299 AUD flat, $0/mth' : 'Tailored with your brand, photos &amp; domain • $0/mth'}</span>
+              <span class="claim-sub-mobile">${isFlashDeal ? '72-hr offer • $0/mth forever' : 'Bespoke preview • $0/mth'}</span>
             </div>
             ${isFlashDeal ? '<span class="claim-cd-pill" id="claim-cd-display">--h : --m : --s</span>' : ''}
           `}
