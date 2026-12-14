@@ -3657,6 +3657,7 @@ function formatCustomerRecord(cust) {
     liveUrl: m.live_url || '',
     googlePlaceId: m.google_place_id || '',
     googleMapsUri: m.google_maps_uri || '',
+    suburb: m.suburb || '',
     googleRating: m.google_rating || '',
     googleReviewCount: m.google_review_count || '',
     googleLeadType: m.google_lead_type || '',
@@ -5894,15 +5895,210 @@ async function trackDemoView({ slug, request, env, client, stripeSecretKey, ctx 
   }
 }
 
-async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templateKey }) {
+function parseAustralianLocationContext(rawAddress = '', fallbackSuburb = '', fallbackLocation = '') {
+  const STATE_META = {
+    QLD: { full: 'Queensland', region: 'South East Queensland', licence: 'QBCC Licensed & $20M Insured', authority: 'QBCC', hubs: ['Brisbane', 'Sunshine Coast', 'Gold Coast'] },
+    NSW: { full: 'New South Wales', region: 'Greater Sydney & NSW', licence: 'NSW Fair Trading Licensed & $20M Insured', authority: 'NSW Fair Trading', hubs: ['Sydney', 'Northern Beaches', 'Western Sydney'] },
+    VIC: { full: 'Victoria', region: 'Greater Melbourne & VIC', licence: 'VBA Registered & $20M Insured', authority: 'VBA', hubs: ['Melbourne', 'Bayside', 'Mornington Peninsula'] },
+    WA:  { full: 'Western Australia', region: 'Greater Perth & WA', licence: 'WA Licensed & $20M Insured', authority: 'WA Building', hubs: ['Perth', 'Fremantle', 'Joondalup'] },
+    SA:  { full: 'South Australia', region: 'Greater Adelaide & SA', licence: 'SA Licensed & $20M Insured', authority: 'CBS South Australia', hubs: ['Adelaide', 'Adelaide Hills', 'Fleurieu'] },
+    TAS: { full: 'Tasmania', region: 'Tasmania', licence: 'Licensed & $20M Insured', authority: 'CBOS Tasmania', hubs: ['Hobart', 'Launceston', 'Tasmania'] },
+    ACT: { full: 'ACT', region: 'Canberra & ACT', licence: 'ACT Licensed & $20M Insured', authority: 'Access Canberra', hubs: ['Canberra', 'Belconnen', 'Woden'] },
+    NT:  { full: 'Northern Territory', region: 'Darwin & NT', licence: 'NT Licensed & $20M Insured', authority: 'NT Building', hubs: ['Darwin', 'Palmerston', 'Top End'] }
+  };
+
+  const candidates = [String(fallbackSuburb || ''), String(rawAddress || ''), String(fallbackLocation || '')].filter(Boolean);
+  let suburb = '';
+  let state = '';
+  let postcode = '';
+
+  for (const src of candidates) {
+    // Match "Suburb, QLD 4510" or "12 Smith St, Caboolture QLD 4510, Australia"
+    const m = src.match(/(?:^|,\s*)([A-Za-z][A-Za-z\s'-]{1,36}?)[,\s]+(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)(?:\s+(\d{4}))?\b/i);
+    if (m) {
+      let candSub = m[1].trim().replace(/^\d+[A-Za-z]?(?:\/\d+[A-Za-z]?)?\s+/, '');
+      // If street type was captured (e.g. "12 High St"), try taking last comma segment before state
+      if (/\b(?:st|street|rd|road|ave|avenue|dr|drive|ct|court|cl|close|pl|place|ln|lane|pde|parade|cres|crescent|hwy|highway|way|bvd|blvd)\b/i.test(candSub)) {
+        const parts = src.split(',').map((s) => s.trim()).filter(Boolean);
+        const stPart = parts.find((p) => /\b(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)\b/i.test(p));
+        if (stPart) {
+          const m2 = stPart.match(/^([A-Za-z][A-Za-z\s'-]{1,32}?)\s+(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)(?:\s+(\d{4}))?/i);
+          if (m2) candSub = m2[1].trim();
+        }
+      }
+      suburb = candSub.replace(/\b\w/g, (c) => c.toUpperCase());
+      state = m[2].toUpperCase();
+      postcode = m[3] || '';
+      break;
+    }
+  }
+
+  if (!state) {
+    const joined = candidates.join(' ');
+    const stOnly = joined.match(/\b(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)\b/i);
+    if (stOnly) state = stOnly[1].toUpperCase();
+  }
+  if (!state) state = 'QLD';
+  const meta = STATE_META[state] || STATE_META.QLD;
+  if (!suburb) suburb = meta.hubs[0];
+
+  const cleanSubUpper = suburb.toUpperCase();
+  const regionUpper = cleanSubUpper === meta.hubs[0].toUpperCase()
+    ? `${cleanSubUpper}, ${state}`
+    : `${cleanSubUpper} • ${state}`;
+
+  const eyebrowParts = [cleanSubUpper];
+  for (const h of meta.hubs) {
+    if (eyebrowParts.length >= 3) break;
+    if (h.toUpperCase() !== cleanSubUpper) eyebrowParts.push(h.toUpperCase());
+  }
+  const eyebrowText = eyebrowParts.join(' &bull; ');
+
+  return {
+    suburb,
+    state,
+    postcode,
+    stateFull: meta.full,
+    regionName: `${suburb}, ${state}`,
+    regionUpper,
+    eyebrowText,
+    licence: meta.licence,
+    authority: meta.authority,
+    hubs: meta.hubs
+  };
+}
+
+function compactOpeningHoursLines(hoursList = []) {
+  if (!Array.isArray(hoursList) || !hoursList.length) return [];
+  const parsed = hoursList
+    .map((line) => {
+      const m = String(line || '').match(/^([A-Za-z]+)\s*:\s*(.+)$/);
+      if (!m) return null;
+      return { day: m[1].trim(), hours: m[2].trim().replace(/\u202f|\u2009/g, ' ').replace(/–|—/g, '–') };
+    })
+    .filter(Boolean);
+  if (!parsed.length) return hoursList.slice(0, 4).map((s) => String(s).trim());
+
+  const groups = [];
+  for (const item of parsed) {
+    const prev = groups[groups.length - 1];
+    if (prev && prev.hours === item.hours) {
+      prev.endDay = item.day;
+    } else {
+      groups.push({ startDay: item.day, endDay: item.day, hours: item.hours });
+    }
+  }
+  return groups.slice(0, 4).map((g) =>
+    g.startDay === g.endDay ? `${g.startDay}: ${g.hours}` : `${g.startDay} &ndash; ${g.endDay}: ${g.hours}`
+  );
+}
+
+function parseTopReviewsList(rawReviews, fallbackReviewsStr = '') {
+  if (Array.isArray(rawReviews) && rawReviews.length) {
+    return rawReviews
+      .map((r) => ({
+        author: String((r && (r.author || r.authorAttribution?.displayName)) || 'Local Homeowner').trim(),
+        rating: Number((r && r.rating) || 5),
+        text: String((r && (r.text?.text || r.text)) || '').trim()
+      }))
+      .filter((r) => r.text.length >= 16)
+      .slice(0, 3);
+  }
+  if (fallbackReviewsStr && typeof fallbackReviewsStr === 'string') {
+    const items = [];
+    const parts = fallbackReviewsStr.split(/\s*\|\s*/);
+    for (const part of parts) {
+      const m = part.match(/^(?:\d+\.\s*)?([^(]+?)\s*\(\d★\)\s*:\s*"([\s\S]+?)"$/);
+      if (m && m[2].trim().length >= 16) {
+        items.push({ author: m[1].trim(), rating: 5, text: m[2].trim() });
+      }
+    }
+    return items.slice(0, 3);
+  }
+  return [];
+}
+
+function buildLandscapingCrestFaviconSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E1F16"/><stop offset="100%" stop-color="#19100B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7E3B5"/><stop offset="50%" stop-color="#D4AF6A"/><stop offset="100%" stop-color="#9E7632"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 58V28C8 14.75 18.75 4 32 4C45.25 4 56 14.75 56 28V58C56 59.66 54.66 61 53 61H11C9.34 61 8 59.66 8 58Z" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.2"/>
+  <path d="M13 55V28.5C13 18.01 21.51 9.5 32 9.5C42.49 9.5 51 18.01 51 28.5V55H13Z" stroke="url(#gold)" stroke-width="1.4" stroke-opacity="0.72"/>
+  <path d="M32 14.2L33.4 17.8L37 19.2L33.4 20.6L32 24.2L30.6 20.6L27 19.2L30.6 17.8L32 14.2Z" fill="url(#gold)"/>
+  <path d="M19 30.2H45M21 27.8H43M23 30.2V46.8M41 30.2V46.8" stroke="url(#gold)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M27.2 46.8C28.7 41.2 31.7 37.0 36.6 33.8" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="29.4" cy="40.6" rx="3.0" ry="1.35" transform="rotate(-36 29.4 40.6)" fill="url(#gold)"/>
+  <ellipse cx="33.8" cy="39.0" rx="3.0" ry="1.35" transform="rotate(24 33.8 39.0)" fill="url(#gold)"/>
+  <ellipse cx="33.0" cy="35.1" rx="2.7" ry="1.25" transform="rotate(-28 33.0 35.1)" fill="url(#gold)"/>
+  <path d="M19 47.2H45M16.4 51.2H47.6" stroke="url(#gold)" stroke-width="1.75" stroke-linecap="round"/>
+</svg>`;
+}
+
+async function fetchGooglePlaceDetailsForHydration(placeId, apiKey) {
+  if (!placeId || !apiKey) return null;
+  try {
+    const cleanId = String(placeId).replace(/^places\//, '');
+    const fieldMask = [
+      'displayName',
+      'formattedAddress',
+      'nationalPhoneNumber',
+      'internationalPhoneNumber',
+      'rating',
+      'userRatingCount',
+      'googleMapsUri',
+      'regularOpeningHours',
+      'reviews',
+      'editorialSummary'
+    ].join(',');
+    const res = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(cleanId)}`, {
+      headers: {
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask': fieldMask
+      }
+    });
+    if (!res.ok) return null;
+    const p = await res.json().catch(() => null);
+    if (!p) return null;
+    const topReviews = Array.isArray(p.reviews)
+      ? p.reviews
+          .filter((r) => (r.rating || 0) >= 4 && (r.text?.text || '').trim().length >= 16)
+          .slice(0, 3)
+          .map((r) => ({
+            author: r.authorAttribution?.displayName || 'Local Homeowner',
+            rating: r.rating || 5,
+            text: (r.text?.text || '').trim().slice(0, 260)
+          }))
+      : [];
+    return {
+      address: p.formattedAddress || '',
+      phone: p.nationalPhoneNumber || p.internationalPhoneNumber || '',
+      rating: typeof p.rating === 'number' ? p.rating : 0,
+      reviewCount: typeof p.userRatingCount === 'number' ? p.userRatingCount : 0,
+      googleMapsUri: p.googleMapsUri || '',
+      openingHoursList: Array.isArray(p.regularOpeningHours?.weekdayDescriptions) ? p.regularOpeningHours.weekdayDescriptions : [],
+      topReviews,
+      editorialSummary: (p.editorialSummary?.text || '').trim()
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templateKey, richLeadData = null, googlePlacesApiKey = '' }) {
   if (!env || !env.ASSETS || !env.WYNN_KV || !client) return null;
   const slug = slugifyName(client.demoSlug || client.businessName || client.name || '');
   if (!slug) return null;
 
   const tplKey = String(templateKey || client.demoPalette || '').trim();
   const searchCtx = `${slug} ${client.businessName || ''} ${client.name || ''} ${client.industry || ''}`;
-  const isLandscaping = tplKey === 'tradie-craft-landscaping' || /(landscap|garden|outdoor|paving|paver|pergola|deck|retaining|turf|lawn|poolscape|sandstone|courtyard|horticult)/i.test(searchCtx);
-  const isTradie = isLandscaping || tplKey.startsWith('tradie-') || /(water|plumb|drain|gas|elec|build|construct|tile|tiling|roof|carpenter|concret|tradie|hvac|paint|solar|fenc|tool|hardware|civil|commercial)/i.test(searchCtx);
+  const isLandscaping = tplKey === 'tradie-craft-landscaping' || /(landscap|garden|outdoor|paving|paver|pergola|deck|retaining|turf|lawn|poolscape|sandstone|courtyard|horticult|fenc)/i.test(searchCtx);
+  const isTradie = isLandscaping || tplKey.startsWith('tradie-') || /(water|plumb|drain|gas|elec|build|construct|tile|tiling|roof|carpenter|concret|tradie|hvac|paint|solar|tool|hardware|civil|commercial)/i.test(searchCtx);
 
   let assetPath = '/templates/tradie-master/4-craft-landscaping.html';
   if (tplKey.startsWith('nails-')) {
@@ -5936,32 +6132,228 @@ async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templa
     }
     if (!res || !res.ok) return null;
 
+    // Combine structured lead data passed directly from Admin Import + client metadata + live Google Places fallback
+    const extra = richLeadData || {};
+    let topReviews = parseTopReviewsList(extra.topReviews, client.customerReviews || extra.customerReviews || '');
+    let openingHoursList = Array.isArray(extra.openingHoursList) && extra.openingHoursList.length
+      ? extra.openingHoursList
+      : (client.openingHours ? String(client.openingHours).split(/\s*\|\s*/).filter(Boolean) : []);
+    let rawAddress = String(extra.businessAddress || extra.address || client.businessAddress || client.address || '').trim();
+    let rawSuburb = String(extra.suburb || client.suburb || '').trim();
+    let rawGoogleMapsUri = String(extra.googleMapsUri || client.googleMapsUri || '').trim();
+    let gRating = Number(extra.googleRating || client.googleRating || 0);
+    let gReviewCount = Number(extra.googleReviewCount || client.googleReviewCount || 0);
+    let placeId = String(extra.googlePlaceId || client.googlePlaceId || '').trim();
+
+    // Auto-enrich directly from Google Places Details API when placeId exists & reviews/hours weren't supplied
+    if (placeId && googlePlacesApiKey && (topReviews.length === 0 || openingHoursList.length === 0 || !rawAddress)) {
+      const fetched = await fetchGooglePlaceDetailsForHydration(placeId, googlePlacesApiKey);
+      if (fetched) {
+        if (!rawAddress && fetched.address) rawAddress = fetched.address;
+        if (!rawGoogleMapsUri && fetched.googleMapsUri) rawGoogleMapsUri = fetched.googleMapsUri;
+        if (!gRating && fetched.rating) gRating = fetched.rating;
+        if (!gReviewCount && fetched.reviewCount) gReviewCount = fetched.reviewCount;
+        if (topReviews.length === 0 && fetched.topReviews.length) topReviews = fetched.topReviews;
+        if (openingHoursList.length === 0 && fetched.openingHoursList.length) openingHoursList = fetched.openingHoursList;
+      }
+    }
+
+    const escHtml = (s) => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
     let html = await res.text();
-    const bizName = client.businessName || client.name || slug || 'Your Business';
-    const safeBiz = bizName.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const initial = (bizName.replace(/[^A-Za-z]/g, '').charAt(0) || 'A').toUpperCase();
-    const dPhone = client.displayPhone || client.phone || '1300 999 999';
-    const sPhone = (client.phone || client.displayPhone || '1300999999').replace(/[^0-9+]/g, '');
+    const bizName = String(client.businessName || client.name || slug || 'Your Business').trim();
+    const shortBiz = bizName
+      .replace(/\s*\b(?:Pty\.?\s*Ltd\.?|Ltd\.?|Limited|Inc\.?|Australia|Aust\.?)\b\.?/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim() || bizName;
+    const safeBiz = escHtml(bizName);
+    const safeShortBiz = escHtml(shortBiz);
+    const initial = (shortBiz.replace(/[^A-Za-z]/g, '').charAt(0) || 'A').toUpperCase();
+    const dPhone = String(client.displayPhone || client.phone || extra.phone || '1300 999 999').trim();
+    const sPhone = dPhone.replace(/[^0-9+]/g, '') || '1300999999';
+    const loc = parseAustralianLocationContext(rawAddress, rawSuburb, extra.scannedLocation || '');
+    const liveOrigin = `https://${slug}.wynnpages.com.au`;
+
+    const hydratedFields = ['businessName', 'phone', 'region'];
 
     if (assetPath.includes('tradie-master')) {
-      html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeBiz} | Architectural Landscaping &amp; Outdoor Living</title>`);
+      // 1. Sync JS strings & window.ATELIER_CONFIG BEFORE HTML-escaped brand replacements so "&" stays clean in JS/SMS
+      const jsShortBiz = shortBiz.replace(/[`$\\]/g, '');
+      html = html.replace(/Hi Alder & Stone/g, `Hi ${jsShortBiz}`);
+      html = html.replace(/(businessName:\s*)"[^"]*"/, `$1${JSON.stringify(bizName)}`);
+      html = html.replace(/(shortName:\s*)"[^"]*"/, `$1${JSON.stringify(shortBiz)}`);
+      html = html.replace(/(regionLabel:\s*)"[^"]*"/, `$1${JSON.stringify(loc.regionUpper)}`);
+      html = html.replace(/(displayPhone:\s*)"[^"]*"/, `$1${JSON.stringify(dPhone)}`);
+      html = html.replace(/(smsPhone:\s*)"[^"]*"/, `$1${JSON.stringify(sPhone)}`);
+      html = html.replace(/(licence:\s*)"[^"]*"/, `$1${JSON.stringify(loc.licence)}`);
+
+      // 2. SEO <title>, Meta Description, Canonical, OG & Twitter Tags + Visible Brand Names
+      html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeBiz} | Architectural Landscaping &amp; Outdoor Living — ${escHtml(loc.regionName)}</title>`);
+      html = html.replace(
+        /<meta name="description" content="[^"]*">/i,
+        `<meta name="description" content="${safeBiz} — Bespoke landscaping, paving, retaining walls, timber pergolas &amp; outdoor living across ${escHtml(loc.suburb)} &amp; ${escHtml(loc.stateFull)}. Call ${escHtml(dPhone)} for a complimentary site walk.">`
+      );
+      html = html.replace(/https:\/\/alderstone\.wynnpages\.com\.au\/?/gi, `${liveOrigin}/`);
+      html = html.replace(/Alder &amp; Stone Landscapes|Alder & Stone Landscapes/g, safeBiz);
+      html = html.replace(/Alder &amp; Stone|Alder & Stone/g, safeShortBiz);
+      html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS/g, safeShortBiz);
       html = html.replace(/<span class="brand-monogram">A<\/span>/g, `<span class="brand-monogram">${initial}</span>`);
-      html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS|Alder &amp; Stone Landscapes|Alder & Stone Landscapes|Alder &amp; Stone|Alder & Stone/g, safeBiz);
-      html = html.replace(/https:\/\/alderstone\.wynnpages\.com\.au\/?/gi, `https://${slug}.wynnpages.com.au/`);
-      html = html.replace(/1300 999 999|1800 123 456/g, dPhone);
+
+      // 3. Phone & SMS links everywhere
+      html = html.replace(/1300 999 999|1800 123 456/g, escHtml(dPhone));
       html = html.replace(/tel:1300999999|tel:1800123456/g, `tel:${sPhone}`);
       html = html.replace(/sms:1300999999|sms:1800123456/g, `sms:${sPhone}`);
-      // Tailor region label & Google rating when real Google Maps lead data is present
-      const rawAddr = String(client.businessAddress || client.address || '').trim();
-      const auMatch = rawAddr.match(/([A-Za-z\s]+),?\s+(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)\s*(\d{4})?/i);
-      if (auMatch) {
-        const cleanRegion = `${auMatch[1].trim().toUpperCase()}, ${auMatch[2].toUpperCase()}`;
-        html = html.replace(/SOUTH EAST QUEENSLAND/g, cleanRegion);
+
+      // 4. Location, Region, State & Licensing (Removes fake Alder & Stone #1508429 & adapts to ANY Australian state!)
+      html = html.replace(/SOUTH EAST QUEENSLAND/g, escHtml(loc.regionUpper));
+      html = html.replace(/South East Queensland/g, escHtml(loc.regionName));
+      html = html.replace(/BRISBANE &bull; NOOSA &bull; GOLD COAST/g, loc.eyebrowText);
+      html = html.replace(/across Brisbane, Noosa &amp; the Gold Coast/gi, `across ${escHtml(loc.suburb)} &amp; ${escHtml(loc.stateFull)}`);
+      html = html.replace(/Brisbane, Noosa &amp; the Gold Coast/gi, `${escHtml(loc.suburb)} &amp; ${escHtml(loc.stateFull)}`);
+      html = html.replace(/Trusted across Brisbane, <em>Noosa &amp; the Coast\.<\/em>/i, `Trusted across ${escHtml(loc.suburb)} &amp; <em>${escHtml(loc.stateFull)}.</em>`);
+      html = html.replace(/crafted across Queensland\./gi, `crafted across ${escHtml(loc.suburb)} &amp; ${escHtml(loc.stateFull)}.`);
+      html = html.replace(/ARCHITECTURAL LANDSCAPING &bull; SEQ/g, `LANDSCAPING &amp; OUTDOOR &bull; ${loc.state}`);
+      html = html.replace(/e\.g\. Ascot 4007, New Farm, Noosa Heads\.\.\./g, `e.g. ${escHtml(loc.suburb)}${loc.postcode ? ' ' + loc.postcode : ''} &amp; nearby suburbs...`);
+
+      // Remove fake #1508429 licence & adapt licensing wording accurately to client's state
+      html = html.replace(/QBCC Structural Landscape Licence #1508429/g, escHtml(loc.licence));
+      html = html.replace(/QBCC Structural Licence #1508429/g, escHtml(loc.licence));
+      html = html.replace(/QBCC Licence #1508429/g, escHtml(loc.licence));
+      html = html.replace(/active QBCC Structural Landscaping Licence \(#1508429\)/g, `full trade licensing &amp; compliance in ${escHtml(loc.stateFull)}`);
+      if (loc.state !== 'QLD') {
+        html = html.replace(/QBCC Structural Licence/g, escHtml(loc.licence.replace(' & $20M Insured', '')));
+        html = html.replace(/Fixed-Price QBCC Quote/g, 'Fixed-Price Trade Quote');
+        html = html.replace(/Concept 3D, QBCC Contract, Full Project Management/g, 'Concept Plan, Fixed Contract &amp; Full Project Management');
+        html = html.replace(/licensed QBCC execution/gi, 'licensed trade execution');
+        html = html.replace(/fixed-price QBCC contract/gi, 'itemised fixed-price contract');
+        html = html.replace(/fixed-price QBCC quote/gi, 'itemised fixed-price quote');
+        html = html.replace(/In-house trades &amp; QBCC contract/gi, 'In-house trades &amp; fixed contract');
+        html = html.replace(/HIA\/QBCC contract/gi, 'HIA / Master Landscapers contract');
+        html = html.replace(/RPEQ structural engineer/gi, 'certified structural engineer');
+        html = html.replace(/RPEQ engineering/gi, 'structural engineering');
+        html = html.replace(/QBCC-licensed/gi, 'fully licensed');
+        html = html.replace(/Queensland’s climate|Queensland's climate/gi, `${escHtml(loc.stateFull)}’s climate`);
+        html = html.replace(/Queensland turnkey/gi, `${escHtml(loc.stateFull)} turnkey`);
+        html = html.replace(/Queensland Pool Safety Standards/gi, `${escHtml(loc.stateFull)} Pool Safety Standards`);
       }
-      if (client.googleRating && Number(client.googleRating) >= 4) {
-        const rc = client.googleReviewCount ? `${client.googleReviewCount}+ Local Reviews` : 'Verified Google Reviews';
-        html = html.replace(/4\.9 Google Rating \(80\+ QLD Homes\)/g, `${Number(client.googleRating).toFixed(1)} Google Rating (${rc})`);
+
+      // 4. Real Google Rating & Review Count in Hero Trust Strip
+      if (gRating >= 4.0) {
+        const ratingStr = gRating.toFixed(1);
+        const countStr = gReviewCount > 0 ? `${gReviewCount} Google Reviews` : 'Verified Google Rating';
+        html = html.replace(/4\.9 Google Rating \(80\+ QLD Homes\)/g, `${ratingStr} Google Rating (${countStr})`);
+        hydratedFields.push(`rating:${ratingStr}(${gReviewCount})`);
+      } else {
+        html = html.replace(/4\.9 Google Rating \(80\+ QLD Homes\)/g, `5-Star Craftsmanship (${escHtml(loc.suburb)}, ${loc.state})`);
       }
+
+      // 5. Real Google Maps Reviews (Injects actual homeowner reviews from Google Maps when available!)
+      if (topReviews.length >= 1) {
+        const gridStyle = topReviews.length === 1
+          ? ' style="grid-template-columns: minmax(0, 620px); justify-content: center;"'
+          : (topReviews.length === 2 ? ' style="grid-template-columns: repeat(2, minmax(0, 1fr));"' : '');
+        const revealDirs = ['fan-left', '', 'fan-right'];
+        const reviewsHtml = topReviews.map((rv, idx) => {
+          const stars = '&#9733;'.repeat(Math.max(4, Math.min(5, Math.round(rv.rating || 5))));
+          const cleanQuote = escHtml(rv.text.replace(/^["“”]+|["“”]+$/g, '').trim());
+          const cleanAuthor = escHtml(rv.author || 'Local Homeowner');
+          const dirAttr = revealDirs[idx] ? `data-reveal="${revealDirs[idx]}"` : 'data-reveal';
+          return `          <article class="review-card" ${dirAttr} style="--delay: ${idx * 130}ms;">
+            <p class="review-quote">&ldquo;${cleanQuote}&rdquo;</p>
+            <div class="review-meta">
+              <div>
+                <strong>${cleanAuthor}</strong>
+                <span>Verified Google Review &bull; ${escHtml(loc.suburb)}, ${loc.state}</span>
+              </div>
+              <span class="gold-stars" aria-label="${rv.rating || 5} stars">${stars}</span>
+            </div>
+          </article>`;
+        }).join('\n\n');
+
+        html = html.replace(
+          /<div class="reviews-grid">[\s\S]*?<\/div>\s*<\/div>\s*<\/section>/,
+          `<div class="reviews-grid"${gridStyle}>\n${reviewsHtml}\n        </div>\n      </div>\n    </section>`
+        );
+        hydratedFields.push(`reviews:${topReviews.length}`);
+      } else {
+        // Adapt fallback testimonial suburbs to client's real suburb & state if no text reviews were returned
+        html = html.replace(/our Ascot street/g, `our ${escHtml(loc.suburb)} street`);
+        html = html.replace(/Ascot, QLD/g, `${escHtml(loc.suburb)}, ${loc.state}`);
+        html = html.replace(/Bulimba, QLD/g, `${escHtml(loc.hubs[0] || loc.suburb)}, ${loc.state}`);
+        html = html.replace(/Noosa Heads, QLD/g, `${escHtml(loc.hubs[1] || loc.suburb)}, ${loc.state}`);
+      }
+
+      // 6. Real Service Regions + Address + Opening Hours + Google Maps/Social Links in Footer
+      const regionLines = [
+        `<p>${escHtml(loc.suburb)}${loc.postcode ? ' ' + escHtml(loc.postcode) : ''} &amp; Immediate Surrounds</p>`,
+        `<p>Greater ${escHtml(loc.hubs[0])} Residential Corridors</p>`,
+        `<p>${escHtml(loc.hubs[1] || loc.stateFull)} &amp; Surrounding Suburbs</p>`,
+        rawAddress ? `<p style="font-size:12px;color:var(--ink-muted);margin-top:6px;">Base: ${escHtml(rawAddress.replace(/,\s*Australia$/i, ''))}</p>` : ''
+      ].filter(Boolean).join('\n          ');
+
+      html = html.replace(
+        /(<div class="footer-col">\s*<h4>Service Regions<\/h4>)[\s\S]*?(<\/div>)/,
+        `$1\n          ${regionLines}\n        $2`
+      );
+
+      const compactHours = compactOpeningHoursLines(openingHoursList);
+      const hoursHtml = compactHours.length
+        ? compactHours.map((h) => `<p>${h}</p>`).join('\n          ')
+        : `<p>Monday &ndash; Friday: 7:00 am &ndash; 5:00 pm</p>\n          <p>Saturday: By Appointment / Site Walks</p>`;
+      if (compactHours.length) hydratedFields.push(`hours:${compactHours.length}`);
+
+      const socialFooterLinks = [];
+      if (rawGoogleMapsUri) {
+        socialFooterLinks.push(`<a href="${escHtml(rawGoogleMapsUri)}" target="_blank" rel="noopener noreferrer" style="color:var(--terracotta);font-weight:600;">Google Business Profile &nearr;</a>`);
+        hydratedFields.push('googleMapsLink');
+      }
+      const fbUrl = String(extra.facebookUrl || client.facebookUrl || '').trim();
+      const igUrl = String(extra.instagramUrl || client.instagramUrl || '').trim();
+      if (fbUrl) socialFooterLinks.push(`<a href="${escHtml(fbUrl)}" target="_blank" rel="noopener noreferrer">Facebook Page &nearr;</a>`);
+      if (igUrl) socialFooterLinks.push(`<a href="${escHtml(igUrl)}" target="_blank" rel="noopener noreferrer">Instagram &nearr;</a>`);
+
+      html = html.replace(
+        /(<div class="footer-col">\s*<h4>Studio &amp; Site Desk<\/h4>)[\s\S]*?(<\/div>)/,
+        `$1\n          <a href="tel:${sPhone}">Telephone: ${escHtml(dPhone)}</a>\n          <a href="sms:${sPhone}">SMS Site Plans / Photos: ${escHtml(dPhone)}</a>\n          ${hoursHtml}${socialFooterLinks.length ? '\n          ' + socialFooterLinks.join('\n          ') : ''}\n        $2`
+      );
+
+      // 7. Update JSON-LD Structured Data cleanly with real Google Business details
+      const jsonLdObj = {
+        '@context': 'https://schema.org',
+        '@type': 'HomeAndConstructionBusiness',
+        name: bizName,
+        url: `${liveOrigin}/`,
+        image: 'https://wynnpages.com.au/assets/atelier/tradie-landscaping/og-alder-stone.jpg?v=20261214v2',
+        description: `Bespoke landscaping, paving, retaining walls, timber pergolas & outdoor living in ${loc.suburb}, ${loc.state}.`,
+        telephone: dPhone,
+        priceRange: '$$$',
+        currenciesAccepted: 'AUD',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: rawAddress ? rawAddress.replace(/,\s*Australia$/i, '') : `${loc.suburb}, ${loc.state}`,
+          addressLocality: loc.suburb,
+          addressRegion: loc.state,
+          ...(loc.postcode ? { postalCode: loc.postcode } : {}),
+          addressCountry: 'AU'
+        },
+        areaServed: [loc.suburb, ...loc.hubs.filter((h) => h.toLowerCase() !== loc.suburb.toLowerCase())],
+        ...(rawGoogleMapsUri ? { sameAs: [rawGoogleMapsUri, fbUrl, igUrl].filter(Boolean) } : {}),
+        ...(gRating >= 4.0 && gReviewCount > 0 ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: gRating.toFixed(1),
+            reviewCount: String(gReviewCount)
+          }
+        } : {})
+      };
+      html = html.replace(
+        /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
+        `<script type="application/ld+json">\n${JSON.stringify(jsonLdObj, null, 2)}\n  </script>`
+      );
     } else {
       const pal = ['01', '02', '03', '04', '05'].includes(tplKey.replace('nails-', '')) ? tplKey.replace('nails-', '') : '01';
       html = html.replace(/data-palette="0[1-5]"/, `data-palette="${pal}"`);
@@ -5972,21 +6364,42 @@ async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templa
     }
 
     const nowIso = new Date().toISOString();
-    await env.WYNN_KV.put(`site_asset:${slug}:/index.html`, html, {
-      metadata: { mimeType: 'text/html; charset=utf-8', size: html.length, updatedAt: nowIso }
-    });
-    await env.WYNN_KV.put(`site_meta:${slug}`, JSON.stringify({
+    const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${liveOrigin}/sitemap.xml\n`;
+    const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${liveOrigin}/</loc>\n    <lastmod>${nowIso.slice(0, 10)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`;
+
+    const kvWrites = [
+      env.WYNN_KV.put(`site_asset:${slug}:/index.html`, html, {
+        metadata: { mimeType: 'text/html; charset=utf-8', size: html.length, updatedAt: nowIso }
+      }),
+      env.WYNN_KV.put(`site_asset:${slug}:/robots.txt`, robotsTxt, {
+        metadata: { mimeType: 'text/plain; charset=utf-8', size: robotsTxt.length, updatedAt: nowIso }
+      }),
+      env.WYNN_KV.put(`site_asset:${slug}:/sitemap.xml`, sitemapXml, {
+        metadata: { mimeType: 'application/xml; charset=utf-8', size: sitemapXml.length, updatedAt: nowIso }
+      })
+    ];
+    if (assetPath.includes('4-craft-landscaping')) {
+      const favSvg = buildLandscapingCrestFaviconSvg();
+      kvWrites.push(env.WYNN_KV.put(`site_asset:${slug}:/favicon.svg`, favSvg, {
+        metadata: { mimeType: 'image/svg+xml', size: favSvg.length, updatedAt: nowIso }
+      }));
+    }
+    kvWrites.push(env.WYNN_KV.put(`site_meta:${slug}`, JSON.stringify({
       slug,
       customerId: client.id || '',
       businessName: bizName,
       industry: isLandscaping ? 'landscaping' : (client.industry || ''),
       template: assetPath.includes('4-craft-landscaping') ? 'tradie-craft-landscaping' : (tplKey || 'tradie-craft-landscaping'),
       palette: tplKey || (isLandscaping ? 'tradie-craft-landscaping' : (isTradie ? 'tradie-emergency' : '01')),
+      hydratedFields,
       uploadedAt: nowIso,
-      filesCount: 1,
-      filesList: ['/index.html']
-    }));
-    return html;
+      filesCount: assetPath.includes('4-craft-landscaping') ? 4 : 3,
+      filesList: assetPath.includes('4-craft-landscaping')
+        ? ['/index.html', '/favicon.svg', '/robots.txt', '/sitemap.xml']
+        : ['/index.html', '/robots.txt', '/sitemap.xml']
+    })));
+    await Promise.all(kvWrites);
+    return { html, hydratedFields, slug, demoUrl: liveOrigin };
   } catch (_) {
     return null;
   }
@@ -6032,12 +6445,14 @@ async function serveClientSpecialSeoOrAsset({ slug, client, reqPath, url, reques
       resolvedClient = await findCustomerBySlugOrId(slug, stripeSecretKey);
     }
     if (!rawHtml && reqPath === '/index.html' && resolvedClient && !isLiveDomain) {
-      rawHtml = await hydrateAndStoreTemplateOnServer({
+      const hydrated = await hydrateAndStoreTemplateOnServer({
         env,
         requestUrl: url.toString(),
         client: resolvedClient,
-        templateKey: resolvedClient.demoPalette
+        templateKey: resolvedClient.demoPalette,
+        googlePlacesApiKey: (env && env.GOOGLE_PLACES_API_KEY) || ''
       });
+      if (hydrated && hydrated.html) rawHtml = hydrated.html;
     }
     if (rawHtml) {
       const STUDIO_SHOWCASE_SLUGS = new Set(['alderstone']);
@@ -7340,14 +7755,15 @@ export default {
           if (client.stage === 'launched' && !forceBar) {
             html = buildCleanLiveHtml(client, url.origin);
           } else {
-            const autoHtml = await hydrateAndStoreTemplateOnServer({
+            const autoHydrated = await hydrateAndStoreTemplateOnServer({
               env,
               requestUrl: url.toString(),
               client,
-              templateKey: client.demoPalette
+              templateKey: client.demoPalette,
+              googlePlacesApiKey: (env && env.GOOGLE_PLACES_API_KEY) || ''
             });
-            if (autoHtml) {
-              const seoHtml = ensureClientHtmlSeoTags(autoHtml, client, url, isPathDemo, targetSlug);
+            if (autoHydrated && autoHydrated.html) {
+              const seoHtml = ensureClientHtmlSeoTags(autoHydrated.html, client, url, isPathDemo, targetSlug);
               html = injectClaimBarIntoHtml(seoHtml, client);
             } else {
               html = buildBrandedPreviewHtml(client, { bypass: Boolean(bypass) });
@@ -13123,6 +13539,8 @@ export default {
           if (body.flowType !== undefined) uParams.append('metadata[flow_type]', body.flowType);
           if (body.paymentStatus !== undefined) uParams.append('metadata[payment_status]', body.paymentStatus);
           if (body.googlePlaceId !== undefined) uParams.append('metadata[google_place_id]', String(body.googlePlaceId).slice(0, 100));
+          if (body.googleMapsUri !== undefined) uParams.append('metadata[google_maps_uri]', String(body.googleMapsUri).slice(0, 350));
+          if (body.suburb !== undefined) uParams.append('metadata[suburb]', String(body.suburb).slice(0, 120));
           if (body.googleRating !== undefined) uParams.append('metadata[google_rating]', String(body.googleRating).slice(0, 20));
           if (body.googleReviewCount !== undefined) uParams.append('metadata[google_review_count]', String(body.googleReviewCount).slice(0, 20));
           if (body.googleLeadType !== undefined) uParams.append('metadata[google_lead_type]', String(body.googleLeadType).slice(0, 50));
@@ -13156,6 +13574,9 @@ export default {
           }
           if (body.demoPalette !== undefined && body.demoPalette !== 'manual') {
             uParams.append('metadata[demo_palette]', String(body.demoPalette).slice(0, 50));
+            uParams.append('metadata[demo_source_type]', 'kv');
+            uParams.append('metadata[demo_files_count]', '4');
+            uParams.append('metadata[demo_uploaded_at]', new Date().toISOString());
           }
           if (!customerId) {
             uParams.append('metadata[demo_view_count]', '0');
@@ -13200,15 +13621,34 @@ export default {
           let updatedCust = await saveRes.json();
           let formatted = formatCustomerRecord(updatedCust);
 
+          let hydrationResult = null;
           if (body.demoPalette && body.demoPalette !== 'manual') {
-            await hydrateAndStoreTemplateOnServer({
+            hydrationResult = await hydrateAndStoreTemplateOnServer({
               env,
               requestUrl: url.toString(),
               client: formatted,
-              templateKey: body.demoPalette
-            }).catch(() => {});
+              templateKey: body.demoPalette,
+              richLeadData: {
+                topReviews: body.topReviews || null,
+                openingHoursList: body.openingHoursList || null,
+                customerReviews: body.customerReviews || '',
+                suburb: body.suburb || '',
+                googleMapsUri: body.googleMapsUri || '',
+                googlePlaceId: body.googlePlaceId || '',
+                googleRating: body.googleRating || '',
+                googleReviewCount: body.googleReviewCount || '',
+                businessAddress: body.businessAddress || '',
+                phone: body.displayPhone || body.phone || '',
+                facebookUrl: resolvedFbUrl || '',
+                instagramUrl: resolvedIgUrl || '',
+                scannedLocation: body.scannedLocation || ''
+              },
+              googlePlacesApiKey: effectiveCfg.googlePlacesApiKey || (env && env.GOOGLE_PLACES_API_KEY) || ''
+            }).catch(() => null);
             formatted.demoSourceType = 'kv';
             formatted.demoPalette = body.demoPalette;
+            formatted.demoFilesCount = 4;
+            formatted.demoUploadedAt = new Date().toISOString();
           }
 
           if (ctx && typeof ctx.waitUntil === 'function') {
@@ -13330,7 +13770,125 @@ export default {
             ok: true,
             client: formatted,
             notifyRes,
-            liveDomainBindResult
+            liveDomainBindResult,
+            hydrationResult: hydrationResult ? {
+              slug: hydrationResult.slug,
+              demoUrl: hydrationResult.demoUrl,
+              hydratedFields: hydrationResult.hydratedFields
+            } : null
+          }), { status: 200, headers: corsHeaders });
+        }
+
+        // Action: 1-Click Re-Hydrate Live Demo Directly From Google Places + Latest Template
+        if (action === 'rehydrate_from_google' && customerId) {
+          const getRes = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(customerId)}`, {
+            headers: { 'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}` }
+          });
+          if (!getRes.ok) {
+            return new Response(JSON.stringify({ error: 'Không tìm thấy khách hàng!' }), { status: 404, headers: corsHeaders });
+          }
+          const cObj = await getRes.json();
+          let c = formatCustomerRecord(cObj);
+          const googleApiKey = effectiveCfg.googlePlacesApiKey || (env && env.GOOGLE_PLACES_API_KEY) || '';
+          let fetchedGoogle = null;
+          let matchedPlaceId = c.googlePlaceId || '';
+
+          // If client has no placeId yet, look up via Google Places Text Search using businessName + address
+          if (!matchedPlaceId && googleApiKey && (c.businessName || c.name)) {
+            try {
+              const qStr = `${c.businessName || c.name} ${c.businessAddress || 'Australia'}`.trim();
+              const searchRes = await fetch('https://places.googleapis.com/v1/places:searchText', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'X-Goog-Api-Key': googleApiKey,
+                  'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress'
+                },
+                body: JSON.stringify({ textQuery: qStr, languageCode: 'en', regionCode: 'AU', pageSize: 1 })
+              });
+              if (searchRes.ok) {
+                const sData = await searchRes.json().catch(() => null);
+                if (sData && Array.isArray(sData.places) && sData.places[0] && sData.places[0].id) {
+                  matchedPlaceId = sData.places[0].id;
+                }
+              }
+            } catch (_) {}
+          }
+
+          if (matchedPlaceId && googleApiKey) {
+            fetchedGoogle = await fetchGooglePlaceDetailsForHydration(matchedPlaceId, googleApiKey);
+          }
+
+          // Persist freshly fetched Google details back to Stripe + D1 so CRM stays up to date too
+          const syncParams = new URLSearchParams();
+          const tplToUse = body.templateKey || c.demoPalette || 'tradie-craft-landscaping';
+          syncParams.append('metadata[demo_palette]', tplToUse);
+          syncParams.append('metadata[demo_source_type]', 'kv');
+          syncParams.append('metadata[demo_files_count]', '4');
+          syncParams.append('metadata[demo_uploaded_at]', new Date().toISOString());
+          if (matchedPlaceId) syncParams.append('metadata[google_place_id]', matchedPlaceId.slice(0, 100));
+          if (fetchedGoogle) {
+            if (fetchedGoogle.address && !c.businessAddress) syncParams.append('metadata[business_address]', fetchedGoogle.address.slice(0, 280));
+            if (fetchedGoogle.googleMapsUri) syncParams.append('metadata[google_maps_uri]', fetchedGoogle.googleMapsUri.slice(0, 350));
+            if (fetchedGoogle.rating) syncParams.append('metadata[google_rating]', String(fetchedGoogle.rating));
+            if (fetchedGoogle.reviewCount) syncParams.append('metadata[google_review_count]', String(fetchedGoogle.reviewCount));
+            if (fetchedGoogle.openingHoursList && fetchedGoogle.openingHoursList.length) {
+              syncParams.append('metadata[opening_hours]', fetchedGoogle.openingHoursList.join(' | ').slice(0, 480));
+            }
+            if (fetchedGoogle.topReviews && fetchedGoogle.topReviews.length) {
+              syncParams.append('metadata[customer_reviews]', fetchedGoogle.topReviews.map((r) => `${r.author} (${r.rating}★): ${r.text}`).join(' || ').slice(0, 480));
+            }
+          }
+          const patchSync = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(customerId)}`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}`,
+              'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: syncParams.toString()
+          });
+          if (patchSync.ok) {
+            c = formatCustomerRecord(await patchSync.json());
+          }
+
+          const hydrated = await hydrateAndStoreTemplateOnServer({
+            env,
+            requestUrl: url.toString(),
+            client: c,
+            templateKey: tplToUse,
+            richLeadData: fetchedGoogle ? {
+              topReviews: fetchedGoogle.topReviews,
+              openingHoursList: fetchedGoogle.openingHoursList,
+              businessAddress: fetchedGoogle.address || c.businessAddress,
+              googleMapsUri: fetchedGoogle.googleMapsUri || c.googleMapsUri,
+              googlePlaceId: matchedPlaceId,
+              googleRating: fetchedGoogle.rating || c.googleRating,
+              googleReviewCount: fetchedGoogle.reviewCount || c.googleReviewCount,
+              phone: c.displayPhone || c.phone || fetchedGoogle.phone
+            } : null,
+            googlePlacesApiKey: googleApiKey
+          });
+          if (!hydrated || !hydrated.html) {
+            return new Response(JSON.stringify({ error: 'Không thể hydrate template cho khách hàng này.' }), { status: 500, headers: corsHeaders });
+          }
+
+          if (ctx && typeof ctx.waitUntil === 'function') {
+            ctx.waitUntil(ensureCloudflareSubdomain(c.demoSlug, env, effectiveCfg.cfApiToken));
+          } else {
+            await ensureCloudflareSubdomain(c.demoSlug, env, effectiveCfg.cfApiToken);
+          }
+          await upsertD1Client(env, c);
+          runInBg(ctx, syncClientsKvSnapshot(env));
+
+          return new Response(JSON.stringify({
+            ok: true,
+            client: c,
+            fetchedFromGoogle: Boolean(fetchedGoogle),
+            hydrationResult: {
+              slug: hydrated.slug,
+              demoUrl: hydrated.demoUrl,
+              hydratedFields: hydrated.hydratedFields
+            }
           }), { status: 200, headers: corsHeaders });
         }
 

@@ -3740,6 +3740,16 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                       >
                         <span>✏️ Sửa</span>
                       </button>
+                      <button
+                        type="button"
+                        data-cid="${c.id}"
+                        data-slug="${escapeHtml(c.demoSlug || '')}"
+                        data-name="${escapeHtml(titleName)}"
+                        class="btn-rehydrate-google px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300/80 text-amber-900 text-xs font-bold transition-colors inline-flex items-center gap-1 cursor-pointer shadow-2xs"
+                        title="Tự động kéo thông tin mới nhất từ Google Maps (tên, SĐT, địa chỉ, rating, reviews thật, giờ mở cửa) và cập nhật thẳng lên Web Demo live — không cần mở Antigravity!"
+                      >
+                        <span>🔄 Sync Google → Web</span>
+                      </button>
                     </div>
 
                     ${!hasValidDemo ? `
@@ -3750,14 +3760,14 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                         data-name="${escapeHtml(titleName)}"
                         class="btn-open-upload-modal px-3 py-1.5 rounded-xl bg-[#96432b] hover:bg-[#7d3520] text-white text-xs font-bold transition-colors inline-flex items-center gap-1 shadow-2xs cursor-pointer"
                       >
-                        <span>🎨 Dựng Khung Nails / Tải Code</span>
+                        <span>🎨 Dựng Mẫu / Tải Code</span>
                       </button>
                     ` : ''}
                   </div>
 
                   <details class="group pt-0.5">
                     <summary class="cursor-pointer list-none inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-100/90 hover:bg-stone-200/80 border border-stone-200/80 text-[11px] font-bold text-stone-700 select-none transition-colors">
-                      <span>⚙️ Công cụ Code &amp; Đổi Màu ▾</span>
+                      <span>⚙️ Công cụ Code &amp; Mẫu Web ▾</span>
                     </summary>
                     <div class="mt-2.5 pt-2.5 border-t border-[#f0eade] space-y-2.5">
                       <div class="flex items-center gap-1.5 flex-wrap">
@@ -3767,9 +3777,9 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                           data-slug="${escapeHtml(c.demoSlug || '')}"
                           data-name="${escapeHtml(titleName)}"
                           class="btn-open-upload-modal px-3 py-1.5 rounded-xl ${c.demoSourceType === 'kv' ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-[#96432b] hover:bg-[#7d3520]'} text-white text-xs font-bold transition-colors inline-flex items-center gap-1 shadow-2xs cursor-pointer"
-                          title="Dựng khung Nails Atelier 1-Click hoặc tải gói source code HTML/ZIP"
+                          title="Chọn mẫu website hoặc tải gói source code HTML/ZIP"
                         >
-                          <span>🎨 ${c.demoSourceType === 'kv' ? `Đổi Khung / Cập Nhật Code (${c.demoFilesCount || 1}f)` : 'Dựng Khung Nails / Tải Code'}</span>
+                          <span>🎨 ${c.demoSourceType === 'kv' ? `Đổi Mẫu / Cập Nhật Code (${c.demoFilesCount || 1}f)` : 'Dựng Mẫu / Tải Code'}</span>
                         </button>
                         <button
                           type="button"
@@ -4371,6 +4381,40 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
             const stepKey = btn.getAttribute('data-step') || (client && client.fbDueStep) || 'day1';
             if (client) {
               openFacebookPitchModal(client, fb, demo, stepKey);
+            }
+          });
+        });
+
+        // 1-Click Re-Sync Google Maps -> Live Demo Website (No Antigravity needed!)
+        document.querySelectorAll('.btn-rehydrate-google').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const cid = btn.getAttribute('data-cid');
+            const biz = btn.getAttribute('data-name') || 'khách hàng';
+            if (!cid) return;
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="wynn-spin"></span><span>Đang đồng bộ Google...</span>';
+            try {
+              const res = await runAdminAction(
+                { action: 'rehydrate_from_google', customerId: cid },
+                { busyText: `Đang lấy dữ liệu Google Maps & dựng lại Web cho "${biz}"...`, skipReload: true }
+              );
+              if (res && res.ok) {
+                if (res.client) upsertClientInCache(res.client);
+                const fields = (res.hydrationResult && Array.isArray(res.hydrationResult.hydratedFields))
+                  ? res.hydrationResult.hydratedFields.join(', ')
+                  : 'tên, SĐT, khu vực';
+                const liveUrl = (res.hydrationResult && res.hydrationResult.demoUrl) || (res.client && res.client.demoUrl) || '';
+                showToast(`✅ Đã đồng bộ Google → Web Live (${liveUrl.replace(/^https?:\/\//, '')}) [${fields}]!`);
+                loadClients().catch(() => {});
+              } else {
+                throw new Error((res && res.error) || 'Không thể đồng bộ Google.');
+              }
+            } catch (err) {
+              showToast(`Lỗi Sync Google: ${err.message}`, true);
+            } finally {
+              btn.disabled = false;
+              btn.innerHTML = origHtml;
             }
           });
         });
@@ -5372,6 +5416,20 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
         });
       }
 
+      function findImportedClientForLead(lead) {
+        if (!lead) return null;
+        const leadPhoneClean = normalizePhone(lead.phone);
+        const leadNameClean = (lead.name || '').trim().toLowerCase();
+        return clientsCache.find((c) => {
+          const cPhoneClean = normalizePhone(c.phone || c.displayPhone);
+          const cNameClean = (c.businessName || c.name || '').trim().toLowerCase();
+          if (lead.placeId && c.googlePlaceId && lead.placeId === c.googlePlaceId) return true;
+          if (leadPhoneClean && cPhoneClean && leadPhoneClean === cPhoneClean) return true;
+          if (leadNameClean && cNameClean && (leadNameClean === cNameClean || (leadNameClean.length > 5 && cNameClean.includes(leadNameClean)))) return true;
+          return false;
+        }) || null;
+      }
+
       function normalizePhone(p) {
         if (!p) return '';
         return String(p).replace(/[^0-9]/g, '').slice(-9);
@@ -5546,6 +5604,8 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
 
         filtered.forEach((lead, idx) => {
           const alreadyImported = isLeadAlreadyInSystem(lead);
+          const matchedImportedClient = alreadyImported ? findImportedClientForLead(lead) : null;
+          const importedDemoUrl = (matchedImportedClient && (matchedImportedClient.demoUrl || (matchedImportedClient.demoSlug ? `https://${matchedImportedClient.demoSlug}.wynnpages.com.au` : ''))) || lead.demoUrl || '';
           const leadIdAttr = escapeHtml(lead.placeId || lead.id);
           let badgeClass = 'bg-stone-100 text-stone-600 border-stone-200';
           let badgeText = '⚪ Đã có Web riêng';
@@ -5584,24 +5644,31 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
 
           const actionButtonsHtml = (isMobile) => `
             ${alreadyImported ? `
-              <button type="button" onclick="switchMainTab('outbound')" class="px-2.5 py-2 sm:py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition-all inline-flex items-center justify-center gap-1 shadow-2xs cursor-pointer ${isMobile ? 'flex-1' : ''}" title="Tiệm đã được Import vào Tab 1 — Bấm để chuyển sang Tab 1 xem">
-                <span>✅ Đã Import</span>
-                <span class="text-[10px]">↗</span>
-              </button>
+              ${importedDemoUrl ? `
+                <a href="${escapeHtml(importedDemoUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 sm:py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all inline-flex items-center justify-center gap-1 shadow-2xs ${isMobile ? 'flex-1' : ''}" title="Mở Website Demo đã tự gắn thông tin Google Maps">
+                  <span>🌐 Xem Demo</span>
+                  <span class="text-[10px]">↗</span>
+                </a>
+              ` : `
+                <button type="button" onclick="switchMainTab('outbound')" class="px-2.5 py-2 sm:py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition-all inline-flex items-center justify-center gap-1 shadow-2xs cursor-pointer ${isMobile ? 'flex-1' : ''}" title="Đơn vị đã được Import vào Tab 1 — Bấm để chuyển sang Tab 1 xem">
+                  <span>✅ Đã Import</span>
+                  <span class="text-[10px]">↗</span>
+                </button>
+              `}
               <button
                 type="button"
                 data-lead-id="${leadIdAttr}"
                 class="btn-import-lead px-2.5 py-2 sm:py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 hover:text-stone-900 border border-stone-300 text-xs font-bold transition-all shadow-2xs inline-flex items-center justify-center gap-1 cursor-pointer ${isMobile ? 'flex-1' : ''}"
-                title="Bấm để Import Lại tiệm này vào Tab 1 hoặc làm lại Demo mới"
+                title="Cập nhật lại dữ liệu Google Maps mới nhất lên Web Demo"
               >
-                <span>🔄 Import Lại</span>
+                <span>🔄 Sync Lại</span>
               </button>
             ` : `
               <button
                 type="button"
                 data-lead-id="${leadIdAttr}"
                 class="btn-import-lead px-3.5 py-2 sm:py-1.5 rounded-xl bg-[#96432b] hover:bg-[#7d3520] active:scale-95 text-white text-xs font-black transition-all shadow-xs inline-flex items-center justify-center gap-1.5 cursor-pointer ${isMobile ? 'flex-1' : ''}"
-                title="1-Click Tạo Hồ Sơ Khách Hàng và Dựng Sẵn Demo trong Tab 1"
+                title="1-Click Tự lấy toàn bộ thông tin Google Maps & dựng thẳng Web Demo Live (không cần mở Antigravity)"
               >
                 <span>⚡ Import &amp; Làm Demo</span>
               </button>
@@ -5610,7 +5677,7 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
               type="button"
               data-del-id="${leadIdAttr}"
               class="btn-delete-lead px-2.5 py-2 sm:p-1.5 rounded-xl sm:rounded-lg bg-stone-100 sm:bg-transparent hover:bg-red-50 text-stone-400 hover:text-red-700 transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center"
-              title="Xoá tiệm này khỏi kho dữ liệu"
+              title="Xoá đơn vị này khỏi kho dữ liệu"
             >
               🗑️
             </button>
@@ -5813,17 +5880,21 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
 
               const industryName = INDUSTRY_CONFIG[lead.industry]?.label || '🌿 Landscaping & Outdoor Living';
               const autoDemoPalette = INDUSTRY_CONFIG[lead.industry]?.defaultTpl || 'tradie-craft-landscaping';
+              const existingClient = findImportedClientForLead(lead);
 
-              // 1. Save client to Outbound CRM & auto-build Craft Landscaping live demo in 1 click!
+              // 1. Save client to Outbound CRM & auto-build 100% Google-hydrated live demo in 1 click!
               const res = await runAdminAction(
                 {
                   action: 'save_client',
+                  ...(existingClient && existingClient.id ? { customerId: existingClient.id } : {}),
                   name: lead.name,
                   businessName: lead.name,
                   phone: lead.phone,
                   displayPhone: lead.phone,
                   email: lead.email || '',
-                  businessAddress: lead.address,
+                  businessAddress: lead.address || '',
+                  suburb: lead.suburb || '',
+                  scannedLocation: lead.scannedLocation || '',
                   industry: industryName,
                   demoPalette: autoDemoPalette,
                   socialLinks: lead.bookingOrSocialLink || lead.website || '',
@@ -5833,37 +5904,47 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                   parkingInfo: lead.parkingInfo || '',
                   editorialSummary: lead.editorialSummary || '',
                   flowType: 'outbound',
-                  paymentStatus: 'unpaid',
-                  stage: 'outbound_pending',
-                  dealStatus: 'standard',
+                  paymentStatus: existingClient ? (existingClient.paymentStatus || 'unpaid') : 'unpaid',
+                  stage: existingClient ? (existingClient.stage || 'outbound_pending') : 'outbound_pending',
+                  dealStatus: existingClient ? (existingClient.dealStatus || 'standard') : 'standard',
                   googlePlaceId: lead.placeId || '',
+                  googleMapsUri: lead.googleMapsUri || '',
                   googleRating: lead.rating ? String(lead.rating) : '',
                   googleReviewCount: lead.userRatingCount ? String(lead.userRatingCount) : '',
                   googleLeadType: lead.statusBadge || '',
                   googleWebsiteUri: lead.website || '',
                   openingHours: hoursSummary,
-                  customerReviews: reviewsSummary
+                  openingHoursList: Array.isArray(lead.openingHours) ? lead.openingHours : [],
+                  customerReviews: reviewsSummary,
+                  topReviews: Array.isArray(lead.topReviews) ? lead.topReviews : []
                 },
-                { busyText: `Đang tạo hồ sơ & dựng Web Landscaping cho "${lead.name}"...`, skipReload: true }
+                { busyText: `Đang lấy dữ liệu Google & dựng Web Live cho "${lead.name}"...`, skipReload: true }
               );
 
               if (res && res.client) {
                 upsertClientInCache(res.client);
                 loadClients('Đang đồng bộ danh sách...').catch(() => { });
 
+                const liveDemoUrl = (res.hydrationResult && res.hydrationResult.demoUrl)
+                  || res.client.demoUrl
+                  || (res.client.demoSlug ? `https://${res.client.demoSlug}.wynnpages.com.au` : '');
+                const hydratedSummary = (res.hydrationResult && Array.isArray(res.hydrationResult.hydratedFields) && res.hydrationResult.hydratedFields.length)
+                  ? res.hydrationResult.hydratedFields.join(', ')
+                  : 'tên, SĐT, khu vực';
+
                 // 2. Mark imported in Lead Hunter Storage
                 lead.imported = true;
                 lead.importedAt = new Date().toISOString();
+                if (liveDemoUrl) lead.demoUrl = liveDemoUrl;
                 fetch('/api/admin/lead-hunter', {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
                   body: JSON.stringify({ action: 'mark_imported', placeId: lead.placeId || lead.id, adminKey })
                 }).catch(() => { });
 
-                btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold cursor-not-allowed inline-flex items-center gap-1';
-                btn.innerHTML = '<span>✅ Đã Import</span>';
                 updateLeadHunterCounters(allStoredLeads);
-                showToast(`🎉 Đã import & dựng sẵn Web Landscaping cho "${lead.name}" tại Tab 1 Outbound!`);
+                renderLeadHunterCRM();
+                showToast(`🎉 Web Demo Live sẵn sàng (${liveDemoUrl.replace(/^https?:\/\//, '')}) — Đã tự điền từ Google: ${hydratedSummary}!`);
               } else {
                 throw new Error((res && res.error) || 'Không thể tạo khách hàng.');
               }
