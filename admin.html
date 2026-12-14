@@ -489,29 +489,29 @@
               <!-- Industry Selector -->
               <div class="lg:col-span-3">
                 <label class="text-[11px] font-bold text-stone-700 block mb-1">
-                  1. Chọn Ngành Nghề
+                  1. Phân Khúc Landscaping
                 </label>
                 <select id="lh-industry-select"
                   class="atelier-input w-full rounded-xl px-3 py-2.5 text-xs font-bold text-stone-800">
-                  <option value="nails" selected>💅 Nails &amp; Beauty Atelier</option>
-                  <option value="hair">💇 Hair Salon &amp; Barber Shop</option>
-                  <option value="lash_brow">👁️ Lash, Brow &amp; Cosmetic</option>
-                  <option value="spa">💆 Day Spa &amp; Massage Therapy</option>
-                  <option value="dining">☕ Cafe, Dining &amp; Bistro</option>
-                  <option value="other">✨ Tuỳ chỉnh ngành khác...</option>
+                  <option value="landscaping" selected>🌿 Landscaping &amp; Outdoor Living</option>
+                  <option value="paving_stone">🪨 Paving, Sandstone &amp; Retaining</option>
+                  <option value="pergola_deck">🪵 Pergolas, Gazebos &amp; Decking</option>
+                  <option value="pool_landscape">💧 Pool Landscaping &amp; Courtyards</option>
+                  <option value="garden_design">🌳 Garden Design &amp; Construction</option>
+                  <option value="other_tradie">🏗️ Outdoor Construction Khác</option>
                 </select>
               </div>
 
               <!-- Keyword -->
               <div class="lg:col-span-3">
                 <label class="text-[11px] font-bold text-stone-700 block mb-1">
-                  2. Từ khoá tìm kiếm
+                  2. Từ khoá tìm kiếm (AU)
                 </label>
                 <div class="relative">
-                  <input type="text" id="lh-keyword" value="Nail Salon" placeholder="VD: Nail Salon, Hair Salon..."
+                  <input type="text" id="lh-keyword" value="Landscaper" placeholder="VD: Landscaper, Retaining Walls, Pergola Builder..."
                     class="atelier-input w-full rounded-xl pl-9 pr-3 py-2.5 text-xs font-semibold">
                   <span id="lh-keyword-icon"
-                    class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-stone-400">💅</span>
+                    class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-stone-400">🌿</span>
                 </div>
               </div>
 
@@ -522,7 +522,7 @@
                 </label>
                 <div class="relative">
                   <input type="text" id="lh-location" value="Brisbane QLD"
-                    placeholder="VD: Brisbane QLD, Ipswich QLD..."
+                    placeholder="VD: Brisbane QLD, Gold Coast QLD, Noosa QLD..."
                     class="atelier-input w-full rounded-xl pl-9 pr-3 py-2.5 text-xs font-semibold">
                   <span
                     class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-stone-400">📍</span>
@@ -547,9 +547,22 @@
                 <button type="button" id="btn-scan-leads"
                   class="w-full px-4 py-2.5 rounded-xl bg-[#96432b] hover:bg-[#7d3520] text-white font-extrabold text-xs transition-all shadow-md inline-flex items-center justify-center gap-1.5 cursor-pointer">
                   <span id="scan-leads-icon">🚀</span>
-                  <span id="scan-leads-label">Quét &amp; Cộng Dồn</span>
+                  <span id="scan-leads-label">Quét &amp; Lọc Chuẩn</span>
                 </button>
               </div>
+            </div>
+
+            <!-- Strict Qualification Filters (Phone Required + No Custom Website) -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-0.5 text-[11.5px]">
+              <label class="inline-flex items-center gap-2 font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl cursor-pointer select-none">
+                <input type="checkbox" id="lh-require-phone" checked class="w-3.5 h-3.5 accent-emerald-700 rounded cursor-pointer" />
+                <span>📱 Bắt buộc có SĐT Úc (ưu tiên di động 04xx nhận SMS)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 font-bold text-red-900 bg-red-50 border border-red-200 px-3 py-1.5 rounded-xl cursor-pointer select-none">
+                <input type="checkbox" id="lh-no-custom-web" checked class="w-3.5 h-3.5 accent-[#96432b] rounded cursor-pointer" />
+                <span>🔥 Chỉ lấy đơn vị CHƯA có Website riêng (hoặc chỉ dùng FB / HiPages)</span>
+              </label>
+              <span class="text-[11px] text-stone-400">Tự động quét sâu 3 trang (~60 đơn vị/lượt) &amp; loại bỏ cửa hàng vật tư/Bunnings.</span>
             </div>
 
             <!-- Quick Suburb Shortcuts -->
@@ -582,55 +595,55 @@
             </div>
           </div>
 
-          <!-- INDUSTRY TABS (PHÂN TÁCH CÁC NGÀNH NGHỀ) -->
+          <!-- INDUSTRY TABS (PHÂN TÁCH CÁC PHÂN KHÚC LANDSCAPING) -->
           <div class="min-w-0 bg-white rounded-2xl p-2 border border-[#e5dec9] shadow-2xs">
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs min-w-0" id="lh-industry-tabs">
               <button type="button" data-industry-tab="all"
                 class="lh-ind-tab px-3.5 py-2 rounded-xl bg-[#96432b] text-white font-extrabold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs">
-                <span>🌟 Tất Cả Ngành</span>
+                <span>🌟 Tất Cả</span>
                 <span id="tab-cnt-all"
                   class="px-2 py-0.5 rounded-full bg-black/25 text-white text-[11px] font-mono">0</span>
               </button>
 
-              <button type="button" data-industry-tab="nails"
+              <button type="button" data-industry-tab="landscaping"
                 class="lh-ind-tab px-3.5 py-2 rounded-xl bg-[#fcf9f3] hover:bg-stone-100 text-stone-700 border border-[#e5dec9] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-                <span>💅 Nails &amp; Beauty</span>
-                <span id="tab-cnt-nails"
+                <span>🌿 Landscaping &amp; Outdoor</span>
+                <span id="tab-cnt-landscaping"
                   class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-800 text-[11px] font-mono">0</span>
               </button>
 
-              <button type="button" data-industry-tab="hair"
+              <button type="button" data-industry-tab="paving_stone"
                 class="lh-ind-tab px-3.5 py-2 rounded-xl bg-[#fcf9f3] hover:bg-stone-100 text-stone-700 border border-[#e5dec9] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-                <span>💇 Hair &amp; Barber</span>
-                <span id="tab-cnt-hair"
+                <span>🪨 Paving &amp; Retaining</span>
+                <span id="tab-cnt-paving_stone"
                   class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-800 text-[11px] font-mono">0</span>
               </button>
 
-              <button type="button" data-industry-tab="lash_brow"
+              <button type="button" data-industry-tab="pergola_deck"
                 class="lh-ind-tab px-3.5 py-2 rounded-xl bg-[#fcf9f3] hover:bg-stone-100 text-stone-700 border border-[#e5dec9] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-                <span>👁️ Lash &amp; Brow</span>
-                <span id="tab-cnt-lash_brow"
+                <span>🪵 Pergolas &amp; Decking</span>
+                <span id="tab-cnt-pergola_deck"
                   class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-800 text-[11px] font-mono">0</span>
               </button>
 
-              <button type="button" data-industry-tab="spa"
+              <button type="button" data-industry-tab="pool_landscape"
                 class="lh-ind-tab px-3.5 py-2 rounded-xl bg-[#fcf9f3] hover:bg-stone-100 text-stone-700 border border-[#e5dec9] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-                <span>💆 Day Spa &amp; Massage</span>
-                <span id="tab-cnt-spa"
+                <span>💧 Pool Landscaping</span>
+                <span id="tab-cnt-pool_landscape"
                   class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-800 text-[11px] font-mono">0</span>
               </button>
 
-              <button type="button" data-industry-tab="dining"
+              <button type="button" data-industry-tab="garden_design"
                 class="lh-ind-tab px-3.5 py-2 rounded-xl bg-[#fcf9f3] hover:bg-stone-100 text-stone-700 border border-[#e5dec9] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-                <span>☕ Cafe &amp; Dining</span>
-                <span id="tab-cnt-dining"
+                <span>🌳 Garden Design</span>
+                <span id="tab-cnt-garden_design"
                   class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-800 text-[11px] font-mono">0</span>
               </button>
 
-              <button type="button" data-industry-tab="other"
+              <button type="button" data-industry-tab="other_tradie"
                 class="lh-ind-tab px-3.5 py-2 rounded-xl bg-[#fcf9f3] hover:bg-stone-100 text-stone-700 border border-[#e5dec9] font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer">
-                <span>✨ Ngành Khác</span>
-                <span id="tab-cnt-other"
+                <span>🏗️ Outdoor Khác</span>
+                <span id="tab-cnt-other_tradie"
                   class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-800 text-[11px] font-mono">0</span>
               </button>
             </div>
@@ -641,7 +654,7 @@
             class="bg-white rounded-2xl px-3.5 sm:px-4 py-3 border border-[#e5dec9] shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
             <!-- Search in stored data -->
             <div class="relative w-full sm:w-72">
-              <input type="text" id="lh-search-input" placeholder="Tìm nhanh tên tiệm, số ĐT, suburb..."
+              <input type="text" id="lh-search-input" placeholder="Tìm nhanh tên đơn vị, số ĐT, suburb..."
                 class="atelier-input w-full rounded-xl pl-9 pr-3 py-2 text-xs font-medium">
               <span
                 class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-stone-400">🔎</span>
@@ -658,10 +671,7 @@
                 data-status-filter="hot">🔥 Chưa có Web</button>
               <button type="button"
                 class="lh-status-chip px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] cursor-pointer"
-                data-status-filter="social">🟡 Chỉ dùng MXH/Booking</button>
-              <button type="button"
-                class="lh-status-chip px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200 text-[11px] font-medium cursor-pointer"
-                data-status-filter="custom">⚪ Đã có Web</button>
+                data-status-filter="social">🟡 Chỉ dùng FB / HiPages</button>
               <button type="button"
                 class="lh-status-chip px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px] cursor-pointer"
                 data-status-filter="imported">✅ Đã Import</button>
@@ -672,11 +682,11 @@
                 class="inline-flex items-center gap-2 text-[11.5px] font-semibold text-stone-700 cursor-pointer select-none bg-[#fcf9f3] border border-[#e5dec9] px-2.5 py-1 rounded-lg">
                 <input type="checkbox" id="lh-filter-reachable" checked
                   class="w-3.5 h-3.5 accent-[#96432b] rounded cursor-pointer" />
-                <span>Chỉ hiện tiệm liên hệ được (Có SĐT di động 04xx hoặc Link MXH/Web)</span>
+                <span>Chỉ hiện đơn vị có SĐT (Ưu tiên di động 04xx SMS)</span>
               </label>
               <div class="text-[11px] text-stone-500 font-medium">
                 Hiển thị <strong id="lh-filtered-count" class="text-stone-900 font-black">0</strong> / <span
-                  id="lh-total-count">0</span> tiệm
+                  id="lh-total-count">0</span> đơn vị
               </div>
             </div>
           </div>
@@ -710,8 +720,8 @@
 
         <form id="quick-outbound-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
           <div class="lg:col-span-3">
-            <label class="text-[11px] font-bold text-stone-600 block mb-1">Tên Tiệm / Thương Hiệu *</label>
-            <input type="text" id="qo-biz-name" required placeholder="VD: Lush Nails &amp; Spa"
+            <label class="text-[11px] font-bold text-stone-600 block mb-1">Tên Đơn Vị / Thương Hiệu *</label>
+            <input type="text" id="qo-biz-name" required placeholder="VD: Alder &amp; Stone Landscapes"
               class="atelier-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
           </div>
           <div class="lg:col-span-2">
@@ -729,18 +739,18 @@
             <label class="text-[11px] font-bold text-[#96432b] block mb-1">🎨 Tự Động Dựng Khung Web</label>
             <select id="qo-auto-template"
               class="atelier-input w-full rounded-xl px-3 py-2.5 text-xs font-bold text-stone-800">
-              <optgroup label="💅 Ngành Nails &amp; Beauty Atelier">
-                <option value="nails-01">Nails • 01 Terracotta Gold (Tự dựng ngay)</option>
-                <option value="nails-02">Nails • 02 Rose Silk (Tự dựng ngay)</option>
-                <option value="nails-03">Nails • 03 Botanical Sage (Tự dựng ngay)</option>
-                <option value="nails-04">Nails • 04 Espresso Cashmere (Tự dựng ngay)</option>
-                <option value="nails-05">Nails • 05 Coastal Pearl (Tự dựng ngay)</option>
+              <optgroup label="🌿 Ngành Landscaping &amp; Tradie (Mặc định)">
+                <option value="tradie-craft-landscaping" selected>🌿 Craft Landscaping &amp; Outdoor Living (Sơn Dầu Atelier)</option>
+                <option value="tradie-luxury">🏡 Luxury Custom Builder (Tự dựng ngay)</option>
+                <option value="tradie-emergency">🚨 Thợ Nước / Điện 24/7 (Tự dựng ngay)</option>
+                <option value="tradie-b2b">🏗️ Nhà Thầu B2B / Tiling (Tự dựng ngay)</option>
               </optgroup>
-              <optgroup label="🔧 Ngành Tradie (Xây Dựng, Cảnh Quan, Điện, Nước, B2B)">
-                <option value="tradie-craft-landscaping">🌿 Tradie • 04 Craft Landscaping &amp; Outdoor (Sơn Dầu Atelier)</option>
-                <option value="tradie-emergency">🚨 Tradie • 01 Thợ Nước / Điện 24/7 (Tự dựng ngay)</option>
-                <option value="tradie-luxury">🏡 Tradie • 02 Luxury Custom Builder (Tự dựng ngay)</option>
-                <option value="tradie-b2b">🏗️ Tradie • 03 Nhà Thầu B2B / Tiling (Tự dựng ngay)</option>
+              <optgroup label="💅 Mẫu Demo Lưu Trữ (Nails Atelier)">
+                <option value="nails-01">Nails • 01 Terracotta Gold</option>
+                <option value="nails-02">Nails • 02 Rose Silk</option>
+                <option value="nails-03">Nails • 03 Botanical Sage</option>
+                <option value="nails-04">Nails • 04 Espresso Cashmere</option>
+                <option value="nails-05">Nails • 05 Coastal Pearl</option>
               </optgroup>
               <optgroup label="📁 Tải File Thủ Công">
                 <option value="manual">Chưa dựng (Tự tải file ZIP/HTML sau)</option>
@@ -5244,12 +5254,12 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
       let currentSearchQuery = '';
 
       const INDUSTRY_CONFIG = {
-        nails: { label: '💅 Nails & Beauty', kw: 'Nail Salon', icon: '💅', defaultTpl: 'nails-01' },
-        hair: { label: '💇 Hair & Barber', kw: 'Hair Salon', icon: '💇', defaultTpl: 'nails-04' },
-        lash_brow: { label: '👁️ Lash & Brow', kw: 'Lash and Brow', icon: '👁️', defaultTpl: 'nails-02' },
-        spa: { label: '💆 Day Spa & Massage', kw: 'Day Spa', icon: '💆', defaultTpl: 'nails-03' },
-        dining: { label: '☕ Cafe & Dining', kw: 'Cafe', icon: '☕', defaultTpl: 'nails-01' },
-        other: { label: '✨ Ngành Khác', kw: '', icon: '✨', defaultTpl: 'nails-01' }
+        landscaping: { label: '🌿 Landscaping & Outdoor', kw: 'Landscaper', icon: '🌿', defaultTpl: 'tradie-craft-landscaping' },
+        paving_stone: { label: '🪨 Paving & Retaining', kw: 'Paving and Retaining Walls', icon: '🪨', defaultTpl: 'tradie-craft-landscaping' },
+        pergola_deck: { label: '🪵 Pergolas & Decking', kw: 'Pergola and Deck Builder', icon: '🪵', defaultTpl: 'tradie-craft-landscaping' },
+        pool_landscape: { label: '💧 Pool Landscaping', kw: 'Pool Landscaping', icon: '💧', defaultTpl: 'tradie-craft-landscaping' },
+        garden_design: { label: '🌳 Garden Design & Build', kw: 'Landscape Design and Construction', icon: '🌳', defaultTpl: 'tradie-craft-landscaping' },
+        other_tradie: { label: '🏗️ Outdoor Construction', kw: 'Outdoor Living Builder', icon: '🏗️', defaultTpl: 'tradie-craft-landscaping' }
       };
 
       if (btnToggleLeadHunter && leadHunterBody) {
@@ -5376,12 +5386,12 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
 
         const localIndCounts = {
           all: total,
-          nails: 0,
-          hair: 0,
-          lash_brow: 0,
-          spa: 0,
-          dining: 0,
-          other: 0
+          landscaping: 0,
+          paving_stone: 0,
+          pergola_deck: 0,
+          pool_landscape: 0,
+          garden_design: 0,
+          other_tradie: 0
         };
 
         for (const l of leads) {
@@ -5392,9 +5402,9 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
           else if (l.leadType === 'social_booking_only') social++;
           else custom++;
 
-          const ind = l.industry || 'other';
+          const ind = l.industry || 'other_tradie';
           if (localIndCounts[ind] !== undefined) localIndCounts[ind]++;
-          else localIndCounts.other++;
+          else localIndCounts.other_tradie++;
         }
 
         const badgeTotal = document.getElementById('lh-total-stored-badge');
@@ -5403,10 +5413,10 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
         const badgeImported = document.getElementById('lh-imported-badge');
         const badgeCountLeadsEl = document.getElementById('badge-count-leads');
 
-        if (badgeTotal) badgeTotal.textContent = `${total} tiệm`;
-        if (badgeHot) badgeHot.textContent = `${serverStats?.hotNoWeb ?? hot} tiệm`;
-        if (badgeSocial) badgeSocial.textContent = `${serverStats?.socialBooking ?? social} tiệm`;
-        if (badgeImported) badgeImported.textContent = `${serverStats?.imported ?? imported} tiệm`;
+        if (badgeTotal) badgeTotal.textContent = `${total} đơn vị`;
+        if (badgeHot) badgeHot.textContent = `${serverStats?.hotNoWeb ?? hot} đơn vị`;
+        if (badgeSocial) badgeSocial.textContent = `${serverStats?.socialBooking ?? social} đơn vị`;
+        if (badgeImported) badgeImported.textContent = `${serverStats?.imported ?? imported} đơn vị`;
         if (badgeCountLeadsEl) badgeCountLeadsEl.textContent = total;
 
         const countsToUse = serverIndustryCounts || localIndCounts;
@@ -5455,13 +5465,7 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
       function isLeadReachable(lead) {
         if (!lead) return false;
         const phoneType = classifyAuPhone(lead.phone);
-        if (phoneType === 'mobile') return true;
-        return Boolean(
-          (lead.facebook && String(lead.facebook).trim()) ||
-          (lead.instagram && String(lead.instagram).trim()) ||
-          (lead.website && String(lead.website).trim()) ||
-          (lead.bookingOrSocialLink && String(lead.bookingOrSocialLink).trim())
-        );
+        return phoneType === 'mobile' || phoneType === 'landline' || Boolean(lead.phone && String(lead.phone).replace(/\D/g, '').length >= 8);
       }
 
       const lhFilterReachableEl = document.getElementById('lh-filter-reachable');
@@ -5807,9 +5811,10 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                 ? lead.topReviews.map((r, i) => `${i + 1}. ${r.author} (5★): "${r.text}"`).join(' | ')
                 : '';
 
-              const industryName = INDUSTRY_CONFIG[lead.industry]?.label || 'Nail Salon / Beauty Atelier';
+              const industryName = INDUSTRY_CONFIG[lead.industry]?.label || '🌿 Landscaping & Outdoor Living';
+              const autoDemoPalette = INDUSTRY_CONFIG[lead.industry]?.defaultTpl || 'tradie-craft-landscaping';
 
-              // 1. Save client to Outbound CRM
+              // 1. Save client to Outbound CRM & auto-build Craft Landscaping live demo in 1 click!
               const res = await runAdminAction(
                 {
                   action: 'save_client',
@@ -5820,6 +5825,7 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                   email: lead.email || '',
                   businessAddress: lead.address,
                   industry: industryName,
+                  demoPalette: autoDemoPalette,
                   socialLinks: lead.bookingOrSocialLink || lead.website || '',
                   instagramUrl: lead.instagram || '',
                   facebookUrl: lead.facebook || '',
@@ -5838,14 +5844,14 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                   openingHours: hoursSummary,
                   customerReviews: reviewsSummary
                 },
-                { busyText: `Đang tạo hồ sơ Outbound cho "${lead.name}"...`, skipReload: true }
+                { busyText: `Đang tạo hồ sơ & dựng Web Landscaping cho "${lead.name}"...`, skipReload: true }
               );
 
               if (res && res.client) {
                 upsertClientInCache(res.client);
                 loadClients('Đang đồng bộ danh sách...').catch(() => { });
 
-                // 2. Mark imported in Lead Hunter KV Storage
+                // 2. Mark imported in Lead Hunter Storage
                 lead.imported = true;
                 lead.importedAt = new Date().toISOString();
                 fetch('/api/admin/lead-hunter', {
@@ -5857,13 +5863,7 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                 btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold cursor-not-allowed inline-flex items-center gap-1';
                 btn.innerHTML = '<span>✅ Đã Import</span>';
                 updateLeadHunterCounters(allStoredLeads);
-                showToast(`🎉 Đã import "${lead.name}" vào danh sách Outbound!`);
-
-                setTimeout(() => {
-                  if (confirm(`Đã import thành công "${lead.name}"!\n\nBạn có muốn mở ngay công cụ dựng Web Demo 1-Click (chọn màu 01-05) để lên sóng trong 2 giây không?`)) {
-                    openUploadModal(res.client);
-                  }
-                }, 250);
+                showToast(`🎉 Đã import & dựng sẵn Web Landscaping cho "${lead.name}" tại Tab 1 Outbound!`);
               } else {
                 throw new Error((res && res.error) || 'Không thể tạo khách hàng.');
               }
@@ -5904,13 +5904,17 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
         });
       }
 
-      // SCAN LEADS AND ACCUMULATE
+      // SCAN LEADS AND ACCUMULATE (STRICT: PHONE REQUIRED + NO CUSTOM WEBSITE)
       if (btnScanLeads) {
         btnScanLeads.addEventListener('click', async () => {
-          const rawInd = lhIndustrySelect ? lhIndustrySelect.value : 'nails';
-          const keyword = (lhKeyword ? lhKeyword.value : 'Nail Salon').trim();
+          const rawInd = lhIndustrySelect ? lhIndustrySelect.value : 'landscaping';
+          const keyword = (lhKeyword ? lhKeyword.value : 'Landscaper').trim();
           const location = (lhLocation ? lhLocation.value : 'Brisbane QLD').trim();
           const minRating = parseFloat(lhMinRating ? lhMinRating.value : '4.0') || 0;
+          const requirePhoneEl = document.getElementById('lh-require-phone');
+          const noCustomWebEl = document.getElementById('lh-no-custom-web');
+          const requirePhone = requirePhoneEl ? requirePhoneEl.checked : true;
+          const noCustomWebsiteOnly = noCustomWebEl ? noCustomWebEl.checked : true;
 
           if (!location) {
             showToast('Vui lòng nhập Khu vực / Thành phố Úc (VD: Brisbane QLD)!', true);
@@ -5921,13 +5925,13 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
           const origLabel = scanLeadsLabel.innerHTML;
           btnScanLeads.disabled = true;
           scanLeadsIcon.innerHTML = '<span class="wynn-spin"></span>';
-          scanLeadsLabel.textContent = 'Đang quét & cộng dồn...';
+          scanLeadsLabel.textContent = 'Đang quét 3 trang & lọc...';
 
           lhResultsContainer.innerHTML = `
             <div class="bg-white rounded-2xl p-10 text-center text-xs text-stone-500 border border-[#e5dec9] space-y-2.5">
               <span class="wynn-spin-gold text-2xl inline-block mb-1"></span>
-              <p class="font-bold text-stone-800 text-sm">Đang kết nối Google Places API (New)...</p>
-              <p class="text-[11px] text-stone-400">Đang quét "${escapeHtml(keyword)}" tại "${escapeHtml(location)}", bóc tách Giờ mở cửa, reviews và cộng dồn vào kho dữ liệu...</p>
+              <p class="font-bold text-stone-800 text-sm">Đang quét sâu Google Maps (tối đa 60 đơn vị)...</p>
+              <p class="text-[11px] text-stone-400">Tìm "${escapeHtml(keyword)}" tại "${escapeHtml(location)}" &bull; Bắt buộc có SĐT &bull; Loại bỏ đơn vị đã có Website riêng &amp; cửa hàng vật tư...</p>
             </div>
           `;
 
@@ -5945,6 +5949,8 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                 keyword,
                 location,
                 minRating,
+                requirePhone,
+                noCustomWebsiteOnly,
                 googlePlacesApiKey: localCreds.googlePlacesApiKey || ''
               })
             });
@@ -5981,8 +5987,12 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
             const added = data.addedCount || 0;
             const updated = data.updatedCount || 0;
             const total = data.totalLeads || allStoredLeads.length;
+            const sum = data.scanSummary || {};
+            const diagNote = sum.rawFound
+              ? ` (Quét ${sum.rawFound} đơn vị • Lọc bỏ ${sum.skippedHasWebsite || 0} đã có web riêng, ${sum.skippedNoPhone || 0} thiếu SĐT • ${sum.mobileCount || 0} SĐT di động SMS)`
+              : '';
 
-            showToast(`🎉 Đã cộng dồn thành công! Thêm mới ${added} tiệm, cập nhật ${updated} tiệm. Kho hiện có ${total} tiệm!`);
+            showToast(`🎉 Thêm mới ${added}, cập nhật ${updated} đơn vị chuẩn! Kho: ${total}.${diagNote}`);
           } catch (err) {
             const isPerm = err.message && (err.message.includes('Permission denied') || err.message.includes('từ chối quyền') || err.message.includes('403'));
             lhResultsContainer.innerHTML = `
@@ -6929,18 +6939,18 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
       }
 
       function buildFbOpenerOnly(client) {
-        const bizName = formatCleanBizTitle((client && (client.businessName || client.name)) || 'Boutique');
+        const bizName = formatCleanBizTitle((client && (client.businessName || client.name)) || 'Team');
         const suburb = extractCleanSuburbForSearch(client && client.businessAddress).split(/\s+(?:QLD|NSW|VIC|WA|SA|TAS|ACT|NT)/i)[0] || 'your area';
         const openers = [
-          `Hi ${bizName} team! 🌿 Quick note from a local Aussie web designer if you have a quiet moment?`,
-          `Hey ${bizName} team! Hope you're having a lovely week in ${suburb} — quick question from a local web designer here in Australia!`,
-          `Hi there ${bizName}! 🌿 Wynn here from WynnPages Studio — just put together a custom website preview for your salon and wanted to share it with you!`
+          `Hi ${bizName} team! 🌿 Quick note from a local Aussie web designer if you have a spare minute off the tools?`,
+          `Hey ${bizName} team! Hope you're having a solid week in ${suburb} — quick note from a local Australian web designer!`,
+          `Hi there ${bizName}! 🌿 Wynn here from WynnPages Studio — just built a custom landscaping website preview to help you capture more local homeowner enquiries!`
         ];
         return openers[currentFbVariantIdx % openers.length];
       }
 
       function buildFbStepTemplate(client, stepKey, demoUrl, variantIdx = 0) {
-        const bizName = formatCleanBizTitle((client && (client.businessName || client.name)) || 'Boutique');
+        const bizName = formatCleanBizTitle((client && (client.businessName || client.name)) || 'Team');
         const suburbRaw = extractCleanSuburbForSearch(client && client.businessAddress);
         const suburbShort = suburbRaw.replace(/\s+(?:QLD|NSW|VIC|WA|SA|TAS|ACT|NT).*$/i, '').trim();
         const locPhrase = suburbShort ? ` in ${suburbShort}` : '';
@@ -6949,29 +6959,29 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
 
         if (stepKey === 'day3' || stepKey === 'step2') {
           if (views >= 2) {
-            return `Hi ${bizName}! 🌿\n\nIt's Wynn here from WynnPages Studio — noticed you had a browse through the custom website preview I built for your salon:\n👉 ${demoUrl}\n\nJust a quick note that the current photos and prices are sample placeholders to show the layout. Once claimed, our Customisation Portal lets you upload your real photos, logo, exact menu & connect your .com.au domain ($599 AUD one-off, $0/month forever).\n\nLet me know anytime if you'd like any tweaks!\n\nWarmly,\nWynn — WynnPages Studio`;
+            return `Hi ${bizName}! 🌿\n\nIt's Wynn here from WynnPages Studio — saw you had a look through the custom landscaping website preview I built for ${bizName}:\n👉 ${demoUrl}\n\nHaving a dedicated website turns local Google searches & word-of-mouth referrals straight into booked site walks (zero ongoing lead commissions or agency fees). Once claimed ($599 AUD flat, $0/month forever), I personally swap in your real project photos, logo, licence details, services & connect your .com.au domain.\n\nFlick me a message anytime if you'd like any tweaks!\n\nWarmly,\nWynn — WynnPages Studio`;
           }
-          return `Hi ${bizName}! 🌿\n\nHope your week${locPhrase} is going well! It's Wynn here from WynnPages Studio — just popping the custom website preview I built for you back to the top in case my earlier message got buried:\n👉 ${demoUrl}\n\nAll sample photos & prices are personally replaced with your real photos, logo, menu & .com.au domain once claimed ($599 AUD one-off, $0/month forever). Have a browse whenever you get a quiet cuppa!\n\nWarmly,\nWynn — WynnPages Studio`;
+          return `Hi ${bizName}! 🌿\n\nHope you've had a solid week on the tools${locPhrase}! It's Wynn here from WynnPages Studio — popping the custom landscaping website preview I built for you back to the top in case my earlier message got buried:\n👉 ${demoUrl}\n\nBuilt with an interactive Scope Estimator & 1-tap Call/SMS buttons so local homeowners searching Google can book site walks directly ($599 AUD flat, $0/month forever — 100% tailored with your real projects & .com.au domain).\n\nWarmly,\nWynn — WynnPages Studio`;
         }
         if (stepKey === 'day6' || stepKey === 'step3') {
-          return `Hi ${bizName}! 🌿\n\nSince I've already poured the time into hand-crafting a custom website preview for ${bizName}, I'd genuinely much rather see you using it than archiving it in my studio folder.\n\nFor the next 72 hours, I'm offering 50% OFF — just $299 AUD all-up (normally $599 AUD, save $300 AUD, still $0/month forever):\n👉 ${demoUrl}\n\nClaiming on the preview page unlocks your private Customisation Portal where I personally swap in your real photos, logo, exact menu & connect your .com.au domain for free. Would love to make it yours!\n\nWarmly,\nWynn — WynnPages Studio`;
+          return `Hi ${bizName}! 🌿\n\nSince I've already designed and built a custom landscaping website for ${bizName}, I'd genuinely much rather see it winning you direct homeowner jobs than sitting archived in my studio folder.\n\nFor the next 72 hours, I'm offering 50% OFF — just $299 AUD one-off (normally $599 AUD, save $300 AUD, still $0/month forever):\n👉 ${demoUrl}\n\nClaiming on the preview unlocks your Customisation Portal where I personally swap in your real project photos, logo, services & connect your .com.au domain for free — pays for itself off a fraction of one residential job!\n\nWarmly,\nWynn — WynnPages Studio`;
         }
         if (stepKey === 'day9' || stepKey === 'step4') {
-          return `Hi ${bizName}, Wynn here — last message so I don't clutter your inbox! 🌿\n\nGentle heads-up that your 50% OFF offer ($299 AUD one-off instead of $599 AUD, $0/month forever) and private website preview will expire tomorrow as I archive the folder:\n👉 ${demoUrl}\n\nIf you'd still like me to tailor it with your real photos, menu & .com.au domain at $299 AUD, you can claim it on the preview link anytime before tomorrow. Wishing you all the best!\n\nWarmly,\nWynn — WynnPages Studio`;
+          return `Hi ${bizName}, Wynn here — last message so I don't clutter your inbox! 🌿\n\nGentle heads-up that your 50% OFF offer ($299 AUD one-off instead of $599 AUD, $0/month forever) and private website preview expire tomorrow before we archive the build:\n👉 ${demoUrl}\n\nClaim anytime before tomorrow and I'll tailor it 100% with your real project photos, services & .com.au domain so local homeowners can find and call ${bizName} directly. Wishing you a strong season ahead!\n\nWarmly,\nWynn — WynnPages Studio`;
         }
         if (stepKey === 'launched' || stepKey === 'site_launched') {
           const rawLive = (client && client.liveUrl) ? String(client.liveUrl).trim() : '';
           const liveHref = rawLive ? (rawLive.startsWith('http') ? rawLive : `https://${rawLive}`) : demoUrl;
-          return `Congratulations ${bizName}! 🎉🍾\n\nIt's Wynn here — your bespoke website is now officially LIVE on your custom domain:\n👉 ${liveHref}\n\n• 100% owned by you with $0 ongoing monthly fees.\n• Hosted on our Australian High-Speed Network with full SSL security.\n\nThank you so much for trusting me with your business's digital home!\n\nWarmly,\nWynn — WynnPages Studio`;
+          return `Congratulations ${bizName}! 🎉🍾\n\nIt's Wynn here — your bespoke landscaping website is now officially LIVE on your custom domain:\n👉 ${liveHref}\n\n• 100% owned by you with $0 ongoing monthly fees.\n• Hosted on our Australian High-Speed Network with full SSL security.\n\nThank you so much for trusting me with your business's digital home!\n\nWarmly,\nWynn — WynnPages Studio`;
         }
 
-        // 5 Anti-Spam Rotated Australian English Day 1 Pitch Variations (Unique text hash per salon!)
+        // 5 Anti-Spam Rotated Australian English Landscaping Day 1 Pitch Variations
         const pitchVariants = [
-          `Hi ${bizName}! 🌿\n\nIt's Wynn here — an independent web designer here in Australia. I came across ${bizName}${locPhrase} recently and loved your local reputation, so I hand-crafted a custom website concept just for you:\n👉 ${demoUrl}\n\n• Current photos & prices are sample placeholders — once claimed, you'll unlock our Customisation Portal where I personally swap in your real photos, logo, menu & connect your .com.au domain.\n• Flat $599 AUD one-off build ($0 ongoing monthly fees forever).\n\nNo pressure at all — have a look whenever you get a quiet moment!\n\nWarmly,\nWynn — WynnPages Studio`,
-          `Hey ${bizName} team! ✨\n\nHope you're having a lovely week${locPhrase}! I'm Wynn from WynnPages Studio here in Australia. I saw your wonderful Google reviews and mocked up a bespoke website preview tailored around ${bizName}:\n👉 ${demoUrl}\n\n• Everything on the preview (sample photos, menu & pricing) is 100% tailored with your real salon photos, price list & .com.au domain once claimed.\n• One-off $599 AUD fee with zero monthly retainers forever.\n\nWould love to hear what you think whenever you get a spare minute!\n\nBest wishes,\nWynn — WynnPages Studio`,
-          `Hi there ${bizName}! 🌿\n\nWynn here from WynnPages Studio (Australian Digital Atelier). I noticed ${bizName}${locPhrase} didn't have a dedicated boutique website yet, so I designed a live interactive concept for your salon:\n👉 ${demoUrl}\n\n• Once claimed, our Customisation Portal lets you send through your real photos, logo & menu so I can tailor it 100% for you and link your .com.au domain.\n• $599 AUD flat fee — 100% yours with $0 monthly fees.\n\nNo obligation at all, just thought you'd enjoy seeing how it looks!\n\nWarm regards,\nWynn — WynnPages Studio`,
-          `Good day ${bizName} team! 🌿\n\nIt's Wynn here from WynnPages Studio. I love supporting local Australian nail & beauty boutiques${locPhrase}, so I put together a custom website preview specifically for ${bizName}:\n👉 ${demoUrl}\n\n• The current images & menu items are samples to show the design — I replace everything with your real salon photos, exact service prices & .com.au domain once claimed.\n• Simple $599 AUD one-off build, no ongoing subscription fees.\n\nHave a browse on your phone or computer whenever you're free!\n\nCheers,\nWynn — WynnPages Studio`,
-          `Hi ${bizName}! ✨\n\nWynn here — an Australian web designer at WynnPages Studio. I recently sent a quick text to your salon mobile as well, just sharing the private website preview I hand-crafted for ${bizName}${locPhrase}:\n👉 ${demoUrl}\n\n• Sample photos & prices are swapped 100% with your real photos, logo, menu & .com.au domain via our Customisation Portal once claimed.\n• Flat $599 AUD all-up with $0/month forever.\n\nFeel free to message me back right here if you'd like any custom tweaks!\n\nWarmly,\nWynn — WynnPages Studio`
+          `Hi ${bizName}! 🌿\n\nIt's Wynn here — an independent web designer in Australia. I spotted your strong local reviews${locPhrase} and noticed you didn't have your own website yet — which means local homeowners searching Google for a landscaper often call competitors instead.\n\nI built a live website preview around ${bizName} with a Project Scope Estimator & 1-tap Call/SMS Site Walk buttons:\n👉 ${demoUrl}\n\n• Sample photos are placeholders — once claimed, I swap in your real project photos, logo, licence details, services & connect your .com.au domain.\n• $599 AUD one-off flat fee ($0/month forever, 100% yours).\n\nHave a look on your phone whenever you're off the tools!\n\nWarmly,\nWynn — WynnPages Studio`,
+          `Hey ${bizName} team! 🌿\n\nHope you're having a great week${locPhrase}! I'm Wynn from WynnPages Studio here in Australia. Local homeowners searching for paving, retaining walls & outdoor builds nearly always check a landscaper's website before calling — so I put together a custom website preview for ${bizName} to help you capture those direct leads:\n👉 ${demoUrl}\n\n• Everything is 100% tailored with your real completed projects, logo, services & .com.au domain once claimed.\n• Flat $599 AUD one-off — zero monthly retainers or lead fees forever.\n\nNo pressure at all — would love to know what you think!\n\nCheers,\nWynn — WynnPages Studio`,
+          `Hi there ${bizName}! 🌿\n\nWynn here from WynnPages Studio. I noticed ${bizName}${locPhrase} is relying on Google Maps / socials without a dedicated website yet, so I hand-crafted a fast, mobile-ready concept built to turn local searches into booked site walks:\n👉 ${demoUrl}\n\n• Built-in Scope & Budget Estimator filters out tyre-kickers before they call.\n• $599 AUD flat fee — tailored with your real project photos & .com.au domain, $0/month forever.\n\nTake a quick look whenever you have a spare minute!\n\nWarm regards,\nWynn — WynnPages Studio`,
+          `G'day ${bizName} team! 🌿\n\nIt's Wynn from WynnPages Studio here in Australia. I help local Australian landscapers win direct homeowner enquiries without paying HiPages or monthly agency retainers — I mocked up a custom website preview specifically for ${bizName}${locPhrase}:\n👉 ${demoUrl}\n\n• Sample images are replaced 100% with your real builds, logo & services once claimed.\n• Simple $599 AUD one-off, $0/month forever & 100% ownership.\n\nHave a browse over a coffee break!\n\nCheers,\nWynn — WynnPages Studio`,
+          `Hi ${bizName}! 🌿\n\nWynn here from WynnPages Studio. Just sharing the custom landscaping website preview I built for ${bizName}${locPhrase} so local homeowners searching Google can see your work and call/SMS you in one tap:\n👉 ${demoUrl}\n\n• Fully tailored with your real project photos, services & .com.au domain via our Customisation Portal once claimed.\n• Flat $599 AUD all-up — $0/month forever.\n\nFeel free to message me back right here if you'd like any tweaks!\n\nWarmly,\nWynn — WynnPages Studio`
         ];
         return pitchVariants[v];
       }

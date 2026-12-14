@@ -2601,7 +2601,7 @@ async function triggerLifecycleNotification({ stage, client, origin, cfg, env = 
         <p style="background-color:#fcf9f3;border:1px solid #e5dec9;border-radius:12px;padding:12px 16px;font-family:monospace;font-size:13px;">
           <a href="${demoUrl}" style="color:#96432b;font-weight:bold;">${demoUrl}</a>
         </p>
-        <p>Have a play around with it whenever you get a quiet moment. Once you're happy with the direction, you can upload your logo, menu/price list, and domain details using the second button below, or simply reply to this email with any tweaks you'd like me to make.</p>
+        <p>Have a play around with it whenever you get a quiet moment. Once you're happy with the direction, you can upload your logo, real project photos, services &amp; domain details using the second button below, or simply reply to this email with any tweaks you'd like me to make.</p>
         <p style="margin-top:16px;">Warm regards,<br><strong>Wynn</strong><br>WynnPages Studio</p>
       `,
       primaryCta: {
@@ -2609,7 +2609,7 @@ async function triggerLifecycleNotification({ stage, client, origin, cfg, env = 
         url: demoUrl
       },
       secondaryCta: {
-        label: 'Upload Logo, Menu & Domain Details',
+        label: 'Upload Logo, Projects & Domain Details',
         url: demoBriefUrl
       }
     });
@@ -2626,7 +2626,7 @@ async function triggerLifecycleNotification({ stage, client, origin, cfg, env = 
         <p style="background-color:#fcf9f3;border:1px solid #e5dec9;border-radius:12px;padding:12px 16px;font-family:monospace;font-size:13px;">
           <a href="${demoUrl}" style="color:#96432b;font-weight:bold;">${demoUrl}</a>
         </p>
-        <p>Whenever you're ready for me to put the finishing touches on it, you can upload your final logo and price list via the button below, or reply directly to this email with any changes you'd love to see.</p>
+        <p>Whenever you're ready for me to put the finishing touches on it, you can upload your logo, real project photos and services via the button below, or reply directly to this email with any changes you'd love to see.</p>
         <p style="margin-top:16px;">Warm regards,<br><strong>Wynn</strong><br>WynnPages Studio</p>
       `,
       primaryCta: {
@@ -2808,25 +2808,25 @@ function buildNurtureStepSms({ stepKey, biz, demoUrl, views = 0 }) {
   const b = formatCleanBusinessDisplayName(biz || 'your business');
   const url = (demoUrl || 'https://wynnpages.com.au').trim();
   if (stepKey === 'step1' || stepKey === 'aussie_pitch' || stepKey === 'pitch') {
-    return `Hi ${b}, Wynn here from WynnPages Studio! I came across your business and loved your local reputation, so I hand-crafted a custom website preview for you: ${url} — Sample photos & prices are just placeholders for now; once claimed, our Customisation Portal lets me personally swap in your real photos, logo, menu & custom domain ($599 AUD one-off, $0/mth forever). No pressure — take a look whenever you're free! Warmly, Wynn`;
+    return `Hi ${b}, Wynn here from WynnPages Studio! Spotted your great local reviews on Google, noticed you don't have a website yet — which means local homeowners searching for a landscaper often call competitors instead. I built a custom website preview for ${b} with a quote calculator & 1-tap Call/SMS buttons to help you win more local jobs: ${url} — Sample photos are placeholders; we swap in your real projects, logo, services & domain ($599 AUD flat, $0/mth forever). Have a look whenever you're off the tools! Warmly, Wynn`;
   }
   if (stepKey === 'aussie_followup_views' || stepKey === 'followup_views') {
-    return `Hi ${b}, Wynn here from WynnPages Studio! Saw you opened your custom website preview (${url}) and wanted to check it loaded smoothly on your phone. Quick reminder: sample photos & prices are 100% replaced with your real photos, logo, menu & custom domain via our Customisation Portal once claimed ($599 AUD flat, $0/mth). Text back anytime if you have questions! Warmly, Wynn`;
+    return `Hi ${b}, Wynn from WynnPages Studio! Saw you checked out your ${b} website preview (${url}) — hope it looked sharp on your phone. A proper website turns local Google searches & word-of-mouth lookups straight into booked site walks (zero monthly fees or lead commissions). Once claimed ($599 AUD flat), I swap in your real project photos, logo, services & domain. Text back anytime if you'd like tweaks! Warmly, Wynn`;
   }
   if (stepKey === 'step2' || stepKey === 'day3_reminder') {
     if (Number(views || 0) >= 2) {
-      return `Hi ${b}, Wynn here from WynnPages Studio! Saw you opened your custom website preview (${url}) and wanted to check it loaded smoothly on your phone. Quick reminder: sample photos & prices are 100% replaced with your real photos, logo, menu & custom domain via our Customisation Portal once claimed ($599 AUD flat, $0/mth). Text back anytime if you have questions! Warmly, Wynn`;
+      return `Hi ${b}, Wynn from WynnPages Studio! Saw you checked out your ${b} website preview (${url}) — hope it looked sharp on your phone. A proper website turns local Google searches & word-of-mouth lookups straight into booked site walks (zero monthly fees or lead commissions). Once claimed ($599 AUD flat), I swap in your real project photos, logo, services & domain. Text back anytime if you'd like tweaks! Warmly, Wynn`;
     }
-    return `Hi ${b}, hope your week is going well! Wynn here from WynnPages Studio — just popping your custom website preview back to the top in case my first text got buried: ${url} — All sample photos & prices are replaced 100% with your real photos, logo, menu & custom domain once claimed ($599 AUD flat, $0/mth). Have a browse over a coffee break! Warmly, Wynn`;
+    return `Hi ${b}, hope you've had a solid week on the tools! Wynn here from WynnPages Studio — bumping your custom landscaping website preview back to the top in case my first text got buried: ${url} — Built to help local homeowners find you on Google and book site walks directly ($599 AUD flat, $0/mth forever, tailored with your real project photos, services & domain). Take a quick look over a cuppa! Warmly, Wynn`;
   }
   if (stepKey === 'day7_nudge_0views') {
-    return `Hi ${b}, hope your week is going well! Wynn here from WynnPages Studio — just popping your custom website preview back to the top in case my first text got buried: ${url} — All sample photos & prices are replaced 100% with your real photos, logo, menu & custom domain once claimed ($599 AUD flat, $0/mth). Have a browse over a coffee break! Warmly, Wynn`;
+    return `Hi ${b}, hope you've had a solid week on the tools! Wynn here from WynnPages Studio — bumping your custom landscaping website preview back to the top in case my first text got buried: ${url} — Built to help local homeowners find you on Google and book site walks directly ($599 AUD flat, $0/mth forever, tailored with your real project photos, services & domain). Take a quick look over a cuppa! Warmly, Wynn`;
   }
   if (stepKey === 'step3' || stepKey === 'day7_deal' || stepKey === 'aussie_flash_deal_299' || stepKey === 'flash_deal_299') {
-    return `Hi ${b}, Wynn here from WynnPages Studio! Since I've already designed and built the website preview for ${b}, I'd much rather see you using it than archiving it. For the next 72 hours, I'm offering 50% OFF — just $299 AUD one-off (normally $599 AUD, save $300 AUD, still $0/mth forever), including full tailoring with your real photos, logo, menu & free custom domain setup: ${url} Warmly, Wynn`;
+    return `Hi ${b}, Wynn here from WynnPages Studio! Since I've already built the custom landscaping website for ${b}, I'd much rather see it bringing you direct homeowner enquiries than sitting archived. For the next 72 hours, take 50% OFF — just $299 AUD one-off (normally $599, save $300, still $0/mth forever), fully tailored with your real project photos, logo, services & free domain setup: ${url} Warmly, Wynn`;
   }
   if (stepKey === 'step4' || stepKey === 'day9_warning') {
-    return `Hi ${b}, Wynn here from WynnPages Studio — last message so I don't clutter your phone! Gentle heads-up that your 50% OFF offer ($299 AUD one-off instead of $599 AUD, $0/mth forever) and private website preview (${url}) expire tomorrow as I archive the folder. Claim it anytime before tomorrow and I'll tailor it 100% with your real photos, menu & custom domain! Warmly, Wynn`;
+    return `Hi ${b}, Wynn here from WynnPages Studio — last text so I don't crowd your phone! Just a heads-up that your 50% OFF offer ($299 AUD flat instead of $599, $0/mth forever) and private website preview (${url}) expire tomorrow before I archive the build. Claim it before tomorrow and I'll tailor it 100% with your real projects, services & domain so local homeowners can find and call you directly! Warmly, Wynn`;
   }
   return '';
 }
@@ -2838,19 +2838,23 @@ function buildNurtureStepEmail({ stepKey, client, demoUrl, views = 0 }) {
 
   if (stepKey === 'step1' || stepKey === 'aussie_pitch' || stepKey === 'pitch') {
     return {
-      subject: `A custom website preview I hand-crafted for ${biz}`,
+      subject: `Built a website preview for ${biz} to help you win more local landscaping jobs`,
       html: buildAtelierEmailHtml({
-        preheader: `Custom mobile-ready website concept for ${biz} — $599 AUD one-off, $0/month forever.`,
-        badge: 'BESPOKE PREVIEW',
-        heading: `Something I hand-crafted for ${biz}.`,
+        preheader: `Turn local Google searches into direct site-walk enquiries for ${biz} — $599 AUD flat, $0/month forever.`,
+        badge: 'BESPOKE LANDSCAPING PREVIEW',
+        heading: `A custom website built to win more local jobs for ${biz}.`,
         bodyHtml: `
           <p>Hi ${biz},</p>
-          <p>I'm Wynn, an independent web designer here in Australia. I came across <strong>${biz}</strong> and loved your local reputation, so rather than sending a generic pitch, I built a custom, mobile-ready website preview around your brand:</p>
+          <p>I'm Wynn, an independent web designer here in Australia. I came across <strong>${biz}</strong> on Google Maps and noticed your solid local reputation — but without a dedicated website, homeowners searching for a landscaper, paving, retaining walls or outdoor builds in your area often click straight through to competitors who do have one.</p>
+          <p>Rather than sending a generic sales pitch, I went ahead and built a mobile-ready website preview around your business, complete with an interactive <strong>Scope &amp; Investment Estimator</strong> and <strong>1-tap Call / SMS Site Walk buttons</strong> to turn Google lookups into direct enquiries:</p>
           ${pBox}
           <div style="background-color:#fcf9f3;border:1px solid #e5dec9;border-radius:14px;padding:14px 18px;margin:16px 0;font-size:13.5px;line-height:1.65;color:#3d3730;">
-            <strong style="color:#96432b;display:block;margin-bottom:4px;">✓ 100% Tailored After Checkout</strong>
-            The current photos and prices are sample placeholders just to showcase the layout. Claiming unlocks your private <strong>Customisation Portal</strong> to upload your real photos, logo &amp; menu — I personally update everything and connect your <code>.com.au</code> domain (<strong>$599 AUD flat, $0/month forever</strong>).
+            <strong style="color:#96432b;display:block;margin-bottom:6px;">✓ Built to Pay for Itself Off One Job</strong>
+            <div style="margin-bottom:4px;">&bull; <strong>100% Tailored to Your Crew:</strong> Sample photos and copy are placeholders — once claimed, I personally swap in your real project photos, logo, licence details &amp; services.</div>
+            <div style="margin-bottom:4px;">&bull; <strong>Direct Local Enquiries:</strong> Capture homeowners searching Google and checking referrals without paying ongoing lead-marketplace commissions.</div>
+            <div>&bull; <strong>Simple Flat Fee:</strong> <strong>$599 AUD one-off</strong>, <strong>$0/month forever</strong>, free <code>.com.au</code> domain connection &amp; 100% ownership.</div>
           </div>
+          <p style="margin-top:14px;">No pressure at all — take a quick look on your phone whenever you're off the tools.</p>
           <p style="margin-top:14px;">Warmly,<br><strong>Wynn</strong><br><span style="font-size:13px;color:#6f665c;">Founder &amp; Designer, WynnPages Studio</span></p>
         `,
         primaryCta: { label: 'Open Your Website Preview', url: previewLink }
@@ -2860,32 +2864,32 @@ function buildNurtureStepEmail({ stepKey, client, demoUrl, views = 0 }) {
   if (stepKey === 'step2' || stepKey === 'day3_reminder' || stepKey === 'aussie_followup_views' || stepKey === 'followup_views') {
     const sawMultiple = Number(views || 0) >= 2;
     return {
-      subject: sawMultiple ? `Checking in on your ${biz} preview (+ customisation details)` : `Quick check-in on the website I built for ${biz}`,
+      subject: sawMultiple ? `Checking in on your ${biz} website preview (+ customisation)` : `Quick check-in: your custom website preview for ${biz}`,
       html: buildAtelierEmailHtml({
-        preheader: sawMultiple ? `Ready whenever you want me to tailor your real photos, logo, and menu.` : `Holding your custom preview for ${biz} ($599 AUD flat, $0/month).`,
+        preheader: sawMultiple ? `Ready whenever you want me to swap in your real project photos, services & .com.au domain.` : `Holding your custom landscaping website preview for ${biz} ($599 AUD flat, $0/month).`,
         badge: 'FRIENDLY CHECK-IN',
-        heading: sawMultiple ? `Happy to tailor everything for ${biz}.` : `Just checking in on your ${biz} preview.`,
+        heading: sawMultiple ? `Ready to tailor ${biz} with your real projects.` : `Popping your ${biz} preview back to the top.`,
         bodyHtml: sawMultiple
-          ? `<p>Hi ${biz},</p><p>Just checking in on your custom website preview to make sure the link opened cleanly on your phone:</p>${pBox}<p>Remember, all photos and prices shown are sample placeholders. Once claimed, our private <strong>Customisation Portal</strong> lets you send through your real photos, logo &amp; exact menu so I can personally tailor everything and connect your <code>.com.au</code> domain (<strong>$599 AUD one-off, $0/month forever</strong>).</p><p style="margin-top:14px;">Warmly,<br><strong>Wynn</strong><br><span style="font-size:13px;color:#6f665c;">Founder &amp; Designer, WynnPages Studio</span></p>`
-          : `<p>Hi ${biz},</p><p>I know how busy things get running the business, so I'm popping your custom website preview back to the top in case my earlier note got buried:</p>${pBox}<p>Sample photos and prices are swapped 100% with your real photos, logo, menu &amp; <code>.com.au</code> domain via your private Customisation Portal right after checkout (<strong>$599 AUD flat, $0/month forever</strong>).</p><p style="margin-top:14px;">Warmly,<br><strong>Wynn</strong><br><span style="font-size:13px;color:#6f665c;">Founder &amp; Designer, WynnPages Studio</span></p>`,
+          ? `<p>Hi ${biz},</p><p>Saw you opened your custom website preview and wanted to make sure everything loaded smoothly on your phone:</p>${pBox}<p>Even when homeowners get your name through word of mouth, the first thing they do is Google your business before calling. Having a sharp, fast website with a built-in scope estimator and 1-tap Call/SMS buttons turns those lookups straight into booked site walks.</p><p>Once claimed (<strong>$599 AUD one-off, $0/month forever</strong>), our private <strong>Customisation Portal</strong> lets you drop in your real project photos, logo, licence details &amp; service areas so I can tailor everything and connect your <code>.com.au</code> domain within 48 hours.</p><p style="margin-top:14px;">Warmly,<br><strong>Wynn</strong><br><span style="font-size:13px;color:#6f665c;">Founder &amp; Designer, WynnPages Studio</span></p>`
+          : `<p>Hi ${biz},</p><p>I know how flat out weeks on the tools get, so I'm popping your custom landscaping website preview back to the top in case my earlier note got buried:</p>${pBox}<p>It's designed specifically to help local homeowners find <strong>${biz}</strong> on Google, estimate their project scope, and call or text you directly — with zero agency retainers or lead fees. Sample photos are swapped 100% with your real projects, logo, services &amp; <code>.com.au</code> domain once claimed (<strong>$599 AUD flat, $0/month forever</strong>).</p><p style="margin-top:14px;">Warmly,<br><strong>Wynn</strong><br><span style="font-size:13px;color:#6f665c;">Founder &amp; Designer, WynnPages Studio</span></p>`,
         primaryCta: { label: 'Open Your Website Preview', url: previewLink }
       })
     };
   }
   if (stepKey === 'step3' || stepKey === 'day7_deal' || stepKey === 'aussie_flash_deal_299' || stepKey === 'flash_deal_299') {
     return {
-      subject: `50% OFF ($299 AUD) for your ${biz} website — a personal note from Wynn`,
+      subject: `50% OFF ($299 AUD) — get your ${biz} website winning local jobs`,
       html: buildAtelierEmailHtml({
         preheader: `50% OFF ($299 AUD instead of $599 AUD, $0/month forever) — valid for 72 hours.`,
         badge: '50% OFF • 72 HOURS',
-        heading: `50% Off the website I built for ${biz}.`,
+        heading: `50% Off the landscaping website I built for ${biz}.`,
         bodyHtml: `
           <p>Hi ${biz},</p>
-          <p>Since I've already designed and built a custom website concept for <strong>${biz}</strong>, I'd much rather see you welcoming clients with it than archiving the work in my studio folder.</p>
+          <p>Since I've already designed and built a custom website preview for <strong>${biz}</strong>, I'd much rather see it out there bringing you direct homeowner enquiries than archiving the build in my studio folder.</p>
           <div style="background-color:#fcf9f3;border:1.5px solid #d49b28;border-radius:16px;padding:18px 20px;margin:16px 0;">
             <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#96432b;margin-bottom:6px;">50% OFF Studio Offer &bull; Next 72 Hours</div>
             <div style="font-size:21px;font-weight:800;color:#231f1a;line-height:1.25;">$299 AUD One-Off <span style="font-size:14px;font-weight:500;color:#8c8273;text-decoration:line-through;margin-left:6px;">$599 AUD</span></div>
-            <div style="font-size:13px;color:#4a433b;margin-top:6px;line-height:1.6;">Save $300 AUD &bull; <strong>$0/month forever</strong> &bull; Full tailoring with your real photos, logo, menu &amp; free <code>.com.au</code> domain setup via your Customisation Portal.</div>
+            <div style="font-size:13px;color:#4a433b;margin-top:6px;line-height:1.6;">Save $300 AUD &bull; <strong>$0/month forever</strong> &bull; Full tailoring with your real project photos, logo, services &amp; free <code>.com.au</code> domain setup — pays for itself off a fraction of a single residential job.</div>
           </div>
           ${pBox}
           <p style="margin-top:14px;">Warmly,<br><strong>Wynn</strong><br><span style="font-size:13px;color:#6f665c;">Founder &amp; Designer, WynnPages Studio</span></p>
@@ -2903,10 +2907,10 @@ function buildNurtureStepEmail({ stepKey, client, demoUrl, views = 0 }) {
         heading: `Archiving your ${biz} preview tomorrow.`,
         bodyHtml: `
           <p>Hi ${biz},</p>
-          <p>I promise this is my last note so I don't clutter your inbox! Just a gentle heads-up that your private website preview and <strong>50% OFF offer ($299 AUD one-off instead of $599 AUD — save $300 AUD, $0/month forever)</strong> expire tomorrow as I clear studio archive space:</p>
+          <p>I promise this is my last note so I don't clutter your inbox! Just a gentle heads-up that your custom landscaping website preview and <strong>50% OFF offer ($299 AUD one-off instead of $599 AUD — save $300 AUD, $0/month forever)</strong> expire tomorrow before I clear studio archive space:</p>
           ${pBox}
-          <p>Claiming anytime before tomorrow immediately unlocks your <strong>Customisation Portal</strong> so I can swap in your real photos, logo, exact menu &amp; connect your <code>.com.au</code> domain.</p>
-          <p style="margin-top:14px;">Wishing you all the very best,<br><strong>Wynn</strong><br><span style="font-size:13px;color:#6f665c;">Founder &amp; Designer, WynnPages Studio</span></p>
+          <p>Claiming anytime before tomorrow immediately unlocks your <strong>Customisation Portal</strong> so I can swap in your real project photos, logo, services &amp; connect your <code>.com.au</code> domain — giving local homeowners an easy way to find, trust, and call <strong>${biz}</strong> directly.</p>
+          <p style="margin-top:14px;">Wishing you a strong season ahead,<br><strong>Wynn</strong><br><span style="font-size:13px;color:#6f665c;">Founder &amp; Designer, WynnPages Studio</span></p>
         `,
         primaryCta: { label: 'Claim for $299 AUD Before It Archives', url: previewLink }
       })
@@ -4380,22 +4384,37 @@ function buildClaimBarSnippet(client) {
   const bizName = (rawBiz === rawBiz.toLowerCase()) ? rawBiz.replace(/\b\w/g, (c) => c.toUpperCase()) : rawBiz;
   const cid = (client && client.id) || '';
   const email = (client && client.email) || '';
+  const dealStatus = String((client && (client.dealStatus || client.deal_status)) || 'standard').toLowerCase();
+  const dealExpiresAtRaw = (client && (client.dealExpiresAt || client.deal_expires_at)) || '';
+  const nurtureStep = String((client && (client.nurtureStep || client.nurture_step)) || '').toLowerCase();
+
   const isPaid = Boolean(client && (
     client.paymentStatus === 'paid' ||
+    client.payment_status === 'paid' ||
     client.stage === 'outbound_paid' ||
     client.stage === 'launched' ||
     client.stage === 'site_launched'
   ));
 
-  // Check Flash Deal 50% (only when unpaid)
+  // Check active countdown windows (50% Flash Deal 72h / Final 24h / 48h Self-Unlocked)
   let isFlashDeal = false;
+  let isLast24h = false;
+  let isSelfUnlocked = false;
   let expiresTimestamp = 0;
-  if (!isPaid && client && client.dealStatus === 'flash_deal' && client.dealExpiresAt) {
-    expiresTimestamp = new Date(client.dealExpiresAt).getTime();
-    if (expiresTimestamp > Date.now()) {
-      isFlashDeal = true;
+  if (!isPaid && dealExpiresAtRaw) {
+    const parsedExp = new Date(dealExpiresAtRaw).getTime();
+    if (Number.isFinite(parsedExp) && parsedExp > Date.now()) {
+      expiresTimestamp = parsedExp;
+      const remainingMs = parsedExp - Date.now();
+      if (dealStatus === 'flash_deal') {
+        isFlashDeal = true;
+        if (remainingMs <= 24 * 60 * 60 * 1000) isLast24h = true;
+      } else if (nurtureStep === 'self_unlocked_48h' || nurtureStep === 'restored') {
+        isSelfUnlocked = true;
+      }
     }
   }
+  const hasCountdown = !isPaid && expiresTimestamp > Date.now() && (isFlashDeal || isSelfUnlocked);
 
   const cleanSlug = (client && client.demoSlug) || '';
   const claimHref = isFlashDeal
@@ -4406,11 +4425,14 @@ function buildClaimBarSnippet(client) {
 
   const desktopCtaLabel = isPaid
     ? 'Customise & Go Live'
-    : (isFlashDeal ? 'Claim 50% Deal — $299 AUD' : 'Claim Website — $599 AUD');
+    : (isLast24h
+      ? 'Claim $299 Before Archive'
+      : (isFlashDeal ? 'Claim 50% Deal — $299 AUD' : 'Claim Website — $599 AUD'));
   const mobileCtaLabel = isPaid
     ? 'Setup Site'
     : (isFlashDeal ? 'Claim $299' : 'Claim $599');
   const priceTag = isFlashDeal ? '$299 AUD' : '$599 AUD';
+  const openThemeColor = isPaid ? '#0D2018' : (isLast24h ? '#2B100C' : (isFlashDeal ? '#1C100B' : '#1A110C'));
 
   return `
   <style id="wynn-claim-ribbon-styles">
@@ -4428,6 +4450,22 @@ function buildClaimBarSnippet(client) {
     body.wynn-claim-collapsed header#atelier-header {
       transition: top 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    /* Soft cream bridge immediately beneath open Top Ribbon so scrolling hero images never peek into the 8px gap above the nav pill */
+    .wynn-ribbon-bridge {
+      position: fixed;
+      top: var(--wynn-bar-h, 46px);
+      left: 0;
+      right: 0;
+      height: 18px;
+      z-index: 54;
+      pointer-events: none;
+      background: linear-gradient(180deg, #F7F3EC 0%, rgba(247, 243, 236, 0.92) 48%, rgba(247, 243, 236, 0) 100%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    body.wynn-claim-expanded .wynn-ribbon-bridge {
+      opacity: 1;
+    }
     @media (max-width: 980px) {
       body.wynn-claim-expanded .calc-summary-card {
         top: calc(var(--wynn-bar-h, 44px) + 68px) !important;
@@ -4435,7 +4473,7 @@ function buildClaimBarSnippet(client) {
     }
 
     /* ========================================================================
-       WYNNPAGES QUIET-LUXURY TOP STUDIO RIBBON (ZERO BOTTOM DOCK OVERLAP)
+       WYNNPAGES QUIET-LUXURY TOP STUDIO RIBBON (ALL 4 STAGES + iOS SAFARI SYNC)
        ======================================================================== */
     .claim-bar {
       position: sticky;
@@ -4444,10 +4482,9 @@ function buildClaimBarSnippet(client) {
       right: 0;
       z-index: 999990;
       width: 100%;
+      padding-top: env(safe-area-inset-top, 0px);
       min-height: 46px;
-      background: linear-gradient(90deg, rgba(26, 17, 12, 0.96) 0%, rgba(41, 25, 17, 0.96) 50%, rgba(26, 17, 12, 0.96) 100%) !important;
-      backdrop-filter: blur(18px) saturate(150%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+      background: linear-gradient(90deg, #1A110C 0%, #291911 50%, #1A110C 100%) !important;
       border-bottom: 1px solid rgba(212, 175, 106, 0.42) !important;
       box-shadow: 0 8px 26px -12px rgba(20, 12, 8, 0.48), inset 0 -1px 0 rgba(255, 244, 218, 0.08) !important;
       color: #F7F2E8;
@@ -4456,18 +4493,25 @@ function buildClaimBarSnippet(client) {
       transform: translate3d(0, 0, 0);
       opacity: 1;
       transition:
-        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.28s ease,
-        margin-bottom 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        margin-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
+    .claim-bar[hidden] {
+      display: none !important;
+    }
     .claim-bar.deal-active {
-      background: linear-gradient(90deg, rgba(28, 16, 11, 0.97) 0%, rgba(58, 25, 15, 0.97) 50%, rgba(28, 16, 11, 0.97) 100%) !important;
+      background: linear-gradient(90deg, #1C100B 0%, #3A190F 50%, #1C100B 100%) !important;
       border-bottom: 1px solid rgba(232, 185, 72, 0.72) !important;
-      box-shadow: 0 10px 28px -10px rgba(20, 12, 8, 0.56), 0 1px 16px rgba(232, 185, 72, 0.18) !important;
+      box-shadow: 0 10px 28px -10px rgba(20, 12, 8, 0.56), 0 1px 16px rgba(232, 185, 72, 0.20) !important;
+    }
+    .claim-bar.last24-active {
+      background: linear-gradient(90deg, #2B100C 0%, #4C1710 50%, #2B100C 100%) !important;
+      border-bottom: 1px solid rgba(248, 196, 113, 0.85) !important;
     }
     .claim-bar.claimed-active {
-      background: linear-gradient(90deg, rgba(13, 30, 22, 0.96) 0%, rgba(19, 44, 33, 0.96) 50%, rgba(13, 30, 22, 0.96) 100%) !important;
+      background: linear-gradient(90deg, #0D2018 0%, #132C21 50%, #0D2018 100%) !important;
       border-bottom: 1px solid rgba(52, 211, 153, 0.48) !important;
     }
     .claim-bar.is-collapsed {
@@ -4895,6 +4939,7 @@ function buildClaimBarSnippet(client) {
         display: none;
       }
       .claim-pill-tag.is-deal,
+      .claim-pill-tag.is-urgent,
       .claim-pill-tag.is-paid {
         display: inline-flex;
         padding: 2px 6px;
@@ -4952,9 +4997,43 @@ function buildClaimBarSnippet(client) {
         font-size: 11.5px;
       }
     }
+    .claim-pill-tag.is-urgent {
+      background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+      border-color: rgba(254, 226, 226, 0.75);
+      color: #FFFFFF;
+      animation: claim-urgent-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes claim-urgent-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 12px 1px rgba(248, 113, 113, 0.65); }
+    }
+    .claim-popover-cd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(232, 185, 72, 0.12);
+      border: 1px solid rgba(232, 185, 72, 0.38);
+      margin-bottom: 12px;
+      font-size: 11px;
+      color: #FCE2A6;
+    }
+    .claim-popover-cd strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 12px;
+      color: #FFFFFF;
+    }
+    .claim-mobile-cd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      color: #FCE2A6;
+      font-weight: 700;
+    }
   </style>
 
-  <aside id="wynn-claim-bar" class="claim-bar ${isFlashDeal ? 'deal-active' : ''} ${isPaid ? 'claimed-active' : ''}" aria-label="WynnPages Studio Website Preview">
+  <div class="wynn-ribbon-bridge" aria-hidden="true"></div>
+  <aside id="wynn-claim-bar" class="claim-bar ${isFlashDeal ? 'deal-active' : ''} ${isLast24h ? 'last24-active' : ''} ${isPaid ? 'claimed-active' : ''}" data-open-theme="${openThemeColor}" aria-label="WynnPages Studio Website Preview">
     <div class="claim-ribbon-inner">
       <div class="claim-left">
         <div class="claim-meta">
@@ -4966,15 +5045,17 @@ function buildClaimBarSnippet(client) {
               <span class="claim-sub-mobile">100% yours &bull; Ready to launch</span>
             </div>
           ` : `
-            ${isFlashDeal
-              ? '<span class="claim-pill-tag is-deal">50% Off</span>'
-              : '<span class="claim-pill-tag">Preview</span>'}
+            ${isLast24h
+              ? '<span class="claim-pill-tag is-urgent">Final 24h</span>'
+              : (isFlashDeal
+                ? '<span class="claim-pill-tag is-deal">50% Off</span>'
+                : (isSelfUnlocked ? '<span class="claim-pill-tag is-deal">48h Access</span>' : '<span class="claim-pill-tag">Preview</span>'))}
             <div class="claim-copy-stack">
               <strong class="claim-biz-highlight">${bizName}</strong>
-              <span class="claim-sub-note">${isFlashDeal ? '72-hr flash offer • $299 AUD flat, $0/mth' : 'Tailored with your brand, photos &amp; domain • $0/mth'}</span>
-              <span class="claim-sub-mobile">${isFlashDeal ? '72-hr offer • $0/mth forever' : 'Bespoke preview • $0/mth'}</span>
+              <span class="claim-sub-note">${isLast24h ? 'Last chance • $299 AUD flat (Save $300), $0/mth' : (isFlashDeal ? '72-hr flash offer • $299 AUD flat, $0/mth' : (isSelfUnlocked ? '48-hour unlocked preview • $599 AUD flat, $0/mth' : 'Tailored with your brand, projects &amp; domain • $0/mth'))}</span>
+              <span class="claim-sub-mobile">${hasCountdown ? '<span class="claim-mobile-cd" id="claim-cd-mobile">Ends in --h:--m:--s</span>' : 'Bespoke preview &bull; $0/mth'}</span>
             </div>
-            ${isFlashDeal ? '<span class="claim-cd-pill" id="claim-cd-display">--h : --m : --s</span>' : ''}
+            ${hasCountdown ? '<span class="claim-cd-pill" id="claim-cd-display">--h:--m:--s</span>' : ''}
           `}
         </div>
       </div>
@@ -5004,12 +5085,18 @@ function buildClaimBarSnippet(client) {
   </aside>
 
   <div id="wynn-claim-popover" class="claim-popover" role="dialog" aria-label="Website preview details">
-    <span class="claim-popover-kicker">${isPaid ? 'Officially Claimed' : (isFlashDeal ? '72-Hour Atelier Sponsorship' : 'WynnPages Studio Preview')}</span>
+    <span class="claim-popover-kicker">${isPaid ? 'Officially Claimed' : (isLast24h ? 'Final 24 Hours • 50% Off' : (isFlashDeal ? '72-Hour Atelier Sponsorship' : (isSelfUnlocked ? '48-Hour Unlocked Access' : 'WynnPages Studio Preview')))}</span>
     <p class="claim-popover-title">Bespoke website crafted for ${bizName}</p>
+    ${hasCountdown ? `
+      <div class="claim-popover-cd">
+        <span>${isFlashDeal ? '50% Off window ends in:' : 'Preview window ends in:'}</span>
+        <strong id="claim-cd-popover">--h:--m:--s</strong>
+      </div>
+    ` : ''}
     <ul class="claim-popover-list">
       <li><span class="claim-popover-check">✓</span><span>All sample text &amp; photos are 100% replaced with your real branding, projects &amp; pricing.</span></li>
       <li><span class="claim-popover-check">✓</span><span>Custom <strong>.com.au</strong> domain connection &amp; high-speed Australian SSL hosting included.</span></li>
-      <li><span class="claim-popover-check">✓</span><span><strong>${priceTag}</strong> one-off flat fee &mdash; $0/month forever &amp; 100% ownership.</span></li>
+      <li><span class="claim-popover-check">✓</span><span><strong>${priceTag}</strong> one-off flat fee${isFlashDeal ? ' <span style="text-decoration:line-through;opacity:0.6;">$599 AUD</span>' : ''} &mdash; $0/month forever &amp; 100% ownership.</span></li>
     </ul>
     <div class="claim-popover-foot">
       <a href="https://wynnpages.com.au" target="_blank" rel="noopener" class="claim-popover-studio">wynnpages.com.au &nearr;</a>
@@ -5021,8 +5108,8 @@ function buildClaimBarSnippet(client) {
   </div>
 
   <button type="button" id="wynn-claim-restore" class="claim-restore-tab" aria-label="Show website preview bar">
-    <span class="claim-restore-dot"></span>
-    <span>${isPaid ? 'Setup Site' : (isFlashDeal ? 'Claim <span class="claim-restore-price">$299</span>' : 'Claim <span class="claim-restore-price">$599</span>')}</span>
+    <span class="claim-restore-dot" style="${isPaid ? 'background:#34D399;box-shadow:0 0 8px rgba(52,211,153,0.9);' : (isFlashDeal ? 'background:#F87171;box-shadow:0 0 8px rgba(248,113,113,0.9);' : '')}"></span>
+    <span>${isPaid ? 'Setup Site' : (isLast24h ? 'Final 24h <span class="claim-restore-price">$299</span>' : (isFlashDeal ? '50% Off <span class="claim-restore-price">$299</span>' : 'Claim <span class="claim-restore-price">$599</span>'))}</span>
   </button>
 
   <script>
@@ -5034,8 +5121,23 @@ function buildClaimBarSnippet(client) {
       var popover = document.getElementById('wynn-claim-popover');
       if (!bar || !collapseBtn || !restoreBtn) return;
 
+      // Keep iOS Safari Dynamic Island / Status Bar color 100% synchronized with Ribbon open/closed state
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      var origThemeColor = (themeMeta && themeMeta.getAttribute('content')) || '#F7F3EC';
+      var openThemeColor = bar.getAttribute('data-open-theme') || '#1A110C';
+      var hideTimer = null;
+
+      function setThemeColor(hex) {
+        if (!themeMeta) {
+          themeMeta = document.createElement('meta');
+          themeMeta.setAttribute('name', 'theme-color');
+          document.head.appendChild(themeMeta);
+        }
+        themeMeta.setAttribute('content', hex);
+      }
+
       function syncBarHeight() {
-        var h = bar.classList.contains('is-collapsed') ? 0 : Math.round(bar.getBoundingClientRect().height || 46);
+        var h = (bar.hidden || bar.classList.contains('is-collapsed')) ? 0 : Math.round(bar.getBoundingClientRect().height || 46);
         document.documentElement.style.setProperty('--wynn-bar-h', h + 'px');
         if (h > 0) document.documentElement.style.setProperty('--wynn-bar-raw-h', h + 'px');
       }
@@ -5046,18 +5148,42 @@ function buildClaimBarSnippet(client) {
         infoBtn.setAttribute('aria-expanded', String(Boolean(open)));
       }
 
-      function setCollapsed(collapsed) {
+      function setCollapsed(collapsed, immediate) {
         var isColl = Boolean(collapsed);
-        if (isColl) setPopoverOpen(false);
-        bar.classList.toggle('is-collapsed', isColl);
-        restoreBtn.classList.toggle('visible', isColl);
-        document.body.classList.toggle('wynn-claim-expanded', !isColl);
-        document.body.classList.toggle('wynn-claim-collapsed', isColl);
-        syncBarHeight();
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+        if (isColl) {
+          setPopoverOpen(false);
+          setThemeColor(origThemeColor);
+          bar.classList.add('is-collapsed');
+          restoreBtn.classList.add('visible');
+          document.body.classList.remove('wynn-claim-expanded');
+          document.body.classList.add('wynn-claim-collapsed');
+          syncBarHeight();
+          if (immediate) {
+            bar.hidden = true;
+          } else {
+            // Truly remove from iOS Safari top-edge sampler after slide-up completes
+            hideTimer = setTimeout(function() {
+              if (bar.classList.contains('is-collapsed')) {
+                bar.hidden = true;
+                syncBarHeight();
+              }
+            }, 350);
+          }
+        } else {
+          bar.hidden = false;
+          void bar.offsetHeight;
+          bar.classList.remove('is-collapsed');
+          restoreBtn.classList.remove('visible');
+          document.body.classList.add('wynn-claim-expanded');
+          document.body.classList.remove('wynn-claim-collapsed');
+          setThemeColor(openThemeColor);
+          syncBarHeight();
+        }
       }
 
-      // Always start sleekly open at the top — zero obstruction to hero or bottom Call/SMS dock
-      setCollapsed(false);
+      // Start open at the top — zero obstruction to hero or bottom Call/SMS dock
+      setCollapsed(false, true);
       window.addEventListener('resize', syncBarHeight, { passive: true });
       if (typeof ResizeObserver !== 'undefined') {
         try { new ResizeObserver(syncBarHeight).observe(bar); } catch (_) {}
@@ -5066,11 +5192,11 @@ function buildClaimBarSnippet(client) {
       collapseBtn.addEventListener('click', function(ev) {
         ev.preventDefault();
         ev.stopPropagation();
-        setCollapsed(true);
+        setCollapsed(true, false);
       });
 
       restoreBtn.addEventListener('click', function() {
-        setCollapsed(false);
+        setCollapsed(false, false);
       });
 
       if (infoBtn && popover) {
@@ -5092,7 +5218,7 @@ function buildClaimBarSnippet(client) {
         });
       }
 
-      // Preserve merged phone icon into Nail Salon sticky header "Book Visit" button
+      // Preserve merged phone icon into legacy sticky header "Book Visit" button
       try {
         var hdrBookBtn = document.querySelector('#atelier-header button[data-open-booking], header button[data-open-booking]');
         if (hdrBookBtn) {
@@ -5114,7 +5240,7 @@ function buildClaimBarSnippet(client) {
       } catch (_) {}
     })();
   </script>
-  ${isFlashDeal ? `
+  ${hasCountdown ? `
   <script>
     (function(){
       var exp = ${expiresTimestamp};
@@ -5122,8 +5248,12 @@ function buildClaimBarSnippet(client) {
       function updateCd() {
         var diff = exp - Date.now();
         var el = document.getElementById('claim-cd-display');
+        var elMob = document.getElementById('claim-cd-mobile');
+        var elPop = document.getElementById('claim-cd-popover');
         if (diff <= 0) {
           if (el) el.textContent = 'Expired';
+          if (elMob) elMob.textContent = 'Offer expired';
+          if (elPop) elPop.textContent = 'Expired';
           setTimeout(function(){ window.location.reload(); }, 2500);
           return;
         }
@@ -5135,7 +5265,9 @@ function buildClaimBarSnippet(client) {
                   (hours < 10 ? '0' : '') + hours + 'h:' +
                   (mins < 10 ? '0' : '') + mins + 'm:' +
                   (secs < 10 ? '0' : '') + secs + 's';
-        if (el) el.textContent = str;
+        if (el) el.textContent = '⏳ ' + str;
+        if (elMob) elMob.textContent = '⏳ ' + str;
+        if (elPop) elPop.textContent = str;
       }
       updateCd();
       setInterval(updateCd, 1000);
@@ -5769,17 +5901,22 @@ async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templa
 
   const tplKey = String(templateKey || client.demoPalette || '').trim();
   const searchCtx = `${slug} ${client.businessName || ''} ${client.name || ''} ${client.industry || ''}`;
-  const isTradie = tplKey.startsWith('tradie-') || /(water|plumb|drain|gas|elec|build|construct|tile|tiling|roof|carpenter|concret|tradie|hvac|paint|solar|fenc|landscap|tool|hardware|civil|commercial)/i.test(searchCtx);
+  const isLandscaping = tplKey === 'tradie-craft-landscaping' || /(landscap|garden|outdoor|paving|paver|pergola|deck|retaining|turf|lawn|poolscape|sandstone|courtyard|horticult)/i.test(searchCtx);
+  const isTradie = isLandscaping || tplKey.startsWith('tradie-') || /(water|plumb|drain|gas|elec|build|construct|tile|tiling|roof|carpenter|concret|tradie|hvac|paint|solar|fenc|tool|hardware|civil|commercial)/i.test(searchCtx);
 
-  let assetPath = '/templates/nails-atelier.html';
-  if (tplKey === 'tradie-craft-landscaping') {
+  let assetPath = '/templates/tradie-master/4-craft-landscaping.html';
+  if (tplKey.startsWith('nails-')) {
+    assetPath = '/templates/nails-atelier.html';
+  } else if (isLandscaping) {
     assetPath = '/templates/tradie-master/4-craft-landscaping.html';
-  } else if (tplKey === 'tradie-luxury' || (!tplKey.startsWith('tradie-') && isTradie && /(build|architect|renov|luxury|home|interior|landscap|carpenter)/i.test(searchCtx))) {
+  } else if (tplKey === 'tradie-luxury' || (!tplKey.startsWith('tradie-') && isTradie && /(build|architect|renov|luxury|home|interior|carpenter)/i.test(searchCtx))) {
     assetPath = '/templates/tradie-master/2-luxury-builder.html';
   } else if (tplKey === 'tradie-b2b' || (!tplKey.startsWith('tradie-') && isTradie && /(tile|tiling|commercial|civil|concret|steel|screed|waterproof|b2b|tool|hardware)/i.test(searchCtx))) {
     assetPath = '/templates/tradie-master/3-b2b-contractor.html';
-  } else if (tplKey === 'tradie-emergency' || isTradie) {
+  } else if (tplKey === 'tradie-emergency') {
     assetPath = '/templates/tradie-master/1-emergency-plumber.html';
+  } else if (/(nail|manicure|pedicure|lash|brow|salon|beauty|spa)/i.test(searchCtx)) {
+    assetPath = '/templates/nails-atelier.html';
   }
 
   try {
@@ -5807,12 +5944,24 @@ async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templa
     const sPhone = (client.phone || client.displayPhone || '1300999999').replace(/[^0-9+]/g, '');
 
     if (assetPath.includes('tradie-master')) {
-      html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeBiz} | Official Website</title>`);
+      html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeBiz} | Architectural Landscaping &amp; Outdoor Living</title>`);
       html = html.replace(/<span class="brand-monogram">A<\/span>/g, `<span class="brand-monogram">${initial}</span>`);
       html = html.replace(/RAPID PLUMBING|AURA ARCHITECTURE|APEX COMM-TILING|ELITE BUILDERS|Alder &amp; Stone Landscapes|Alder & Stone Landscapes|Alder &amp; Stone|Alder & Stone/g, safeBiz);
+      html = html.replace(/https:\/\/alderstone\.wynnpages\.com\.au\/?/gi, `https://${slug}.wynnpages.com.au/`);
       html = html.replace(/1300 999 999|1800 123 456/g, dPhone);
       html = html.replace(/tel:1300999999|tel:1800123456/g, `tel:${sPhone}`);
       html = html.replace(/sms:1300999999|sms:1800123456/g, `sms:${sPhone}`);
+      // Tailor region label & Google rating when real Google Maps lead data is present
+      const rawAddr = String(client.businessAddress || client.address || '').trim();
+      const auMatch = rawAddr.match(/([A-Za-z\s]+),?\s+(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)\s*(\d{4})?/i);
+      if (auMatch) {
+        const cleanRegion = `${auMatch[1].trim().toUpperCase()}, ${auMatch[2].toUpperCase()}`;
+        html = html.replace(/SOUTH EAST QUEENSLAND/g, cleanRegion);
+      }
+      if (client.googleRating && Number(client.googleRating) >= 4) {
+        const rc = client.googleReviewCount ? `${client.googleReviewCount}+ Local Reviews` : 'Verified Google Reviews';
+        html = html.replace(/4\.9 Google Rating \(80\+ QLD Homes\)/g, `${Number(client.googleRating).toFixed(1)} Google Rating (${rc})`);
+      }
     } else {
       const pal = ['01', '02', '03', '04', '05'].includes(tplKey.replace('nails-', '')) ? tplKey.replace('nails-', '') : '01';
       html = html.replace(/data-palette="0[1-5]"/, `data-palette="${pal}"`);
@@ -5830,7 +5979,9 @@ async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templa
       slug,
       customerId: client.id || '',
       businessName: bizName,
-      palette: tplKey || (isTradie ? 'tradie-emergency' : '01'),
+      industry: isLandscaping ? 'landscaping' : (client.industry || ''),
+      template: assetPath.includes('4-craft-landscaping') ? 'tradie-craft-landscaping' : (tplKey || 'tradie-craft-landscaping'),
+      palette: tplKey || (isLandscaping ? 'tradie-craft-landscaping' : (isTradie ? 'tradie-emergency' : '01')),
       uploadedAt: nowIso,
       filesCount: 1,
       filesList: ['/index.html']
@@ -5915,8 +6066,26 @@ async function serveClientSpecialSeoOrAsset({ slug, client, reqPath, url, reques
       }
 
       let finalHtml = ensureClientHtmlSeoTags(rawHtml, resolvedClient, url, isPathDemo, cleanSlug);
-      if (!isLiveDomain && (!isStudioShowcase || forceBar) && (!resolvedClient || resolvedClient.stage !== 'launched' || forceBar)) {
-        finalHtml = injectClaimBarIntoHtml(finalHtml, resolvedClient || { businessName: slug, demoSlug: cleanSlug });
+      const barParam = String(url.searchParams.get('bar') || '').toLowerCase();
+      const hasBarPreview = ['1', 'deal', 'last24', 'paid'].includes(barParam) || Boolean(forceBar);
+      if (!isLiveDomain && (!isStudioShowcase || hasBarPreview) && (!resolvedClient || resolvedClient.stage !== 'launched' || hasBarPreview)) {
+        let barClient = { ...(resolvedClient || { businessName: slug, demoSlug: cleanSlug }) };
+        // Studio QA preview overrides (?bar=deal, ?bar=last24, ?bar=paid) to inspect every funnel stage live
+        if (barParam === 'deal') {
+          barClient.paymentStatus = 'unpaid';
+          barClient.stage = 'outbound_pitched';
+          barClient.dealStatus = 'flash_deal';
+          barClient.dealExpiresAt = new Date(Date.now() + 71 * 3600 * 1000).toISOString();
+        } else if (barParam === 'last24') {
+          barClient.paymentStatus = 'unpaid';
+          barClient.stage = 'outbound_pitched';
+          barClient.dealStatus = 'flash_deal';
+          barClient.dealExpiresAt = new Date(Date.now() + 14 * 3600 * 1000).toISOString();
+        } else if (barParam === 'paid') {
+          barClient.paymentStatus = 'paid';
+          barClient.stage = 'outbound_paid';
+        }
+        finalHtml = injectClaimBarIntoHtml(finalHtml, barClient);
       }
       return new Response(finalHtml, {
         status: 200,
@@ -7127,7 +7296,8 @@ export default {
         }
       }
 
-      const forceBar = url.searchParams.get('bar') === '1';
+      const barMode = String(url.searchParams.get('bar') || '').toLowerCase();
+      const forceBar = ['1', 'deal', 'last24', 'paid'].includes(barMode);
       const kvOrSeoRes = await serveClientSpecialSeoOrAsset({
         slug: targetSlug,
         client: null,
@@ -10981,29 +11151,44 @@ export default {
 
         const action = body.action || 'scan';
 
-        // Helper: classify industry
+        // Helper: classify Australian Landscaping & Outdoor Construction sub-industry
         const classifyLeadIndustry = (rawInd, kw = '', nm = '') => {
-          if (rawInd && ['nails', 'hair', 'lash_brow', 'spa', 'dining', 'other'].includes(rawInd)) {
+          if (rawInd && ['landscaping', 'paving_stone', 'pergola_deck', 'pool_landscape', 'garden_design', 'other_tradie'].includes(rawInd)) {
             return rawInd;
           }
           const text = `${kw} ${nm}`.toLowerCase();
-          if (/(nail|nails|manicure|pedicure|biab|acrylic|gel polish)/.test(text)) return 'nails';
-          if (/(hair|barber|haircut|salon|stylist|balayage|barbershop)/.test(text)) return 'hair';
-          if (/(lash|brow|eyebrow|microblading|eyelash|lamination)/.test(text)) return 'lash_brow';
-          if (/(spa|massage|facial|skin care|wellness|dermal|clinic)/.test(text)) return 'spa';
-          if (/(cafe|coffee|restaurant|dining|bakery|bistro|bar|food)/.test(text)) return 'dining';
-          return 'other';
+          if (/(pool|poolscape|poolside|coping)/.test(text)) return 'pool_landscape';
+          if (/(pergola|deck|decking|gazebo|patio|verandah|alfresco|timber|carpenter)/.test(text)) return 'pergola_deck';
+          if (/(paving|paver|retaining|sandstone|stone|masonry|driveway|concrete|earthwork|excavat)/.test(text)) return 'paving_stone';
+          if (/(design|architect|courtyard|horticult|garden design|construct)/.test(text)) return 'garden_design';
+          if (/(landscap|turf|lawn|garden|outdoor|backyard|fencing|irrigation)/.test(text)) return 'landscaping';
+          return 'other_tradie';
         };
 
         const getLeadIndustryLabel = (ind) => {
           switch (ind) {
-            case 'nails': return '💅 Nails & Beauty';
-            case 'hair': return '💇 Hair & Barber';
-            case 'lash_brow': return '👁️ Lash & Brow';
-            case 'spa': return '💆 Day Spa & Massage';
-            case 'dining': return '☕ Cafe & Dining';
-            default: return '✨ Ngành Khác';
+            case 'landscaping': return '🌿 Landscaping & Outdoor';
+            case 'paving_stone': return '🪨 Paving & Retaining';
+            case 'pergola_deck': return '🪵 Pergolas & Decking';
+            case 'pool_landscape': return '💧 Pool Landscaping';
+            case 'garden_design': return '🌳 Garden Design & Build';
+            default: return '🏗️ Outdoor Construction';
           }
+        };
+
+        const isValidAuPhone = (rawPhone) => {
+          const digits = String(rawPhone || '').replace(/[^\d]/g, '');
+          if (!digits || digits.length < 8) return false;
+          // AU mobile (04xx / 614xx), AU landline (02/03/07/08 / 612/3/7/8), or 1300/1800
+          return /^(?:04|614)\d{8}$/.test(digits) ||
+            /^(?:0[2378]|61[2378])\d{8}$/.test(digits) ||
+            /^(?:1300|1800)\d{6}$/.test(digits) ||
+            /^13\d{4}$/.test(digits);
+        };
+
+        const isAuMobilePhone = (rawPhone) => {
+          const digits = String(rawPhone || '').replace(/[^\d]/g, '');
+          return /^(?:04|614)\d{8}$/.test(digits);
         };
 
         const computeLeadStats = (leadsArr = []) => {
@@ -11012,17 +11197,18 @@ export default {
             hotNoWeb: 0,
             socialBooking: 0,
             customWeb: 0,
+            mobileSmsReady: 0,
             imported: 0,
             unimported: 0
           };
           const industryCounts = {
             all: leadsArr.length,
-            nails: 0,
-            hair: 0,
-            lash_brow: 0,
-            spa: 0,
-            dining: 0,
-            other: 0
+            landscaping: 0,
+            paving_stone: 0,
+            pergola_deck: 0,
+            pool_landscape: 0,
+            garden_design: 0,
+            other_tradie: 0
           };
 
           for (const l of leadsArr) {
@@ -11033,11 +11219,13 @@ export default {
             else if (l.leadType === 'social_booking_only') stats.socialBooking++;
             else stats.customWeb++;
 
-            const ind = l.industry || 'other';
+            if (isAuMobilePhone(l.phone)) stats.mobileSmsReady++;
+
+            const ind = l.industry || 'other_tradie';
             if (industryCounts[ind] !== undefined) {
               industryCounts[ind]++;
             } else {
-              industryCounts.other++;
+              industryCounts.other_tradie++;
             }
           }
           return { stats, industryCounts };
@@ -11049,7 +11237,7 @@ export default {
             if (Boolean(a.imported) !== Boolean(b.imported)) {
               return a.imported ? 1 : -1;
             }
-            // Higher priority score first (Hot Lead 3 -> Social 2 -> Custom Web 1)
+            // Higher priority score first (Mobile + No Web > Mobile + Directory > Landline + No Web > Landline + Directory)
             if ((b.priorityScore || 0) !== (a.priorityScore || 0)) {
               return (b.priorityScore || 0) - (a.priorityScore || 0);
             }
@@ -11088,11 +11276,14 @@ export default {
         }
 
         const persistLeads = async (leadsToSave) => {
+          const ops = [];
           if (dbLh) {
-            await mirrorLeadHunterToD1(env, leadsToSave);
-          } else if (env && env.WYNN_KV) {
-            await env.WYNN_KV.put('studio_lead_hunter_db', JSON.stringify(leadsToSave)).catch(() => {});
+            ops.push(mirrorLeadHunterToD1(env, leadsToSave));
           }
+          if (env && env.WYNN_KV) {
+            ops.push(env.WYNN_KV.put('studio_lead_hunter_db', JSON.stringify(leadsToSave)).catch(() => {}));
+          }
+          if (ops.length) await Promise.all(ops);
         };
 
         // ACTION 1: LIST STORED LEADS (Immediate cached read)
@@ -11207,14 +11398,18 @@ export default {
           );
         }
 
-        const keyword = (body.keyword || 'Nail Salon').trim();
+        const keyword = (body.keyword || 'Landscaper').trim();
         const location = (body.location || 'Brisbane QLD').trim();
-        const rawSelectedIndustry = (body.industry || '').trim();
+        const rawSelectedIndustry = (body.industry || 'landscaping').trim();
         const minRating = parseFloat(body.minRating) || 0;
-        const textQuery = `${keyword} in ${location}`;
+        const requirePhone = body.requirePhone !== false && body.requirePhone !== 'false';
+        const noCustomWebsiteOnly = body.noCustomWebsiteOnly !== false && body.noCustomWebsiteOnly !== 'false';
+        const textQuery = `${keyword} in ${location} Australia`;
 
         // Call Google Places API (New): places.googleapis.com/v1/places:searchText
+        // Paginate up to 3 pages (up to 60 raw Google Maps results) so strict Phone + No-Website filtering yields rich batches!
         const fieldMask = [
+          'nextPageToken',
           'places.id',
           'places.displayName',
           'places.formattedAddress',
@@ -11228,29 +11423,52 @@ export default {
           'places.reviews',
           'places.photos',
           'places.parkingOptions',
-          'places.editorialSummary'
+          'places.editorialSummary',
+          'places.businessStatus',
+          'places.types'
         ].join(',');
 
-        const gRes = await fetch('https://places.googleapis.com/v1/places:searchText', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Goog-Api-Key': effectivePlacesKey,
-            'X-Goog-FieldMask': fieldMask
-          },
-          body: JSON.stringify({
-            textQuery,
-            maxResultCount: 20
-          })
-        });
-
         let rawPlaces = [];
-        if (gRes.ok) {
-          const gData = await gRes.json();
-          rawPlaces = Array.isArray(gData.places) ? gData.places : [];
-        } else {
-          const gErr = await gRes.json().catch(() => ({}));
-          const errMsg = gErr.error?.message || `Google Places API HTTP ${gRes.status}`;
+        let pageToken = '';
+        let firstPageErr = null;
+        let firstPageStatus = 200;
+
+        for (let pageIdx = 0; pageIdx < 3; pageIdx++) {
+          const reqPayload = {
+            textQuery,
+            maxResultCount: 20,
+            regionCode: 'AU'
+          };
+          if (pageToken) reqPayload.pageToken = pageToken;
+
+          const gRes = await fetch('https://places.googleapis.com/v1/places:searchText', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Goog-Api-Key': effectivePlacesKey,
+              'X-Goog-FieldMask': fieldMask
+            },
+            body: JSON.stringify(reqPayload)
+          });
+
+          if (gRes.ok) {
+            const gData = await gRes.json().catch(() => ({}));
+            const batch = Array.isArray(gData.places) ? gData.places : [];
+            rawPlaces = rawPlaces.concat(batch);
+            pageToken = gData.nextPageToken || '';
+            if (!pageToken || batch.length === 0) break;
+          } else {
+            if (pageIdx === 0) {
+              firstPageStatus = gRes.status;
+              firstPageErr = await gRes.json().catch(() => ({}));
+            }
+            break;
+          }
+        }
+
+        if (rawPlaces.length === 0 && firstPageErr) {
+          const gErr = firstPageErr;
+          const errMsg = gErr.error?.message || `Google Places API HTTP ${firstPageStatus}`;
 
           // Try smart fallback to legacy Places API if Places API (New) is not enabled on project
           let legacySucceeded = false;
@@ -11273,16 +11491,17 @@ export default {
                 reviews: []
               }));
 
-              // Enrich top 10 with Place Details (website, phone, hours, reviews)
-              const enrichPromises = rawPlaces.slice(0, 10).map(async (p) => {
+              // Enrich up to 20 with Place Details (website, phone, hours, reviews)
+              const enrichPromises = rawPlaces.map(async (p) => {
                 try {
                   const dRes = await fetch(
-                    `https://maps.googleapis.com/maps/api/place/details/json?place_id=${p.id}&fields=name,formatted_phone_number,international_phone_number,website,opening_hours,reviews&key=${encodeURIComponent(effectivePlacesKey)}`
+                    `https://maps.googleapis.com/maps/api/place/details/json?place_id=${p.id}&fields=name,formatted_phone_number,international_phone_number,website,opening_hours,reviews,business_status&key=${encodeURIComponent(effectivePlacesKey)}`
                   );
                   const dData = await dRes.json().catch(() => ({}));
                   if (dData.result) {
                     p.nationalPhoneNumber = dData.result.formatted_phone_number || dData.result.international_phone_number || '';
                     p.websiteUri = dData.result.website || '';
+                    p.businessStatus = dData.result.business_status || '';
                     if (dData.result.opening_hours?.weekday_text) {
                       p.regularOpeningHours.weekdayDescriptions = dData.result.opening_hours.weekday_text;
                     }
@@ -11320,56 +11539,45 @@ export default {
           }
         }
 
-        // Classify & Process Leads
-        const socialRegex = /(facebook\.com|instagram\.com|linktr\.ee|fresha\.com|timely\.com|square\.site|booksy\.com|heygoldie\.com|vagaro\.com|tiktok\.com|ovatu\.com|appointfix\.com|glossgenius\.com)/i;
+        // Strict Landscaping Qualification & Social/Tradie-Directory Detection
+        // Businesses linking ONLY to Facebook, Instagram, HiPages, Oneflare, YellowPages, TrueLocal, etc. DO NOT have their own website!
+        const nonCustomSiteRegex = /(facebook\.com|fb\.com|m\.facebook\.com|instagram\.com|linktr\.ee|hipages\.com\.au|serviceseeking\.com\.au|oneflare\.com\.au|airtasker\.com|truelocal\.com\.au|yellowpages\.com\.au|localsearch\.com\.au|yelp\.com|bark\.com|houzz\.com\.au|houzz\.com|tiktok\.com|linkedin\.com|business\.site|wixsite\.com|google\.com\/maps|g\.page|gumtree\.com\.au|wordofmouth\.com\.au|startlocal\.com\.au|hotfrog\.com\.au|australianplanet\.com)/i;
+        // Exclude big-box retail stores, bulk soil/mulch yards, public parks & closed businesses
+        const nonContractorRegex = /\b(bunnings|mitre\s*10|stratco|flower\s*power|botanic\s*garden|national\s*park|regional\s*park|council\s*park|cemetery|golf\s*course|landscape\s*suppl|soil\s*suppl|sand\s*(?:&|and)\s*gravel|mulch\s*yard|quarry|hardware\s*store|plant\s*nursery|garden\s*centre|garden\s*center)\b/i;
 
-        const newProcessed = rawPlaces.map((p) => {
-          const name = p.displayName?.text || p.name || '';
-          const address = p.formattedAddress || '';
-          const phone = p.nationalPhoneNumber || p.internationalPhoneNumber || '';
+        let skippedHasWebsite = 0;
+        let skippedNoPhone = 0;
+        let skippedNonContractor = 0;
+        let skippedLowRating = 0;
+
+        const newProcessed = [];
+        for (const p of rawPlaces) {
+          if (p.businessStatus && p.businessStatus !== 'OPERATIONAL') {
+            skippedNonContractor++;
+            continue;
+          }
+          const name = (p.displayName?.text || p.name || '').trim();
+          const address = (p.formattedAddress || '').trim();
+          const phone = (p.nationalPhoneNumber || p.internationalPhoneNumber || '').trim();
           const rating = typeof p.rating === 'number' ? p.rating : 0;
           const userRatingCount = typeof p.userRatingCount === 'number' ? p.userRatingCount : 0;
           const website = (p.websiteUri || '').trim();
 
-          // Top 3 Five-Star Reviews
-          const rawReviews = Array.isArray(p.reviews) ? p.reviews : [];
-          const topReviews = rawReviews
-            .filter((r) => (r.rating || 0) >= 4)
-            .slice(0, 3)
-            .map((r) => ({
-              author: r.authorAttribution?.displayName || 'Local Regular',
-              rating: r.rating || 5,
-              text: (r.text?.text || r.text || '').trim().slice(0, 280)
-            }));
-
-          // Opening Hours
-          const weekdayDescriptions = Array.isArray(p.regularOpeningHours?.weekdayDescriptions)
-            ? p.regularOpeningHours.weekdayDescriptions
-            : [];
-
-          // Real Client Photos (Places API New)
-          const rawPhotos = Array.isArray(p.photos) ? p.photos : [];
-          const photos = rawPhotos.slice(0, 8).map((ph) => ph.name);
-
-          // Parking Info
-          let parkingInfo = '';
-          if (p.parkingOptions) {
-            const opts = [];
-            if (p.parkingOptions.freeParkingLot) opts.push('Free parking lot');
-            if (p.parkingOptions.freeStreetParking) opts.push('Free street parking');
-            if (p.parkingOptions.paidParkingLot) opts.push('Paid parking lot');
-            if (p.parkingOptions.paidStreetParking) opts.push('Paid street parking');
-            if (p.parkingOptions.valetParking) opts.push('Valet parking');
-            parkingInfo = opts.join(', ');
+          if (!name || nonContractorRegex.test(name)) {
+            skippedNonContractor++;
+            continue;
           }
 
-          // Editorial Summary
-          const editorialSummary = (p.editorialSummary?.text || p.editorialSummary || '').trim();
+          // Strict Rule 1: MUST have a valid Australian phone number
+          const hasPhone = isValidAuPhone(phone);
+          if (requirePhone && !hasPhone) {
+            skippedNoPhone++;
+            continue;
+          }
 
-          // Classification
+          // Strict Rule 2: Classify website ownership — reject custom websites when noCustomWebsiteOnly is active
           let leadType = 'custom_web';
           let statusBadge = '⚪ Đã có Web riêng';
-          let priorityScore = 1;
           let bookingOrSocialLink = '';
           let instagram = '';
           let facebook = '';
@@ -11378,19 +11586,54 @@ export default {
           if (!website) {
             leadType = 'hot_lead_no_web';
             statusBadge = '🔴 Chưa có Web (Hot Lead)';
-            priorityScore = 3;
-          } else if (socialRegex.test(website)) {
+          } else if (nonCustomSiteRegex.test(website)) {
             leadType = 'social_booking_only';
-            statusBadge = '🟡 Chỉ dùng MXH / Link Booking';
-            priorityScore = 2;
+            statusBadge = /hipages|oneflare|serviceseeking|truelocal|yellowpages|localsearch|houzz/i.test(website)
+              ? '🟡 Chỉ dùng HiPages / Danh bạ (Chưa có Web)'
+              : '🟡 Chỉ dùng FB / IG (Chưa có Web)';
             bookingOrSocialLink = website;
             if (/instagram\.com/i.test(website)) instagram = website;
-            if (/facebook\.com/i.test(website)) facebook = website;
+            if (/facebook\.com|fb\.com/i.test(website)) facebook = website;
+          } else if (noCustomWebsiteOnly) {
+            skippedHasWebsite++;
+            continue;
           }
+
+          if (minRating > 0 && rating > 0 && rating < minRating) {
+            skippedLowRating++;
+            continue;
+          }
+
+          const isMobile = isAuMobilePhone(phone);
+          // Priority: Mobile + No Web (5) > Mobile + Directory/Social (4) > Landline + No Web (3) > Landline + Directory/Social (2) > Custom Web (1)
+          const priorityScore = leadType === 'hot_lead_no_web'
+            ? (isMobile ? 5 : 3)
+            : (leadType === 'social_booking_only' ? (isMobile ? 4 : 2) : 1);
+
+          // Top 3 Five-Star Reviews
+          const rawReviews = Array.isArray(p.reviews) ? p.reviews : [];
+          const topReviews = rawReviews
+            .filter((r) => (r.rating || 0) >= 4)
+            .slice(0, 3)
+            .map((r) => ({
+              author: r.authorAttribution?.displayName || 'Local Homeowner',
+              rating: r.rating || 5,
+              text: (r.text?.text || r.text || '').trim().slice(0, 280)
+            }));
+
+          const weekdayDescriptions = Array.isArray(p.regularOpeningHours?.weekdayDescriptions)
+            ? p.regularOpeningHours.weekdayDescriptions
+            : [];
+
+          const rawPhotos = Array.isArray(p.photos) ? p.photos : [];
+          const photos = rawPhotos.slice(0, 8).map((ph) => ph.name);
+
+          let parkingInfo = '';
+          const editorialSummary = (p.editorialSummary?.text || p.editorialSummary || '').trim();
 
           // Extract Australian Suburb / State from address
           let suburb = '';
-          const auMatch = address.match(/([A-Z\s]+)\s+(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)\s+(\d{4})/i);
+          const auMatch = address.match(/([A-Za-z\s]+),?\s+(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)\s+(\d{4})/i);
           if (auMatch) {
             suburb = `${auMatch[1].trim()}, ${auMatch[2].toUpperCase()} ${auMatch[3]}`;
           }
@@ -11399,11 +11642,12 @@ export default {
           const industryLabel = getLeadIndustryLabel(industry);
           const googleMapsUri = p.googleMapsUri || (p.id ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}&query_place_id=${encodeURIComponent(p.id)}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' ' + address)}`);
 
-          return {
+          newProcessed.push({
             id: p.id || ('lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
             placeId: p.id || '',
             name,
             phone,
+            isMobilePhone: isMobile,
             address,
             suburb,
             rating,
@@ -11427,27 +11671,10 @@ export default {
             imported: false,
             scannedKeyword: keyword,
             scannedLocation: location
-          };
-        });
+          });
+        }
 
-        // Enrich custom websites & booking pages concurrently with social & contact scraping
-        const enrichPromises = newProcessed.map(async (lead) => {
-          if (lead.website && !/facebook\.com/i.test(lead.website)) {
-            try {
-              const scraped = await extractSocialAndContactFromWebsite(lead.website);
-              if (scraped.instagram && !lead.instagram) lead.instagram = scraped.instagram;
-              if (scraped.facebook && !lead.facebook) lead.facebook = scraped.facebook;
-              if (scraped.email && !lead.email) lead.email = scraped.email;
-              if (scraped.booking && !lead.bookingOrSocialLink) lead.bookingOrSocialLink = scraped.booking;
-            } catch (_) {}
-          }
-        });
-        await Promise.allSettled(enrichPromises);
-
-        // Filter by min rating
-        const filteredNew = minRating > 0
-          ? newProcessed.filter((item) => item.rating >= minRating)
-          : newProcessed;
+        const filteredNew = newProcessed;
 
         // CUMULATIVE MERGE & DEDUPLICATION WITH KV
         const leadMap = new Map();
@@ -11510,7 +11737,16 @@ export default {
         return new Response(
           JSON.stringify({
             ok: true,
-            query: { keyword, location, minRating, industry: rawSelectedIndustry },
+            query: { keyword, location, minRating, industry: rawSelectedIndustry, requirePhone, noCustomWebsiteOnly },
+            scanSummary: {
+              rawFound: rawPlaces.length,
+              qualifiedCount: filteredNew.length,
+              skippedHasWebsite,
+              skippedNoPhone,
+              skippedNonContractor,
+              skippedLowRating,
+              mobileCount: filteredNew.filter((x) => x.isMobilePhone).length
+            },
             scannedThisBatch: filteredNew.length,
             addedCount,
             updatedCount,

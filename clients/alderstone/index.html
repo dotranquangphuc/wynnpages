@@ -358,6 +358,32 @@
       filter: sepia(0.04) saturate(1.03) contrast(1.01);
     }
 
+    /* Invisible Feathered Top Safe-Area Cream Scrim:
+       Locks iOS Safari Dynamic Island / Status Bar cleanly to #F7F3EC while scrolling
+       (prevents Safari from sampling scrolled photos or dark cards beneath the floating nav pill) */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(22px + env(safe-area-inset-top, 0px));
+      z-index: 55;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        #F7F3EC 0%,
+        #F7F3EC 48%,
+        rgba(247, 243, 236, 0.86) 76%,
+        rgba(247, 243, 236, 0) 100%
+      );
+      transition: opacity 0.25s ease;
+    }
+
+    body.wynn-claim-expanded::before {
+      opacity: 0;
+    }
+
     /* ==========================================================================
        4. FLOATING GLASSMORPHIC PILL NAVBAR (PURE AIRY FLOATING CHROME)
        ========================================================================== */
@@ -3006,11 +3032,11 @@
                 >
               </picture>
 
-              <!-- Gentle Right -> Left Drifting Golden Sunset Clouds (opposite to Left -> Right birds) -->
+              <!-- Gentle Right -> Left Drifting Golden Sunset Clouds (100% Seamless Non-Mirrored Panorama) -->
               <div class="hero-clouds-layer" aria-hidden="true">
                 <div class="hero-clouds-track">
-                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261207pt" alt="" decoding="async" width="896" height="305">
-                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261207pt" alt="" decoding="async" width="896" height="305">
+                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261214v3" alt="" decoding="async" width="960" height="305">
+                  <img src="https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clouds.webp?v=20261214v3" alt="" decoding="async" width="960" height="305">
                 </div>
               </div>
 
