@@ -4370,118 +4370,9 @@ function buildExpiredDemoHtml(client) {
 }
 
 function buildDealTopRibbonHtml(client) {
-  const bizName = (client && (client.businessName || client.name)) || 'Your Business';
-  const cid = (client && client.id) || '';
-  const cleanSlug = (client && client.demoSlug) || '';
-  const email = (client && client.email) || '';
-  const claimHref = `https://wynnpages.com.au/api/claim?cid=${encodeURIComponent(cid)}&slug=${encodeURIComponent(cleanSlug)}&deal=flash50&email=${encodeURIComponent(email)}&name=${encodeURIComponent(bizName)}`;
-
-  return `
-  <style>
-    .wynn-deal-top-bar {
-      position: sticky;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 999990;
-      background: linear-gradient(90deg, #181512 0%, #2f1912 50%, #181512 100%);
-      border-bottom: 1.5px solid rgba(232, 185, 72, 0.85);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 18px rgba(232, 185, 72, 0.3);
-      color: #f6f1e8;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 9px 16px;
-      font-size: 12px;
-      box-sizing: border-box;
-      width: 100%;
-    }
-    .wynn-deal-top-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .wynn-deal-top-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex-wrap: wrap;
-    }
-    .wynn-deal-top-badge {
-      background: linear-gradient(135deg, #e8b948 0%, #d49b28 100%);
-      color: #1c1917;
-      font-weight: 800;
-      font-size: 10px;
-      letter-spacing: 0.05em;
-      padding: 2px 8px;
-      border-radius: 6px;
-      flex-shrink: 0;
-      text-transform: uppercase;
-      box-shadow: 0 2px 8px rgba(232, 185, 72, 0.35);
-    }
-    .wynn-deal-top-text {
-      color: #f6f1e8;
-      font-size: 12px;
-      font-weight: 500;
-    }
-    .wynn-deal-top-text strong {
-      color: #fbdeb9;
-      font-weight: 800;
-    }
-    .wynn-deal-top-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .wynn-deal-top-cd {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-size: 11px;
-      color: #fbdeb9;
-      background: rgba(232, 185, 72, 0.14);
-      border: 1px solid rgba(232, 185, 72, 0.4);
-      padding: 3px 8px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-    .wynn-deal-top-cd strong {
-      color: #ffffff;
-      font-weight: 800;
-    }
-    .wynn-deal-top-cta {
-      background: linear-gradient(135deg, #b83a24 0%, #d4452a 100%);
-      color: #ffffff;
-      padding: 5px 12px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 11px;
-      border: 1px solid rgba(232, 185, 72, 0.55);
-      white-space: nowrap;
-      transition: transform 0.15s ease;
-    }
-    .wynn-deal-top-cta:hover {
-      transform: translateY(-1px);
-    }
-    @media (max-width: 768px) {
-      .wynn-deal-top-bar { display: none !important; }
-    }
-  </style>
-  <aside class="wynn-deal-top-bar" id="wynn-deal-top-bar" aria-label="Special Sponsorship Offer">
-    <div class="wynn-deal-top-container">
-      <div class="wynn-deal-top-left">
-        <span class="wynn-deal-top-badge">⚡ 50% OFF FLASH DEAL</span>
-        <span class="wynn-deal-top-text">Exclusive Sponsorship for <strong>${bizName}</strong>: <strong>$299 AUD</strong> (Save $300 AUD)</span>
-      </div>
-      <div class="wynn-deal-top-right">
-        <span class="wynn-deal-top-cd">⏳ Ends in: <strong id="top-bar-cd-display">--:--:--</strong></span>
-        <a href="${claimHref}" class="wynn-deal-top-cta">Claim 50% Deal &rarr;</a>
-      </div>
-    </div>
-  </aside>
-  `;
+  // Unified directly into the sleek Atelier Top Claim Ribbon in buildClaimBarSnippet(client)
+  // to eliminate duplicate stacked bars on desktop and mobile.
+  return '';
 }
 
 function buildClaimBarSnippet(client) {
@@ -4513,226 +4404,434 @@ function buildClaimBarSnippet(client) {
 
   const revisionHref = `https://wynnpages.com.au/revision?client_id=${encodeURIComponent(cid)}&email=${encodeURIComponent(email)}`;
 
-  const btnLabel = isFlashDeal
-    ? `Claim Website — $299 AUD (Save 50%)`
-    : `Claim This Website — $599 AUD`;
+  const desktopCtaLabel = isPaid
+    ? 'Customise & Go Live'
+    : (isFlashDeal ? 'Claim 50% Deal — $299 AUD' : 'Claim Website — $599 AUD');
+  const mobileCtaLabel = isPaid
+    ? 'Setup Site'
+    : (isFlashDeal ? 'Claim $299' : 'Claim $599');
+  const priceTag = isFlashDeal ? '$299 AUD' : '$599 AUD';
 
   return `
-  <style>
+  <style id="wynn-claim-ribbon-styles">
+    :root {
+      --wynn-bar-h: 46px;
+    }
+    html {
+      scroll-padding-top: calc(var(--wynn-bar-h, 46px) + 92px);
+    }
+    /* Coordinate client sticky headers & mobile sticky cards smoothly below the Top Studio Ribbon */
+    body.wynn-claim-expanded header#atelier-header {
+      top: calc(var(--wynn-bar-h, 46px) + 8px) !important;
+      transition: top 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.wynn-claim-collapsed header#atelier-header {
+      transition: top 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (max-width: 980px) {
+      body.wynn-claim-expanded .calc-summary-card {
+        top: calc(var(--wynn-bar-h, 44px) + 68px) !important;
+      }
+    }
+
+    /* ========================================================================
+       WYNNPAGES QUIET-LUXURY TOP STUDIO RIBBON (ZERO BOTTOM DOCK OVERLAP)
+       ======================================================================== */
     .claim-bar {
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%) translateY(0);
-      z-index: 999999;
-      width: calc(100% - 28px);
-      max-width: 820px;
-      background: linear-gradient(135deg, rgba(54, 32, 23, 0.72) 0%, rgba(38, 22, 16, 0.76) 100%) !important;
-      backdrop-filter: blur(28px) saturate(190%) !important;
-      -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-      border: 1px solid rgba(235, 192, 92, 0.44) !important;
-      border-radius: 22px;
-      padding: 22px 20px 14px 20px;
-      box-shadow: 0 22px 50px -10px rgba(28, 17, 12, 0.38), 0 4px 16px rgba(43, 25, 18, 0.20), inset 0 1px 0 rgba(255, 248, 236, 0.28), inset 0 -1px 0 rgba(212, 155, 40, 0.16) !important;
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999990;
+      width: 100%;
+      min-height: 46px;
+      background: linear-gradient(90deg, rgba(26, 17, 12, 0.96) 0%, rgba(41, 25, 17, 0.96) 50%, rgba(26, 17, 12, 0.96) 100%) !important;
+      backdrop-filter: blur(18px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+      border-bottom: 1px solid rgba(212, 175, 106, 0.42) !important;
+      box-shadow: 0 8px 26px -12px rgba(20, 12, 8, 0.48), inset 0 -1px 0 rgba(255, 244, 218, 0.08) !important;
+      color: #F7F2E8;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      box-sizing: border-box;
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease,
+        margin-bottom 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .claim-bar.deal-active {
+      background: linear-gradient(90deg, rgba(28, 16, 11, 0.97) 0%, rgba(58, 25, 15, 0.97) 50%, rgba(28, 16, 11, 0.97) 100%) !important;
+      border-bottom: 1px solid rgba(232, 185, 72, 0.72) !important;
+      box-shadow: 0 10px 28px -10px rgba(20, 12, 8, 0.56), 0 1px 16px rgba(232, 185, 72, 0.18) !important;
+    }
+    .claim-bar.claimed-active {
+      background: linear-gradient(90deg, rgba(13, 30, 22, 0.96) 0%, rgba(19, 44, 33, 0.96) 50%, rgba(13, 30, 22, 0.96) 100%) !important;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.48) !important;
+    }
+    .claim-bar.is-collapsed {
+      transform: translate3d(0, -108%, 0);
+      opacity: 0;
+      pointer-events: none;
+      margin-bottom: calc(-1 * var(--wynn-bar-raw-h, 46px));
+    }
+
+    .claim-ribbon-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      min-height: 46px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      color: #f6f1e8;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      gap: 12px;
       box-sizing: border-box;
-      overflow: visible;
-      transform-origin: 50% 100%;
-      will-change: transform, opacity;
     }
-    @keyframes claim-bar-collapse-apple {
-      0% {
-        transform: translateX(-50%) translateY(0) scale(1);
-        opacity: 1;
-        animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-      }
-      26% {
-        transform: translateX(-50%) translateY(-8px) scale(1.012);
-        opacity: 1;
-        animation-timing-function: cubic-bezier(0.55, 0, 0.28, 1);
-      }
-      100% {
-        transform: translateX(-50%) translateY(calc(100% + 48px)) scale(0.93);
-        opacity: 0;
-      }
+
+    .claim-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
-    @keyframes claim-bar-expand-apple {
-      0% {
-        transform: translateX(-50%) translateY(calc(100% + 42px)) scale(0.92);
-        opacity: 0;
-        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      60% {
-        transform: translateX(-50%) translateY(-8px) scale(1.012);
-        opacity: 1;
-        animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-      }
-      82% {
-        transform: translateX(-50%) translateY(2.5px) scale(0.997);
-        opacity: 1;
-        animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      100% {
-        transform: translateX(-50%) translateY(0) scale(1);
-        opacity: 1;
-      }
-    }
-    .claim-bar.is-collapsed {
-      transform: translateX(-50%) translateY(calc(100% + 48px)) scale(0.93);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .claim-bar.anim-collapsing {
-      animation: claim-bar-collapse-apple 0.72s forwards;
-      pointer-events: none;
-    }
-    .claim-bar.anim-expanding {
-      animation: claim-bar-expand-apple 0.82s 0.06s both;
-    }
-    .claim-bar.claimed-active {
-      border: 1.5px solid rgba(52, 211, 153, 0.48) !important;
-      background: rgba(16, 31, 24, 0.62) !important;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(167, 243, 208, 0.25), 0 0 28px rgba(16, 185, 129, 0.18) !important;
-    }
-    .claim-collapse-btn {
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      border: none;
-      background: transparent;
-      padding: 2px 16px;
-      margin-bottom: 6px;
-      color: #ffffff;
-      opacity: 0.65;
+    .claim-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #8F3F28 0%, #6A2A18 100%);
+      border: 1px solid rgba(232, 185, 72, 0.55);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      line-height: 1;
+      flex-shrink: 0;
+      text-decoration: none;
+      padding: 3px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .claim-badge:hover {
+      transform: translateY(-1px);
+      border-color: rgba(247, 220, 146, 0.92);
+    }
+    .claim-badge-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .claim-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+    .claim-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(212, 175, 106, 0.16);
+      border: 1px solid rgba(212, 175, 106, 0.42);
+      color: #F3D99B;
+    }
+    .claim-pill-tag.is-deal {
+      background: linear-gradient(135deg, #F4D27A 0%, #D49B28 100%);
+      border-color: rgba(255, 248, 228, 0.72);
+      color: #1D130A;
+    }
+    .claim-pill-tag.is-paid {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(110, 231, 183, 0.48);
+      color: #A7F3D0;
+    }
+
+    .claim-copy-stack {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .claim-biz-highlight {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .claim-sub-note {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(246, 238, 224, 0.74);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .claim-cd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(232, 185, 72, 0.14);
+      border: 1px solid rgba(232, 185, 72, 0.38);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FCE2A6;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .claim-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .claim-info-btn,
+    .claim-collapse-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 198, 120, 0.28);
+      background: rgba(255, 250, 240, 0.06);
+      color: rgba(247, 242, 232, 0.80);
+      display: inline-grid;
+      place-items: center;
       cursor: pointer;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      z-index: 5;
+      flex-shrink: 0;
+      line-height: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .claim-collapse-btn:hover {
+    .claim-info-btn:hover,
+    .claim-collapse-btn:hover,
+    .claim-info-btn[aria-expanded="true"] {
+      background: rgba(212, 175, 106, 0.20);
+      border-color: rgba(235, 198, 120, 0.62);
+      color: #FFFFFF;
+    }
+
+    .claim-btn {
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #E2BE74 0%, #C59A4B 60%, #A97D32 100%) !important;
+      color: #1B110B !important;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 249, 232, 0.56);
+      box-shadow: 0 6px 18px -6px rgba(212, 175, 106, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+    .claim-btn.claim-deal-btn {
+      background: linear-gradient(135deg, #D24A2C 0%, #9E2F18 100%) !important;
+      color: #FFFFFF !important;
+      border-color: rgba(244, 210, 122, 0.72);
+      box-shadow: 0 8px 20px -6px rgba(210, 74, 44, 0.62);
+    }
+    .claim-btn.claim-claimed-btn {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+      color: #FFFFFF !important;
+      border-color: rgba(167, 243, 208, 0.58);
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.48);
+    }
+    .claim-btn::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: -130%;
+      width: 65%;
+      height: 160%;
+      background: linear-gradient(108deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+      transform: skewX(-20deg);
+      pointer-events: none;
+      animation: claim-sheen 5.2s ease-in-out infinite;
+    }
+    .claim-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -6px rgba(212, 175, 106, 0.68);
+    }
+    .claim-btn-mobile-text {
+      display: none;
+    }
+    .claim-arrow {
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+    .claim-btn:hover .claim-arrow {
+      transform: translateX(2.5px);
+    }
+    @keyframes claim-sheen {
+      0%, 68% { left: -130%; opacity: 0; }
+      74% { opacity: 1; }
+      88% { left: 160%; opacity: 0.9; }
+      92%, 100% { left: 160%; opacity: 0; }
+    }
+
+    /* Sleek Drop-Down Details Popover directly beneath the Top Ribbon */
+    .claim-popover {
+      position: fixed;
+      top: calc(var(--wynn-bar-h, 46px) + 8px);
+      right: 16px;
+      z-index: 999992;
+      width: min(370px, calc(100vw - 24px));
+      padding: 18px 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(35, 23, 16, 0.97) 0%, rgba(22, 14, 10, 0.98) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      box-shadow: 0 24px 54px -14px rgba(15, 9, 6, 0.62);
+      color: #F7F2E8;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      opacity: 0;
+      transform: translate3d(0, -8px, 0) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1);
+      box-sizing: border-box;
+    }
+    .claim-popover.is-open {
       opacity: 1;
-      transform: translateX(-50%) translateY(1px);
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
     }
+    .claim-popover-kicker {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E6C67E;
+    }
+    .claim-popover-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 5px 0 10px;
+      line-height: 1.3;
+    }
+    .claim-popover-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+      color: rgba(247, 242, 232, 0.84);
+      line-height: 1.45;
+    }
+    .claim-popover-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .claim-popover-check {
+      color: #E6C67E;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .claim-popover-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(212, 175, 106, 0.20);
+    }
+    .claim-popover-studio {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #E6C67E;
+      text-decoration: none;
+    }
+    .claim-popover-studio:hover {
+      text-decoration: underline;
+    }
+
+    /* Compact Restore Pill — ONLY appears if user explicitly dismisses the Top Ribbon.
+       Positioned cleanly ABOVE any mobile Call/SMS dock (bottom: 74px) on right thumb edge! */
     .claim-restore-tab {
       position: fixed;
-      left: 50%;
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%) translateY(16px);
-      z-index: 999998;
+      right: 16px;
+      bottom: 20px;
+      z-index: 999988;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      background: linear-gradient(135deg, rgba(54, 32, 23, 0.74) 0%, rgba(38, 22, 16, 0.78) 100%) !important;
-      backdrop-filter: blur(28px) saturate(190%) !important;
-      -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-      color: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(235, 192, 92, 0.55) !important;
+      background: linear-gradient(135deg, rgba(35, 23, 16, 0.92) 0%, rgba(22, 14, 10, 0.94) 100%) !important;
+      backdrop-filter: blur(18px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+      color: #FCF9F4;
+      border: 1px solid rgba(212, 175, 106, 0.58) !important;
       border-radius: 9999px;
-      padding: 9px 18px;
+      padding: 8px 14px;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.01em;
       white-space: nowrap;
-      box-shadow: 0 20px 48px -12px rgba(28, 17, 12, 0.38), 0 4px 16px rgba(43, 25, 18, 0.20), inset 0 1px 0 rgba(255, 248, 236, 0.28), inset 0 -1px 0 rgba(212, 155, 40, 0.16) !important;
+      box-shadow: 0 14px 32px -8px rgba(20, 12, 8, 0.45), inset 0 1px 0 rgba(255, 248, 232, 0.22) !important;
       cursor: pointer;
       opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.92);
       pointer-events: none;
-      transform-origin: 50% 100%;
-      will-change: transform, opacity;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
     }
     .claim-restore-tab:hover {
-      background: linear-gradient(135deg, rgba(72, 43, 30, 0.84) 0%, rgba(52, 31, 22, 0.86) 100%) !important;
-      border-color: rgba(235, 192, 92, 0.62) !important;
-      color: #ffffff;
-    }
-    @keyframes claim-pill-breathe {
-      0%, 100% {
-        box-shadow: 0 20px 48px -12px rgba(28, 17, 12, 0.38), 0 4px 16px rgba(43, 25, 18, 0.20), 0 0 0 0 rgba(235, 192, 92, 0.18), inset 0 1px 0 rgba(255, 248, 236, 0.28), inset 0 -1px 0 rgba(212, 155, 40, 0.16);
-      }
-      50% {
-        box-shadow: 0 20px 48px -12px rgba(28, 17, 12, 0.42), 0 6px 22px rgba(200, 138, 27, 0.26), 0 0 14px rgba(235, 192, 92, 0.28), inset 0 1px 0 rgba(255, 248, 236, 0.36), inset 0 -1px 0 rgba(212, 155, 40, 0.26);
-      }
-    }
-    @keyframes claim-pill-enter-apple {
-      0% {
-        transform: translateX(-50%) translateY(28px) scale(0.88);
-        opacity: 0;
-        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      62% {
-        transform: translateX(-50%) translateY(-5px) scale(1.028);
-        opacity: 1;
-        animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-      }
-      84% {
-        transform: translateX(-50%) translateY(1.5px) scale(0.995);
-        opacity: 1;
-        animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      100% {
-        transform: translateX(-50%) translateY(0) scale(1);
-        opacity: 1;
-      }
-    }
-    @keyframes claim-pill-exit-apple {
-      0% {
-        transform: translateX(-50%) translateY(0) scale(1);
-        opacity: 1;
-        animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-      }
-      28% {
-        transform: translateX(-50%) translateY(-5px) scale(1.03);
-        opacity: 1;
-        animation-timing-function: cubic-bezier(0.55, 0, 0.28, 1);
-      }
-      100% {
-        transform: translateX(-50%) translateY(26px) scale(0.88);
-        opacity: 0;
-      }
+      border-color: rgba(244, 210, 122, 0.90) !important;
+      transform: translate3d(0, -1px, 0) scale(1.02);
     }
     .claim-restore-tab.visible {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translate3d(0, 0, 0) scale(1);
       pointer-events: auto;
-      animation: claim-pill-breathe 3.6s ease-in-out infinite;
-    }
-    .claim-restore-tab.visible.anim-entering {
-      animation: claim-pill-enter-apple 0.72s 0.18s both, claim-pill-breathe 3.6s ease-in-out 0.9s infinite;
-    }
-    .claim-restore-tab.anim-exiting {
-      animation: claim-pill-exit-apple 0.48s forwards;
-      pointer-events: none;
     }
     .claim-restore-dot {
       width: 6px;
       height: 6px;
       border-radius: 9999px;
-      background: #C85A32;
-      box-shadow: 0 0 8px rgba(200, 90, 50, 0.95);
+      background: #E2BE74;
+      box-shadow: 0 0 8px rgba(226, 190, 116, 0.90);
       flex-shrink: 0;
     }
     .claim-restore-price {
-      color: #f3a683;
+      color: #F1CE83;
       font-weight: 800;
     }
-    /* Merged floating Call Salon pill into sticky Book Visit header button */
+
+    /* Preserved Header Brand Identity & Book Visit CTA Mobile Responsiveness (for Nail Salon demos) */
     #atelier-float-dock {
       display: none !important;
       opacity: 0 !important;
       pointer-events: none !important;
     }
-    /* Header Brand Identity & Book Visit CTA Mobile Responsiveness */
     #atelier-nav-shell {
       min-width: 0 !important;
     }
@@ -4753,11 +4852,8 @@ function buildClaimBarSnippet(client) {
       overflow: hidden !important;
       text-overflow: ellipsis !important;
       max-width: 100% !important;
-      font-size: clamp(15px, 4.2vw, 22px) !important;
-      line-height: 1.15 !important;
     }
     #nav-salon-sub {
-      display: block !important;
       min-width: 0 !important;
       white-space: nowrap !important;
       overflow: hidden !important;
@@ -4784,545 +4880,237 @@ function buildClaimBarSnippet(client) {
     header #btn-mobile-menu {
       flex-shrink: 0 !important;
     }
-    .claim-claimed-btn {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
-      border-color: rgba(167, 243, 208, 0.55) !important;
-      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.45) !important;
-      animation: none !important;
-    }
-    .claim-bar.deal-active {
-      border: 1.5px solid rgba(232, 185, 72, 0.75);
-      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.7), 0 0 35px rgba(232, 185, 72, 0.35);
-      padding-top: 40px;
-    }
-    .claim-bar.deal-active .claim-collapse-btn {
-      top: 15px;
-      z-index: 30;
-      opacity: 0.85;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 9999px;
-      padding: 3px 14px;
-    }
-    .claim-bar.deal-active .claim-collapse-btn:hover {
-      opacity: 1;
-      background: rgba(255, 255, 255, 0.16);
-    }
-    .claim-deal-floating-seal {
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: linear-gradient(135deg, #fff3d1 0%, #e8b948 35%, #c88a1b 70%, #995c07 100%);
-      color: #1a1207;
-      font-weight: 900;
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 9999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 8px 24px rgba(200, 138, 27, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.8);
-      z-index: 25;
-      white-space: nowrap;
-      animation: seal-float-pulse 3s ease-in-out infinite;
-      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
-    }
-    .seal-pct {
-      background: #1a1207;
-      color: #fce08a;
-      padding: 1.5px 7px;
-      border-radius: 9999px;
-      font-size: 10.5px;
-      font-weight: 950;
-      letter-spacing: 0.04em;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-    }
-    .seal-divider {
-      opacity: 0.35;
-      font-weight: 400;
-    }
-    .seal-price {
-      color: #3b2005;
-      font-weight: 850;
-      font-size: 10.5px;
-    }
-    @keyframes seal-float-pulse {
-      0%, 100% {
-        transform: translateX(-50%) translateY(0);
-        box-shadow: 0 8px 22px rgba(200, 138, 27, 0.5), 0 2px 6px rgba(0,0,0,0.4);
-      }
-      50% {
-        transform: translateX(-50%) translateY(-2.5px);
-        box-shadow: 0 12px 30px rgba(200, 138, 27, 0.75), 0 3px 8px rgba(0,0,0,0.5), 0 0 16px rgba(255, 243, 209, 0.7);
+
+    @media (max-width: 820px) {
+      .claim-sub-note {
+        display: none;
       }
     }
-    .claim-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .claim-badge {
-      width: 44px; height: 44px; border-radius: 13px;
-      background: #96432b;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      text-decoration: none;
-      border: 1px solid rgba(232, 185, 72, 0.45);
-      transition: all 0.2s ease;
-      cursor: pointer;
-      overflow: hidden;
-      padding: 4px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-    .claim-badge:hover {
-      transform: translateY(-1px) scale(1.05);
-      border-color: rgba(232, 185, 72, 0.85);
-      box-shadow: 0 6px 18px rgba(150, 67, 43, 0.5);
-    }
-    .claim-badge-img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-    }
-    .claim-meta { min-width: 0; }
-    .claim-tag {
-      font-size: 10px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.08em; color: #fbdeb9; display: flex; align-items: center; gap: 6px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px;
-    }
-    .claim-studio-link {
-      color: #e8b948;
-      text-decoration: none;
-      display: inline-flex; align-items: center; gap: 3px;
-      background: rgba(232, 185, 72, 0.12);
-      border: 1px solid rgba(232, 185, 72, 0.3);
-      padding: 1px 7px;
-      border-radius: 6px;
-      transition: all 0.18s ease;
-      flex-shrink: 0;
-    }
-    .claim-studio-link:hover {
-      background: rgba(232, 185, 72, 0.22);
-      border-color: rgba(232, 185, 72, 0.6);
-      color: #ffffff;
-      transform: translateY(-0.5px);
-    }
-    .claim-deal-badge {
-      background: linear-gradient(135deg, #d49b28 0%, #b87b1c 100%);
-      color: #1c1917;
-      font-weight: 800;
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-size: 9.5px;
-      letter-spacing: 0.04em;
-    }
-    .claim-ext-arrow { width: 10px; height: 10px; display: inline-block; flex-shrink: 0; }
-    .claim-bullet { color: rgba(251, 222, 185, 0.4); font-size: 8px; flex-shrink: 0; }
-    .claim-tag-text { color: rgba(251, 222, 185, 0.85); font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
-    .claim-title {
-      display: flex; align-items: baseline; gap: 6px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .claim-for-text {
-      font-size: 11.5px; font-weight: 600; color: #b8b0a5; letter-spacing: 0.03em; text-transform: uppercase; flex-shrink: 0;
-    }
-    .claim-biz-highlight {
-      font-size: 16.5px; font-weight: 800; color: #ffffff;
-      letter-spacing: -0.01em; text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-      overflow: hidden; text-overflow: ellipsis;
-    }
-    .claim-reassure {
-      font-size: 10.5px;
-      color: #e6dccb;
-      font-weight: 500;
-      margin-top: 3px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .claim-reassure-check {
-      color: #34d399;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .claim-countdown-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(232, 185, 72, 0.12);
-      border: 1px solid rgba(232, 185, 72, 0.35);
-      padding: 3px 10px;
-      border-radius: 10px;
-      font-size: 11px;
-      margin-top: 3px;
-    }
-    .cd-label {
-      color: #fbdeb9;
-      font-weight: 700;
-      font-size: 9.5px;
-      letter-spacing: 0.05em;
-    }
-    .cd-timer {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      color: #ffffff;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-    .claim-actions {
-      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
-    }
-    .claim-studio-btn {
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(229, 222, 201, 0.22);
-      color: #f6f1e8;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 11px 15px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-    .claim-studio-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(232, 185, 72, 0.5);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-    .claim-btn {
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, #8B3A22 0%, #6E2C1A 100%) !important;
-      opacity: 1 !important;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 12px 22px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid rgba(251, 222, 185, 0.36);
-      box-shadow: 0 10px 26px rgba(110, 44, 26, 0.5), 0 4px 12px rgba(0, 0, 0, 0.28);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      white-space: nowrap;
-      animation: claim-glow 3.8s ease-in-out infinite;
-      box-sizing: border-box;
-    }
-    .claim-btn.claim-deal-btn {
-      background: linear-gradient(135deg, #b83a24 0%, #d4452a 100%);
-      border-color: rgba(232, 185, 72, 0.6);
-      box-shadow: 0 10px 26px rgba(212, 69, 42, 0.6), 0 0 16px rgba(232, 185, 72, 0.4);
-    }
-    .claim-btn::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -130%;
-      width: 70%;
-      height: 200%;
-      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.22) 45%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0.22) 55%, transparent 80%);
-      transform: skewX(-20deg);
-      pointer-events: none;
-      animation: claim-sheen 4.8s ease-in-out infinite;
-    }
-    .claim-btn:hover {
-      background: linear-gradient(135deg, #a84b31 0%, #bd5538 100%);
-      transform: translateY(-1.5px) scale(1.02);
-      box-shadow: 0 14px 32px rgba(150, 67, 43, 0.6), 0 0 0 1px rgba(251, 222, 185, 0.45);
-      color: #ffffff;
-    }
-    .claim-btn:hover .claim-arrow {
-      transform: translateX(3px);
-    }
-    .claim-arrow {
-      transition: transform 0.2s ease;
-      display: inline-block;
-    }
-    @keyframes claim-sheen {
-      0%, 65% { left: -130%; opacity: 0; }
-      70% { opacity: 1; }
-      85% { left: 160%; opacity: 0.9; }
-      90%, 100% { left: 160%; opacity: 0; }
-    }
-    @keyframes claim-glow {
-      0%, 100% {
-        box-shadow: 0 10px 24px rgba(150, 67, 43, 0.45);
-        border-color: rgba(251, 222, 185, 0.28);
-      }
-      50% {
-        box-shadow: 0 12px 28px rgba(150, 67, 43, 0.65), 0 0 18px rgba(232, 185, 72, 0.35);
-        border-color: rgba(232, 185, 72, 0.6);
-      }
-    }
+
     @media (max-width: 640px) {
+      :root {
+        --wynn-bar-h: 44px;
+      }
       .claim-bar {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 22px 14px 12px 14px;
-        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-        gap: 10px;
-        border-radius: 20px;
-        width: calc(100% - 20px);
-        max-width: 100%;
-        overflow: visible;
+        min-height: 44px;
       }
-      .claim-bar.deal-active {
-        padding-top: 42px;
+      .claim-ribbon-inner {
+        padding: 6px 10px;
+        min-height: 44px;
+        gap: 8px;
       }
-      .claim-bar.deal-active .claim-collapse-btn {
-        top: 15px;
+      .claim-left {
+        gap: 8px;
       }
-      .claim-deal-floating-seal {
-        top: -15px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 10.5px;
-        padding: 4.5px 12px;
+      .claim-badge {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+      }
+      .claim-meta {
         gap: 5px;
-        max-width: calc(100% - 16px);
       }
-      @keyframes seal-float-pulse {
-        0%, 100% {
-          transform: translateX(-50%) translateY(0);
-          box-shadow: 0 8px 22px rgba(200, 138, 27, 0.5), 0 2px 6px rgba(0,0,0,0.4);
-        }
-        50% {
-          transform: translateX(-50%) translateY(-2px);
-          box-shadow: 0 12px 28px rgba(200, 138, 27, 0.75), 0 3px 8px rgba(0,0,0,0.5), 0 0 16px rgba(255, 243, 209, 0.7);
-        }
+      .claim-pill-tag {
+        display: none;
       }
-      .claim-actions {
-        display: flex;
+      .claim-pill-tag.is-deal,
+      .claim-pill-tag.is-paid {
+        display: inline-flex;
+        padding: 2px 6px;
+        font-size: 8.5px;
+      }
+      .claim-copy-stack {
         flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        width: 100%;
+        align-items: flex-start;
+        gap: 0;
+      }
+      .claim-biz-highlight {
+        font-size: 12px;
+        line-height: 1.15;
+      }
+      .claim-sub-note {
+        display: block;
+        font-size: 9.5px;
+        line-height: 1.15;
+        color: rgba(235, 206, 148, 0.82);
+      }
+      .claim-cd-pill {
+        display: none;
       }
       .claim-btn {
-        width: 100%;
-        justify-content: center;
-        padding: 13px 12px;
-        font-size: 13.5px;
-        font-weight: 850;
-        white-space: normal;
-        text-align: center;
-        box-sizing: border-box;
-        border-radius: 14px;
-        letter-spacing: 0.01em;
+        padding: 6.5px 11px;
+        font-size: 11.5px;
+        gap: 4px;
       }
-      .claim-btn span {
-        white-space: normal;
-        line-height: 1.25;
-        word-break: keep-all;
+      .claim-btn-desktop-text {
+        display: none;
       }
-      .claim-studio-btn {
-        justify-content: center;
-        padding: 4px 10px;
-        font-size: 11px;
-        border: none;
-        background: transparent;
-        color: rgba(255, 255, 255, 0.68);
-        text-decoration: underline;
-        margin: 0 auto;
+      .claim-btn-mobile-text {
+        display: inline;
       }
-      .claim-studio-btn:hover {
-        background: transparent;
-        color: #ffffff;
+      .claim-info-btn {
+        width: 26px;
+        height: 26px;
       }
-      .claim-tag-text { display: none; }
-      .claim-bullet { display: none; }
-      .claim-for-text { font-size: 10px; }
-      .claim-biz-highlight { font-size: 15px; }
-      .claim-reassure {
-        white-space: normal;
-        overflow: visible;
-        text-overflow: clip;
-        align-items: flex-start;
-        line-height: 1.35;
+      .claim-collapse-btn {
+        width: 26px;
+        height: 26px;
+      }
+      .claim-popover {
+        right: 12px;
+        left: 12px;
+        width: auto;
+      }
+      /* Keep collapsed pill cleanly ABOVE mobile Call/SMS/Book sticky dock */
+      .claim-restore-tab {
+        right: 12px;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        padding: 7.5px 13px;
+        font-size: 11.5px;
       }
     }
   </style>
-  <div id="wynn-claim-bar" class="claim-bar ${isFlashDeal ? 'deal-active' : ''} ${isPaid ? 'claimed-active' : ''}">
-    <button type="button" id="wynn-claim-collapse" class="claim-collapse-btn" title="Minimise bar" aria-label="Minimise bar">
-      <svg width="15" height="8" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2L9 8L16 2"/></svg>
-    </button>
-    ${isFlashDeal ? `
-      <div class="claim-deal-floating-seal">
-        <span class="seal-icon">⚡</span>
-        <span class="seal-pct">50% OFF</span>
-        <span class="seal-divider">|</span>
-        <span>ATELIER SPONSORSHIP</span>
-        <span class="seal-price">&bull; SAVE $300 AUD</span>
-      </div>
-    ` : ''}
-    <div class="claim-left">
-      <a href="https://wynnpages.com.au" target="_blank" rel="noopener" class="claim-badge" title="Visit WynnPages Studio (wynnpages.com.au)">
-        <img src="https://wynnpages.com.au/assets/favicon-light.png" alt="WynnPages Atelier" class="claim-badge-img">
-      </a>
-      <div class="claim-meta">
-        ${isPaid ? `
-          <div class="claim-tag" style="color:#6ee7b7;">
-            <span class="claim-tag-text" style="color:#6ee7b7;font-weight:800;">🎉 OFFICIALLY CLAIMED</span>
-            <span class="claim-bullet">•</span>
-            <span class="claim-tag-text" style="color:#d1fae5;">100% Client Ownership</span>
-          </div>
-          <div class="claim-title">
-            <strong class="claim-biz-highlight" style="font-size:14.5px;">🎉 This website has been officially claimed!</strong>
-          </div>
-        ` : `
-          <div class="claim-tag">
-            ${isFlashDeal ? `
-              <span class="claim-tag-text" style="color:#f6ddb8;font-weight:800;">72-HOUR FLASH WINDOW</span>
-              <span class="claim-bullet">•</span>
-              <span class="claim-tag-text" style="color:#fbdeb9;">$299 AUD Flat Fee</span>
-            ` : `
-              <a href="https://wynnpages.com.au" target="_blank" rel="noopener" class="claim-studio-link" title="Visit WynnPages Studio (wynnpages.com.au)">
-                <span>wynnpages.com.au</span>
-                <svg class="claim-ext-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"/>
-                </svg>
-              </a>
-              <span class="claim-bullet">•</span>
-              <span class="claim-tag-text">Bespoke Demo</span>
-              <span class="claim-bullet">•</span>
-              <span class="claim-tag-text">No Monthly Fees</span>
-            `}
-          </div>
-          <div class="claim-title">
-            <span class="claim-for-text">Exclusively for</span>
-            <strong class="claim-biz-highlight">${bizName}</strong>
-          </div>
-          <div class="claim-reassure">
-            <span class="claim-reassure-check">✓</span>
-            <span>100% tailored with your real photos &amp; menu</span>
-          </div>
-          ${isFlashDeal ? `
-            <div class="claim-countdown-wrap">
-              <span class="cd-label">OFFER EXPIRES IN:</span>
-              <span class="cd-timer" id="claim-cd-display">--h : --m : --s</span>
+
+  <aside id="wynn-claim-bar" class="claim-bar ${isFlashDeal ? 'deal-active' : ''} ${isPaid ? 'claimed-active' : ''}" aria-label="WynnPages Studio Website Preview">
+    <div class="claim-ribbon-inner">
+      <div class="claim-left">
+        <a href="https://wynnpages.com.au" target="_blank" rel="noopener" class="claim-badge" title="WynnPages Studio (wynnpages.com.au)">
+          <img src="https://wynnpages.com.au/assets/favicon-light.png" alt="WynnPages Studio" class="claim-badge-img">
+        </a>
+        <div class="claim-meta">
+          ${isPaid ? `
+            <span class="claim-pill-tag is-paid">Claimed</span>
+            <div class="claim-copy-stack">
+              <strong class="claim-biz-highlight">${bizName}</strong>
+              <span class="claim-sub-note">100% client ownership &bull; Ready to customise</span>
             </div>
-          ` : ''}
+          ` : `
+            ${isFlashDeal
+              ? '<span class="claim-pill-tag is-deal">50% Off</span>'
+              : '<span class="claim-pill-tag">Preview</span>'}
+            <div class="claim-copy-stack">
+              <strong class="claim-biz-highlight">${bizName}</strong>
+              <span class="claim-sub-note">${isFlashDeal ? '72-hr flash offer • $299 AUD flat, $0/mth' : 'Tailored with your brand, photos &amp; domain • $0/mth'}</span>
+            </div>
+            ${isFlashDeal ? '<span class="claim-cd-pill" id="claim-cd-display">--h : --m : --s</span>' : ''}
+          `}
+        </div>
+      </div>
+
+      <div class="claim-actions">
+        <button type="button" id="wynn-claim-info-btn" class="claim-info-btn" aria-label="Preview details" aria-expanded="false" aria-controls="wynn-claim-popover" title="What's included">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </button>
+        ${isPaid ? `
+          <a href="${revisionHref}" class="claim-btn claim-claimed-btn">
+            <span class="claim-btn-desktop-text">${desktopCtaLabel}</span>
+            <span class="claim-btn-mobile-text">${mobileCtaLabel}</span>
+            <span class="claim-arrow">&rarr;</span>
+          </a>
+        ` : `
+          <a href="${claimHref}" class="claim-btn ${isFlashDeal ? 'claim-deal-btn' : ''}">
+            <span class="claim-btn-desktop-text">${desktopCtaLabel}</span>
+            <span class="claim-btn-mobile-text">${mobileCtaLabel}</span>
+            <span class="claim-arrow">&rarr;</span>
+          </a>
         `}
+        <button type="button" id="wynn-claim-collapse" class="claim-collapse-btn" title="Hide preview bar" aria-label="Hide preview bar">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
-    <div class="claim-actions">
-      ${isPaid ? `
-        <a href="${revisionHref}" class="claim-btn claim-claimed-btn">
-          <span>👉 Next Step: Customise Content &amp; Connect Domain</span>
-          <span class="claim-arrow">&rarr;</span>
-        </a>
-      ` : `
-        <a href="${claimHref}" class="claim-btn ${isFlashDeal ? 'claim-deal-btn' : ''}">
-          <span>${btnLabel}</span>
-          <span class="claim-arrow">&rarr;</span>
-        </a>
-      `}
+  </aside>
+
+  <div id="wynn-claim-popover" class="claim-popover" role="dialog" aria-label="Website preview details">
+    <span class="claim-popover-kicker">${isPaid ? 'Officially Claimed' : (isFlashDeal ? '72-Hour Atelier Sponsorship' : 'WynnPages Studio Preview')}</span>
+    <p class="claim-popover-title">Bespoke website crafted for ${bizName}</p>
+    <ul class="claim-popover-list">
+      <li><span class="claim-popover-check">✓</span><span>All sample text &amp; photos are 100% replaced with your real branding, projects &amp; pricing.</span></li>
+      <li><span class="claim-popover-check">✓</span><span>Custom <strong>.com.au</strong> domain connection &amp; high-speed Australian SSL hosting included.</span></li>
+      <li><span class="claim-popover-check">✓</span><span><strong>${priceTag}</strong> one-off flat fee &mdash; $0/month forever &amp; 100% ownership.</span></li>
+    </ul>
+    <div class="claim-popover-foot">
+      <a href="https://wynnpages.com.au" target="_blank" rel="noopener" class="claim-popover-studio">wynnpages.com.au &nearr;</a>
+      <a href="${isPaid ? revisionHref : claimHref}" class="claim-btn ${isPaid ? 'claim-claimed-btn' : (isFlashDeal ? 'claim-deal-btn' : '')}" style="padding:7px 14px;font-size:11.5px;">
+        <span>${isPaid ? 'Open Portal' : 'Claim Now'}</span>
+        <span class="claim-arrow">&rarr;</span>
+      </a>
     </div>
   </div>
-  <button type="button" id="wynn-claim-restore" class="claim-restore-tab" aria-label="Expand website banner">
+
+  <button type="button" id="wynn-claim-restore" class="claim-restore-tab" aria-label="Show website preview bar">
     <span class="claim-restore-dot"></span>
-    <svg width="12" height="7" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L9 2L16 8"/></svg>
-    <span>${isPaid ? 'Next Step &bull; Setup Content' : (isFlashDeal ? 'Claim This Website <span class="claim-restore-price">&mdash; $299</span>' : 'Claim This Website <span class="claim-restore-price">&mdash; $599</span>')}</span>
+    <span>${isPaid ? 'Setup Site' : (isFlashDeal ? 'Claim <span class="claim-restore-price">$299</span>' : 'Claim <span class="claim-restore-price">$599</span>')}</span>
   </button>
+
   <script>
     (function(){
       var bar = document.getElementById('wynn-claim-bar');
       var collapseBtn = document.getElementById('wynn-claim-collapse');
       var restoreBtn = document.getElementById('wynn-claim-restore');
+      var infoBtn = document.getElementById('wynn-claim-info-btn');
+      var popover = document.getElementById('wynn-claim-popover');
       if (!bar || !collapseBtn || !restoreBtn) return;
-      var isMobileView = window.innerWidth <= 640;
-      var isPaidBar = bar.classList.contains('claimed-active');
-      var hasAutoExpandedOnScroll = false;
-      var userDismissed = false;
-      var manuallyExpandedAtTop = false;
-      var footerReopened = false;
-      var manualCollapsedAt = 0;
-      var isInitialized = false;
-      function setCollapsed(collapsed, reason) {
-        var targetCollapsed = Boolean(collapsed);
-        if (isInitialized && targetCollapsed === bar.classList.contains('is-collapsed')) return;
-        if (targetCollapsed) {
-          bar.classList.add('is-collapsed');
-          bar.classList.remove('anim-expanding');
-          restoreBtn.classList.add('visible');
-          restoreBtn.classList.remove('anim-exiting');
-          if (isInitialized) {
-            bar.classList.remove('anim-collapsing');
-            void bar.offsetWidth;
-            bar.classList.add('anim-collapsing');
-            restoreBtn.classList.remove('anim-entering');
-            void restoreBtn.offsetWidth;
-            restoreBtn.classList.add('anim-entering');
-          }
-          document.body.classList.remove('wynn-claim-expanded');
-          document.body.classList.add('wynn-claim-collapsed');
-          if (reason === 'user-collapse') {
-            userDismissed = true;
-            manuallyExpandedAtTop = false;
-            manualCollapsedAt = Date.now();
-            footerReopened = false;
-          }
-        } else {
-          bar.classList.remove('is-collapsed', 'anim-collapsing');
-          restoreBtn.classList.remove('visible', 'anim-entering');
-          if (isInitialized) {
-            bar.classList.remove('anim-expanding');
-            void bar.offsetWidth;
-            bar.classList.add('anim-expanding');
-            restoreBtn.classList.remove('anim-exiting');
-            void restoreBtn.offsetWidth;
-            restoreBtn.classList.add('anim-exiting');
-          }
-          document.body.classList.add('wynn-claim-expanded');
-          document.body.classList.remove('wynn-claim-collapsed');
-          if (reason === 'user-expand') {
-            userDismissed = false;
-            if ((window.scrollY || window.pageYOffset || 0) < 260) {
-              manuallyExpandedAtTop = true;
-            }
-          }
-        }
+
+      function syncBarHeight() {
+        var h = bar.classList.contains('is-collapsed') ? 0 : Math.round(bar.getBoundingClientRect().height || 46);
+        document.documentElement.style.setProperty('--wynn-bar-h', h + 'px');
+        if (h > 0) document.documentElement.style.setProperty('--wynn-bar-raw-h', h + 'px');
       }
-      if (isMobileView && !isPaidBar && (window.scrollY || window.pageYOffset || 0) < 260) {
-        setCollapsed(true, 'init-mobile');
-      } else {
-        setCollapsed(false, 'init');
+
+      function setPopoverOpen(open) {
+        if (!popover || !infoBtn) return;
+        popover.classList.toggle('is-open', Boolean(open));
+        infoBtn.setAttribute('aria-expanded', String(Boolean(open)));
       }
-      isInitialized = true;
+
+      function setCollapsed(collapsed) {
+        var isColl = Boolean(collapsed);
+        if (isColl) setPopoverOpen(false);
+        bar.classList.toggle('is-collapsed', isColl);
+        restoreBtn.classList.toggle('visible', isColl);
+        document.body.classList.toggle('wynn-claim-expanded', !isColl);
+        document.body.classList.toggle('wynn-claim-collapsed', isColl);
+        syncBarHeight();
+      }
+
+      // Always start sleekly open at the top — zero obstruction to hero or bottom Call/SMS dock
+      setCollapsed(false);
+      window.addEventListener('resize', syncBarHeight, { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        try { new ResizeObserver(syncBarHeight).observe(bar); } catch (_) {}
+      }
+
       collapseBtn.addEventListener('click', function(ev) {
         ev.preventDefault();
         ev.stopPropagation();
-        setCollapsed(true, 'user-collapse');
+        setCollapsed(true);
       });
+
       restoreBtn.addEventListener('click', function() {
-        setCollapsed(false, 'user-expand');
+        setCollapsed(false);
       });
-      var touchStartY = 0;
-      var touchStartX = 0;
-      bar.addEventListener('touchstart', function(ev) {
-        if (ev.touches && ev.touches.length === 1) {
-          touchStartY = ev.touches[0].clientY;
-          touchStartX = ev.touches[0].clientX;
-        }
-      }, { passive: true });
-      bar.addEventListener('touchend', function(ev) {
-        if (ev.changedTouches && ev.changedTouches.length === 1) {
-          var deltaY = ev.changedTouches[0].clientY - touchStartY;
-          var deltaX = ev.changedTouches[0].clientX - touchStartX;
-          if (deltaY > 26 && Math.abs(deltaY) > Math.abs(deltaX) * 1.2) {
-            setCollapsed(true, 'user-collapse');
+
+      if (infoBtn && popover) {
+        infoBtn.addEventListener('click', function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setPopoverOpen(!popover.classList.contains('is-open'));
+        });
+        document.addEventListener('click', function(ev) {
+          if (!popover.classList.contains('is-open')) return;
+          if (!popover.contains(ev.target) && !infoBtn.contains(ev.target)) {
+            setPopoverOpen(false);
           }
-        }
-      }, { passive: true });
-      // Merge phone icon into sticky header "Book Visit" button & remove trailing arrow
+        });
+        document.addEventListener('keydown', function(ev) {
+          if (ev.key === 'Escape' && popover.classList.contains('is-open')) {
+            setPopoverOpen(false);
+          }
+        });
+      }
+
+      // Preserve merged phone icon into Nail Salon sticky header "Book Visit" button
       try {
         var hdrBookBtn = document.querySelector('#atelier-header button[data-open-booking], header button[data-open-booking]');
         if (hdrBookBtn) {
@@ -5342,30 +5130,6 @@ function buildClaimBarSnippet(client) {
           }
         }
       } catch (_) {}
-      window.addEventListener('scroll', function() {
-        var sy = window.scrollY || window.pageYOffset || 0;
-        var docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-        var scrollable = Math.max(1, docH - window.innerHeight);
-        var scrollRatio = sy / scrollable;
-        var revealThreshold = Math.min(360, Math.max(220, window.innerHeight * 0.42));
-        if (bar.classList.contains('is-collapsed') && !userDismissed && (sy >= revealThreshold || scrollRatio >= 0.25)) {
-          hasAutoExpandedOnScroll = true;
-          setCollapsed(false, 'scroll-reveal');
-          return;
-        }
-        if (isMobileView && !isPaidBar && !bar.classList.contains('is-collapsed') && sy < 110 && hasAutoExpandedOnScroll && !manuallyExpandedAtTop) {
-          setCollapsed(true, 'top-tuck');
-          return;
-        }
-        if (bar.classList.contains('is-collapsed') && userDismissed) {
-          if (!footerReopened && (Date.now() - manualCollapsedAt > 2000) && (sy + window.innerHeight >= docH - 130)) {
-            footerReopened = true;
-            setCollapsed(false, 'footer-reveal');
-          } else if (sy + window.innerHeight < docH - 360) {
-            footerReopened = false;
-          }
-        }
-      }, { passive: true });
     })();
   </script>
   ${isFlashDeal ? `
@@ -5376,10 +5140,8 @@ function buildClaimBarSnippet(client) {
       function updateCd() {
         var diff = exp - Date.now();
         var el = document.getElementById('claim-cd-display');
-        var elTop = document.getElementById('top-bar-cd-display');
         if (diff <= 0) {
-          if (el) el.textContent = '00:00:00 (Expired)';
-          if (elTop) elTop.textContent = 'Expired';
+          if (el) el.textContent = 'Expired';
           setTimeout(function(){ window.location.reload(); }, 2500);
           return;
         }
@@ -5387,12 +5149,11 @@ function buildClaimBarSnippet(client) {
         var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         var secs = Math.floor((diff % (1000 * 60)) / 1000);
-        var str = (days > 0 ? (days + 'd : ') : '') +
-                  (hours < 10 ? '0' : '') + hours + 'h : ' +
-                  (mins < 10 ? '0' : '') + mins + 'm : ' +
+        var str = (days > 0 ? (days + 'd ') : '') +
+                  (hours < 10 ? '0' : '') + hours + 'h:' +
+                  (mins < 10 ? '0' : '') + mins + 'm:' +
                   (secs < 10 ? '0' : '') + secs + 's';
         if (el) el.textContent = str;
-        if (elTop) elTop.textContent = str;
       }
       updateCd();
       setInterval(updateCd, 1000);
@@ -5485,24 +5246,24 @@ function injectClaimBarIntoHtml(rawHtml, client) {
     })();
   </script>` : '';
 
-  const spacer = `<style>.wynn-claim-clearance{height:96px;width:100%;pointer-events:none;}@media(max-width:640px){.wynn-claim-clearance{height:168px;}}</style><div class="wynn-claim-clearance" aria-hidden="true"></div>`;
-  const snippet = spacer + buildClaimBarSnippet(client) + beaconScript;
+  const topRibbonSnippet = buildClaimBarSnippet(client);
   let html = rawHtml;
 
-  // On desktop screens only (>= 768px), keep top ribbon as a secondary subtle luxury header bar; on mobile, completely remove top bar to eliminate duplicate clutter
-  if (isFlashDeal) {
-    const topBarHtml = buildDealTopRibbonHtml(client);
-    if (html.includes('<body')) {
-      html = html.replace(/(<body[^>]*>)/i, `$1${topBarHtml}`);
-    } else {
-      html = topBarHtml + html;
-    }
+  // Inject the sleek Atelier Top Claim Ribbon directly at the top of <body> so it sits cleanly above the site nav
+  // and NEVER obstructs mobile bottom Call / SMS / Book action docks.
+  if (/<body[^>]*>/i.test(html)) {
+    html = html.replace(/(<body[^>]*>)/i, `$1${topRibbonSnippet}`);
+  } else {
+    html = topRibbonSnippet + html;
   }
 
-  if (html.includes('</body>')) {
-    return html.replace('</body>', `${snippet}</body>`);
+  if (beaconScript) {
+    if (html.includes('</body>')) {
+      return html.replace('</body>', `${beaconScript}</body>`);
+    }
+    return html + beaconScript;
   }
-  return html + snippet;
+  return html;
 }
 
 function buildBrandedPreviewHtml(client, options = {}) {
@@ -5519,7 +5280,7 @@ function buildBrandedPreviewHtml(client, options = {}) {
   const slug = (client && client.demoSlug) || '';
   const isSelfLoop = slug && rawDemo.toLowerCase().includes(`${slug}.wynnpages.com.au`);
   const bodyContent = isSelfLoop
-    ? `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f1e8;color:#2b251e;font-family:'Plus Jakarta Sans',sans-serif;padding:24px 24px 130px;text-align:center;">
+    ? `<div style="flex:1 1 auto;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;background:#f6f1e8;color:#2b251e;font-family:'Plus Jakarta Sans',sans-serif;padding:28px 24px;text-align:center;">
         <div style="max-width:500px;background:#fcf9f3;padding:40px 36px;border-radius:28px;border:1px solid rgba(197,160,89,0.42);box-shadow:0 20px 44px -16px rgba(43,37,30,0.12);">
           <div style="width:56px;height:56px;border-radius:999px;background:radial-gradient(circle at 32% 28%,#fffdf9 0%,#f5e5c0 62%,#dfc082 100%);border:1px solid rgba(212,155,40,0.45);box-shadow:inset 0 2px 4px rgba(255,255,255,0.85),0 8px 20px rgba(150,67,43,0.16);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;"><img src="https://wynnpages.com.au/assets/favicon.png" alt="WynnPages Studio" style="width:32px;height:32px;object-fit:contain;display:block;"></div>
           <p style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:#96432b;margin-bottom:8px;">WynnPages Australian Web Atelier</p>
@@ -5551,13 +5312,13 @@ function buildBrandedPreviewHtml(client, options = {}) {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #1c1917; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
-    iframe { width: 100%; height: 100%; border: 0; display: block; background: #f6f1e8; }
+    html, body { width: 100%; height: 100dvh; overflow: hidden; background: #1c1917; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; display: flex; flex-direction: column; }
+    iframe { width: 100%; flex: 1 1 auto; min-height: 0; border: 0; display: block; background: #f6f1e8; }
   </style>
 </head>
 <body>
-  ${bodyContent}
   ${buildClaimBarSnippet(client)}
+  ${bodyContent}
 </body>
 </html>`;
 }
