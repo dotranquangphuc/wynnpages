@@ -5042,7 +5042,7 @@ function buildClaimBarSnippet(client) {
             <div class="claim-copy-stack">
               <strong class="claim-biz-highlight">${bizName}</strong>
               <span class="claim-sub-note">100% client ownership &bull; Ready to customise</span>
-              <span class="claim-sub-mobile">100% yours &bull; Ready to launch</span>
+              <span class="claim-sub-mobile">100% yours &bull; Go live</span>
             </div>
           ` : `
             ${isLast24h
@@ -11406,10 +11406,41 @@ export default {
         const noCustomWebsiteOnly = body.noCustomWebsiteOnly !== false && body.noCustomWebsiteOnly !== 'false';
         const textQuery = `${keyword} in ${location} Australia`;
 
-        // Call Google Places API (New): places.googleapis.com/v1/places:searchText
-        // Paginate up to 3 pages (up to 60 raw Google Maps results) so strict Phone + No-Website filtering yields rich batches!
+        // Smart 5-Cluster Suburb & Craft Fan-Out (bypasses CBD SEO bubble where top 20 already have websites!)
+        const locLower = location.toLowerCase();
+        const metroSuburbs = {
+          brisbane: ['Logan QLD', 'Moreton Bay QLD', 'Redland Bay QLD', 'Caboolture QLD', 'Ipswich QLD'],
+          'gold coast': ['Nerang QLD', 'Coomera QLD', 'Burleigh Heads QLD', 'Robina QLD', 'Beenleigh QLD'],
+          'sunshine coast': ['Caloundra QLD', 'Nambour QLD', 'Maroochydore QLD', 'Noosaville QLD', 'Beerwah QLD'],
+          ipswich: ['Springfield QLD', 'Redbank Plains QLD', 'Ripley QLD', 'Goodna QLD', 'Rosewood QLD'],
+          sydney: ['Penrith NSW', 'Campbelltown NSW', 'Blacktown NSW', 'Liverpool NSW', 'Sutherland NSW'],
+          melbourne: ['Pakenham VIC', 'Werribee VIC', 'Craigieburn VIC', 'Cranbourne VIC', 'Frankston VIC'],
+          perth: ['Joondalup WA', 'Rockingham WA', 'Mandurah WA', 'Armadale WA', 'Midland WA'],
+          adelaide: ['Gawler SA', 'Morphett Vale SA', 'Salisbury SA', 'Mount Barker SA', 'Seaford SA']
+        };
+        let searchQueries = [textQuery];
+        const matchedMetro = Object.keys(metroSuburbs).find((m) => locLower.includes(m));
+        if (matchedMetro) {
+          const subs = metroSuburbs[matchedMetro];
+          searchQueries = [
+            `${keyword} in ${subs[0]} Australia`,
+            `${keyword} in ${subs[1]} Australia`,
+            `${keyword} in ${subs[2]} Australia`,
+            `${keyword} retaining walls paving in ${subs[3]} Australia`,
+            `${keyword} garden turf outdoor in ${subs[4]} Australia`
+          ];
+        } else {
+          searchQueries = [
+            `${keyword} in ${location} Australia`,
+            `landscaping and retaining walls in ${location} Australia`,
+            `paving and garden landscaping in ${location} Australia`,
+            `turf laying and lawn landscaping in ${location} Australia`,
+            `pergola decking outdoor builder in ${location} Australia`
+          ];
+        }
+
+        // Call Google Places API (New): places.googleapis.com/v1/places:searchText (pageSize: 20 across 5 clusters = up to 100 unique landscapers!)
         const fieldMask = [
-          'nextPageToken',
           'places.id',
           'places.displayName',
           'places.formattedAddress',
@@ -11422,25 +11453,17 @@ export default {
           'places.regularOpeningHours',
           'places.reviews',
           'places.photos',
-          'places.parkingOptions',
           'places.editorialSummary',
           'places.businessStatus',
           'places.types'
         ].join(',');
 
         let rawPlaces = [];
-        let pageToken = '';
+        const seenRawIds = new Set();
         let firstPageErr = null;
         let firstPageStatus = 200;
 
-        for (let pageIdx = 0; pageIdx < 3; pageIdx++) {
-          const reqPayload = {
-            textQuery,
-            maxResultCount: 20,
-            regionCode: 'AU'
-          };
-          if (pageToken) reqPayload.pageToken = pageToken;
-
+        const clusterResults = await Promise.all(searchQueries.map(async (qStr, idx) => {
           const gRes = await fetch('https://places.googleapis.com/v1/places:searchText', {
             method: 'POST',
             headers: {
@@ -11448,21 +11471,31 @@ export default {
               'X-Goog-Api-Key': effectivePlacesKey,
               'X-Goog-FieldMask': fieldMask
             },
-            body: JSON.stringify(reqPayload)
+            body: JSON.stringify({
+              textQuery: qStr,
+              pageSize: 20,
+              regionCode: 'AU'
+            })
           });
-
           if (gRes.ok) {
             const gData = await gRes.json().catch(() => ({}));
-            const batch = Array.isArray(gData.places) ? gData.places : [];
-            rawPlaces = rawPlaces.concat(batch);
-            pageToken = gData.nextPageToken || '';
-            if (!pageToken || batch.length === 0) break;
-          } else {
-            if (pageIdx === 0) {
-              firstPageStatus = gRes.status;
-              firstPageErr = await gRes.json().catch(() => ({}));
+            return { ok: true, places: Array.isArray(gData.places) ? gData.places : [] };
+          }
+          const errJson = await gRes.json().catch(() => ({}));
+          if (idx === 0) {
+            firstPageStatus = gRes.status;
+            firstPageErr = errJson;
+          }
+          return { ok: false, places: [] };
+        }));
+
+        for (const cr of clusterResults) {
+          for (const pl of cr.places) {
+            const pid = pl && (pl.id || `${pl.displayName?.text || ''}|${pl.formattedAddress || ''}`);
+            if (pid && !seenRawIds.has(pid)) {
+              seenRawIds.add(pid);
+              rawPlaces.push(pl);
             }
-            break;
           }
         }
 
