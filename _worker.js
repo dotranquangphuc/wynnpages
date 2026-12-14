@@ -4492,34 +4492,9 @@ function buildClaimBarSnippet(client) {
     .claim-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
       flex: 1 1 auto;
-    }
-    .claim-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: linear-gradient(145deg, #8F3F28 0%, #6A2A18 100%);
-      border: 1px solid rgba(232, 185, 72, 0.55);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      text-decoration: none;
-      padding: 3px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.30);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .claim-badge:hover {
-      transform: translateY(-1px);
-      border-color: rgba(247, 220, 146, 0.92);
-    }
-    .claim-badge-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
     }
 
     .claim-meta {
@@ -4906,17 +4881,12 @@ function buildClaimBarSnippet(client) {
         min-height: 44px;
       }
       .claim-ribbon-inner {
-        padding: 6px 10px;
+        padding: 6px 12px;
         min-height: 44px;
         gap: 8px;
       }
       .claim-left {
-        gap: 8px;
-      }
-      .claim-badge {
-        width: 26px;
-        height: 26px;
-        border-radius: 8px;
+        gap: 6px;
       }
       .claim-meta {
         gap: 5px;
@@ -4987,9 +4957,6 @@ function buildClaimBarSnippet(client) {
   <aside id="wynn-claim-bar" class="claim-bar ${isFlashDeal ? 'deal-active' : ''} ${isPaid ? 'claimed-active' : ''}" aria-label="WynnPages Studio Website Preview">
     <div class="claim-ribbon-inner">
       <div class="claim-left">
-        <a href="https://wynnpages.com.au" target="_blank" rel="noopener" class="claim-badge" title="WynnPages Studio (wynnpages.com.au)">
-          <img src="https://wynnpages.com.au/assets/favicon-light.png" alt="WynnPages Studio" class="claim-badge-img">
-        </a>
         <div class="claim-meta">
           ${isPaid ? `
             <span class="claim-pill-tag is-paid">Claimed</span>
