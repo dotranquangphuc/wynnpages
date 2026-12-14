@@ -5897,14 +5897,14 @@ async function trackDemoView({ slug, request, env, client, stripeSecretKey, ctx 
 
 function parseAustralianLocationContext(rawAddress = '', fallbackSuburb = '', fallbackLocation = '') {
   const STATE_META = {
-    QLD: { full: 'Queensland', region: 'South East Queensland', licence: 'QBCC Licensed & $20M Insured', authority: 'QBCC', hubs: ['Brisbane', 'Sunshine Coast', 'Gold Coast'] },
-    NSW: { full: 'New South Wales', region: 'Greater Sydney & NSW', licence: 'NSW Fair Trading Licensed & $20M Insured', authority: 'NSW Fair Trading', hubs: ['Sydney', 'Northern Beaches', 'Western Sydney'] },
-    VIC: { full: 'Victoria', region: 'Greater Melbourne & VIC', licence: 'VBA Registered & $20M Insured', authority: 'VBA', hubs: ['Melbourne', 'Bayside', 'Mornington Peninsula'] },
-    WA:  { full: 'Western Australia', region: 'Greater Perth & WA', licence: 'WA Licensed & $20M Insured', authority: 'WA Building', hubs: ['Perth', 'Fremantle', 'Joondalup'] },
-    SA:  { full: 'South Australia', region: 'Greater Adelaide & SA', licence: 'SA Licensed & $20M Insured', authority: 'CBS South Australia', hubs: ['Adelaide', 'Adelaide Hills', 'Fleurieu'] },
-    TAS: { full: 'Tasmania', region: 'Tasmania', licence: 'Licensed & $20M Insured', authority: 'CBOS Tasmania', hubs: ['Hobart', 'Launceston', 'Tasmania'] },
-    ACT: { full: 'ACT', region: 'Canberra & ACT', licence: 'ACT Licensed & $20M Insured', authority: 'Access Canberra', hubs: ['Canberra', 'Belconnen', 'Woden'] },
-    NT:  { full: 'Northern Territory', region: 'Darwin & NT', licence: 'NT Licensed & $20M Insured', authority: 'NT Building', hubs: ['Darwin', 'Palmerston', 'Top End'] }
+    QLD: { full: 'Queensland', region: 'South East Queensland', licence: 'QBCC Licensed Structural Landscaper', authority: 'QBCC', hubs: ['Brisbane', 'Sunshine Coast', 'Gold Coast'] },
+    NSW: { full: 'New South Wales', region: 'Greater Sydney & NSW', licence: 'NSW Fair Trading Licensed Landscaper', authority: 'NSW Fair Trading', hubs: ['Sydney', 'Northern Beaches', 'Western Sydney'] },
+    VIC: { full: 'Victoria', region: 'Greater Melbourne & VIC', licence: 'VBA Registered Landscaper', authority: 'VBA', hubs: ['Melbourne', 'Bayside', 'Mornington Peninsula'] },
+    WA:  { full: 'Western Australia', region: 'Greater Perth & WA', licence: 'WA Licensed Structural Landscaper', authority: 'WA Building', hubs: ['Perth', 'Fremantle', 'Joondalup'] },
+    SA:  { full: 'South Australia', region: 'Greater Adelaide & SA', licence: 'SA Licensed Structural Landscaper', authority: 'CBS South Australia', hubs: ['Adelaide', 'Adelaide Hills', 'Fleurieu'] },
+    TAS: { full: 'Tasmania', region: 'Tasmania', licence: 'Tasmania Licensed Landscaper', authority: 'CBOS Tasmania', hubs: ['Hobart', 'Launceston', 'Tasmania'] },
+    ACT: { full: 'ACT', region: 'Canberra & ACT', licence: 'ACT Licensed Structural Landscaper', authority: 'Access Canberra', hubs: ['Canberra', 'Belconnen', 'Woden'] },
+    NT:  { full: 'Northern Territory', region: 'Darwin & NT', licence: 'NT Licensed Structural Landscaper', authority: 'NT Building', hubs: ['Darwin', 'Palmerston', 'Top End'] }
   };
 
   const candidates = [String(fallbackSuburb || ''), String(rawAddress || ''), String(fallbackLocation || '')].filter(Boolean);
@@ -6259,7 +6259,12 @@ async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templa
         const revealDirs = ['fan-left', '', 'fan-right'];
         const reviewsHtml = topReviews.map((rv, idx) => {
           const stars = '&#9733;'.repeat(Math.max(4, Math.min(5, Math.round(rv.rating || 5))));
-          const cleanQuote = escHtml(rv.text.replace(/^["“”]+|["“”]+$/g, '').trim());
+          let rawQuote = String(rv.text || '').replace(/^["“”]+|["“”]+$/g, '').replace(/\s+/g, ' ').trim();
+          if (rawQuote.length >= 245 && !/[.!?…]$/.test(rawQuote)) {
+            const cutIdx = rawQuote.lastIndexOf(' ', 240);
+            rawQuote = (cutIdx > 120 ? rawQuote.slice(0, cutIdx) : rawQuote.slice(0, 240)).replace(/[,;:\-\s]+$/, '') + '…';
+          }
+          const cleanQuote = escHtml(rawQuote);
           const cleanAuthor = escHtml(rv.author || 'Local Homeowner');
           const dirAttr = revealDirs[idx] ? `data-reveal="${revealDirs[idx]}"` : 'data-reveal';
           return `          <article class="review-card" ${dirAttr} style="--delay: ${idx * 130}ms;">
@@ -13622,6 +13627,7 @@ export default {
           let formatted = formatCustomerRecord(updatedCust);
 
           let hydrationResult = null;
+          const subdomainPromise = ensureCloudflareSubdomain(formatted.demoSlug, env, effectiveCfg.cfApiToken).catch(() => false);
           if (body.demoPalette && body.demoPalette !== 'manual') {
             hydrationResult = await hydrateAndStoreTemplateOnServer({
               env,
@@ -13650,12 +13656,7 @@ export default {
             formatted.demoFilesCount = 4;
             formatted.demoUploadedAt = new Date().toISOString();
           }
-
-          if (ctx && typeof ctx.waitUntil === 'function') {
-            ctx.waitUntil(ensureCloudflareSubdomain(formatted.demoSlug, env, effectiveCfg.cfApiToken));
-          } else {
-            await ensureCloudflareSubdomain(formatted.demoSlug, env, effectiveCfg.cfApiToken);
-          }
+          await subdomainPromise;
 
           const prevLiveUrl = (cust && cust.metadata && cust.metadata.live_url) || '';
           const shouldProvisionLiveDomain =
