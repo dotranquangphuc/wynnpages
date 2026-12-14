@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alderstone.wynnpages.com.au/sitemap.xml

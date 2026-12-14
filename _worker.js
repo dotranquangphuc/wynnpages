@@ -6284,9 +6284,13 @@ async function serveClientSpecialSeoOrAsset({ slug, client, reqPath, url, reques
       }
       meta = await env.WYNN_KV.get(`site_meta:${cleanSlug}`, 'json').catch(() => null);
     }
-    // Palette-matched oil-painting JPEG fallback so social shares never 404
+    // Industry & palette-matched JPEG fallback so social shares never 404 or show mismatched industry art
+    const isLandscapingSite = cleanSlug === 'alderstone' ||
+      (meta && /landscap|tradie|craft-landscaping|outdoor/i.test(`${meta.template || ''} ${meta.industry || ''} ${meta.niche || ''}`));
     const pal = (meta && ['02', '03', '04', '05'].includes(meta.palette)) ? meta.palette : '01';
-    const fallbackAssetPath = pal === '01' ? '/assets/atelier/nails/hero-sanctuary.jpg' : `/assets/atelier/nails/p${pal}/hero.jpg`;
+    const fallbackAssetPath = isLandscapingSite
+      ? '/assets/atelier/tradie-landscaping/og-alder-stone.jpg'
+      : (pal === '01' ? '/assets/atelier/nails/hero-sanctuary.jpg' : `/assets/atelier/nails/p${pal}/hero.jpg`);
     const fallbackUrl = new URL(fallbackAssetPath, 'https://wynnpages.com.au');
     if (env && env.ASSETS) {
       const assetRes = await env.ASSETS.fetch(new Request(fallbackUrl.toString()));
