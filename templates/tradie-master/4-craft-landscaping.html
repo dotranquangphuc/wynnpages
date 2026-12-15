@@ -358,23 +358,23 @@
       filter: sepia(0.04) saturate(1.03) contrast(1.01);
     }
 
-    /* Invisible Feathered Top Safe-Area Cream Scrim:
-       Locks iOS Safari Dynamic Island / Status Bar cleanly to #F7F3EC while scrolling
-       (prevents Safari from sampling scrolled photos or dark cards beneath the floating nav pill) */
+    /* Invisible Feathered Top Safe-Area Cream Mist:
+       Keeps iOS Safari Dynamic Island / clock area purely sunlit #F7F3EC while scrolling
+       so photos dissolve softly before touching the status bar or floating nav pill */
     body::before {
       content: '';
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: calc(22px + env(safe-area-inset-top, 0px));
-      z-index: 55;
+      height: calc(46px + env(safe-area-inset-top, 0px));
+      z-index: 48;
       pointer-events: none;
       background: linear-gradient(
         180deg,
         #F7F3EC 0%,
-        #F7F3EC 48%,
-        rgba(247, 243, 236, 0.86) 76%,
+        #F7F3EC 38%,
+        rgba(247, 243, 236, 0.88) 68%,
         rgba(247, 243, 236, 0) 100%
       );
       transition: opacity 0.25s ease;
@@ -382,6 +382,26 @@
 
     body.wynn-claim-expanded::before {
       opacity: 0;
+    }
+
+    @media (max-width: 980px) {
+      /* Soft Bottom Cream Feather beneath the mobile Call/SMS dock so scrolled text dissolves gracefully into Safari's cream toolbar */
+      body::after {
+        content: '';
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: calc(36px + env(safe-area-inset-bottom, 0px));
+        z-index: 42;
+        pointer-events: none;
+        background: linear-gradient(
+          0deg,
+          #F7F3EC 0%,
+          rgba(247, 243, 236, 0.90) 45%,
+          rgba(247, 243, 236, 0) 100%
+        );
+      }
     }
 
     /* ==========================================================================
@@ -2680,18 +2700,18 @@
         white-space: nowrap;
       }
       .hero-section {
-        padding: 12px 0 38px;
+        padding: 8px 0 38px;
       }
       .hero-split {
-        gap: 11px;
+        gap: 10px;
       }
       .hero-headline {
-        font-size: clamp(32px, 8.4vw, 37px);
+        font-size: clamp(31px, 8.2vw, 36px);
         line-height: 1.04;
       }
       .hero-arch-wrap {
-        max-width: min(306px, 82vw);
-        margin: 2px auto;
+        max-width: min(276px, 75vw);
+        margin: 0 auto;
       }
       .hero-arch-frame {
         aspect-ratio: 3 / 4;
