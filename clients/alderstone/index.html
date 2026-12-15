@@ -740,16 +740,17 @@
 
     .hero-clouds-track {
       display: flex;
-      width: 200%;
+      width: max-content;
       height: 100%;
       opacity: 0.90;
       will-change: transform;
     }
 
     .hero-clouds-track img {
-      width: 50%;
+      width: auto;
       height: 100%;
-      object-fit: cover;
+      max-width: none;
+      object-fit: fill;
       flex-shrink: 0;
       display: block;
     }
@@ -1964,6 +1965,20 @@
       display: grid;
       grid-template-columns: 1.35fr 1fr 1fr;
       gap: 36px;
+    }
+
+    .footer-col {
+      min-width: 0;
+    }
+
+    footer .brand-wordmark {
+      min-width: 0;
+    }
+
+    footer .brand-wordmark-title {
+      white-space: normal;
+      line-height: 1.16;
+      overflow-wrap: anywhere;
     }
 
     .footer-col h4 {

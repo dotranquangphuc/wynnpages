@@ -740,16 +740,17 @@
 
     .hero-clouds-track {
       display: flex;
-      width: 200%;
+      width: max-content;
       height: 100%;
       opacity: 0.90;
       will-change: transform;
     }
 
     .hero-clouds-track img {
-      width: 50%;
+      width: auto;
       height: 100%;
-      object-fit: cover;
+      max-width: none;
+      object-fit: fill;
       flex-shrink: 0;
       display: block;
     }
