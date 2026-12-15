@@ -10829,6 +10829,57 @@ export default {
                 const sMetaCust = s.metadata && (s.metadata.customer_id || s.metadata.cid);
                 const sEmail = (s.customer_details && s.customer_details.email) || s.customer_email || (s.metadata && s.metadata.customer_email);
                 return (sCust && sCust.toLowerCase() === c.id.toLowerCase()) ||
+                       (sMetaCust && sMetaCust.toLowerCase() === c.id.toLowerCase()) ||
+                       (!sCust && !sMetaCust && c.email && sEmail && sEmail.toLowerCase() === c.email.toLowerCase());
+              });
+
+              if (matchedSession) {
+                const sessPhone = (matchedSession.customer_details && matchedSession.customer_details.phone) || '';
+                c.paymentStatus = 'paid';
+                c.stage = c.flowType === 'outbound' ? 'outbound_paid' : (c.stage === 'checkout_started' ? 'paid' : c.stage);
+                c.checkoutSessionId = matchedSession.id;
+                if (sessPhone && !c.phone) {
+                  c.phone = sessPhone;
+                  if (!c.displayPhone) c.displayPhone = sessPhone;
+                }
+
+                const healP = new URLSearchParams();
+                healP.append('metadata[payment_status]', 'paid');
+                healP.append('metadata[stage]', c.stage);
+                healP.append('metadata[checkout_session_id]', matchedSession.id);
+                if (sessPhone) {
+                  healP.append('phone', sessPhone);
+                  healP.append('metadata[customer_phone]', sessPhone);
+                }
+                runInBg(ctx, fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(c.id)}`, {
+                  method: 'POST',
+                  headers: {
+                    'Authorization': `Bearer ${cfg.stripeSecretKey}`,
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                  },
+                  body: healP.toString()
+                }));
+
+                await recordActivityAndNotify({
+                  type: 'payment_received',
+                  title: '💰 Đã nhận thanh toán $599 AUD!',
+                  message: `${c.businessName || c.name} vừa hoàn tất thanh toán $599 AUD!`,
+                  clientName: c.businessName || c.name,
+                  slug: c.demoSlug,
+                  dedupeKey: `paid_notified:${matchedSession.id}`,
+                  env,
+                  ctx
+                });
+              }
+            }
+          }
+        }
+      } catch (_) {}
+
+      const d1ClientsIdx = await getD1ClientsIndex(env);
+      const dbBriefs = getD1(env);
+      const d1SmsMap = new Map();
+      if (dbBriefs) {
         const smsRes = await dbBriefs.prepare(
           'SELECT id, client_id, type, to_phone, body_text, status, reason, timestamp FROM sms_history ORDER BY timestamp DESC LIMIT 500'
         ).all().catch(() => null);
