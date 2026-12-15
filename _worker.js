@@ -6348,7 +6348,10 @@ async function hydrateAndStoreTemplateOnServer({ env, requestUrl, client, templa
         html = html.replace(/Fixed-Price QBCC Quote/g, 'Fixed-Price Trade Quote');
         html = html.replace(/Concept 3D, QBCC Contract, Full Project Management/g, 'Concept Plan, Fixed Contract &amp; Full Project Management');
         html = html.replace(/licensed QBCC execution/gi, 'licensed trade execution');
+        html = html.replace(/a fixed-price QBCC contract/gi, 'an itemised fixed-price contract');
         html = html.replace(/fixed-price QBCC contract/gi, 'itemised fixed-price contract');
+        html = html.replace(/an itemised fixed-price QBCC quote/gi, 'an itemised fixed-price quote');
+        html = html.replace(/a fixed-price QBCC quote/gi, 'an itemised fixed-price quote');
         html = html.replace(/fixed-price QBCC quote/gi, 'itemised fixed-price quote');
         html = html.replace(/In-house trades &amp; QBCC contract/gi, 'In-house trades &amp; fixed contract');
         html = html.replace(/HIA\/QBCC contract/gi, 'HIA / Master Landscapers contract');
