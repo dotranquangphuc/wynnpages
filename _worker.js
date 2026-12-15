@@ -4539,11 +4539,15 @@ function buildClaimBarSnippet(client) {
     :root {
       --wynn-bar-h: calc(46px + env(safe-area-inset-top, 0px));
     }
+    /* Match root <html> background to the Top Espresso Canopy so iOS 26 Safari Liquid Glass
+       status bar (clock/Dynamic Island) ALWAYS fuses 100% seamlessly with the Claim Bar! */
     html {
       scroll-padding-top: calc(var(--wynn-bar-h, 46px) + 88px);
+      background-color: ${openThemeColor} !important;
     }
     body.wynn-claim-expanded {
       padding-top: var(--wynn-bar-h, 46px);
+      min-height: 100dvh;
     }
     /* Coordinate client sticky headers & mobile sticky cards smoothly below the always-sticky Top Studio Canopy */
     body.wynn-claim-expanded header#atelier-header {
@@ -4567,7 +4571,7 @@ function buildClaimBarSnippet(client) {
     }
 
     /* ========================================================================
-       WYNNPAGES ALWAYS-STICKY TOP ESPRESSO CANOPY (SEAMLESS FULL iOS TOP COVER)
+       WYNNPAGES ALWAYS-STICKY TOP ESPRESSO CANOPY (SOLID COLOR FOR iOS 26 WEBKIT)
        ======================================================================== */
     .claim-bar {
       position: fixed;
@@ -4578,35 +4582,37 @@ function buildClaimBarSnippet(client) {
       width: 100%;
       padding-top: env(safe-area-inset-top, 0px);
       min-height: 46px;
-      background: linear-gradient(90deg, #1B120C 0%, #291911 50%, #1B120C 100%) !important;
+      /* CRITICAL for iOS 26 WebKit PageColorSampler: MUST be an opaque solid background-color
+         (linear-gradient shorthand resets background-color to transparent and breaks iOS status-bar tinting!) */
+      background-color: #1B120C !important;
+      background-image: none !important;
       border-bottom: 1px solid rgba(212, 175, 106, 0.45) !important;
-      box-shadow: 0 10px 28px -12px rgba(20, 12, 8, 0.48), inset 0 -1px 0 rgba(255, 244, 218, 0.08) !important;
+      box-shadow: 0 8px 22px -14px rgba(20, 12, 8, 0.45) !important;
       color: #F7F2E8;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       box-sizing: border-box;
     }
-    /* Solid overscroll canopy extending 220px above y=0 so the entire top of iPhone (notch/Dynamic Island/bounce) is ONE seamless dark espresso block */
+    /* Solid overscroll canopy extending 240px above y=0 so the entire top of iPhone (status bar + bounce) is ONE solid color */
     .claim-bar::before {
       content: '';
       position: absolute;
       left: 0;
       right: 0;
       bottom: 100%;
-      height: 220px;
-      background: inherit;
+      height: 240px;
+      background-color: inherit;
       pointer-events: none;
     }
     .claim-bar.deal-active {
-      background: linear-gradient(90deg, #24120C 0%, #3C1A10 50%, #24120C 100%) !important;
+      background-color: #24120C !important;
       border-bottom: 1px solid rgba(232, 185, 72, 0.72) !important;
-      box-shadow: 0 10px 28px -10px rgba(20, 12, 8, 0.56), 0 1px 16px rgba(232, 185, 72, 0.22) !important;
     }
     .claim-bar.last24-active {
-      background: linear-gradient(90deg, #2D100C 0%, #4E1810 50%, #2D100C 100%) !important;
+      background-color: #2D100C !important;
       border-bottom: 1px solid rgba(248, 196, 113, 0.85) !important;
     }
     .claim-bar.claimed-active {
-      background: linear-gradient(90deg, #0D2018 0%, #143024 50%, #0D2018 100%) !important;
+      background-color: #0D2018 !important;
       border-bottom: 1px solid rgba(52, 211, 153, 0.48) !important;
     }
 
