@@ -27,6 +27,7 @@ function getConfig(env, overrides = {}) {
     clicksendUsername: overrides.clicksendUsername || env.CLICKSEND_USERNAME || CLICKSEND_USERNAME_FALLBACK || '',
     clicksendApiKey: overrides.clicksendApiKey || env.CLICKSEND_API_KEY || CLICKSEND_API_KEY_FALLBACK || '',
     clicksendFrom: overrides.clicksendFrom || env.CLICKSEND_FROM || CLICKSEND_FROM_FALLBACK || 'WynnPages',
+    clicksendOutboundFrom: overrides.clicksendOutboundFrom || env.CLICKSEND_OUTBOUND_FROM || '',
     resendApiKey: overrides.resendApiKey || env.RESEND_API_KEY || RESEND_API_KEY_FALLBACK || '',
     resendFromEmail: overrides.resendFromEmail || env.RESEND_FROM_EMAIL || RESEND_FROM_EMAIL_FALLBACK || 'WynnPages Atelier <hello@wynnpages.com.au>',
     adminKey: env.ADMIN_KEY || ADMIN_KEY_FALLBACK || 'wynn2026',
@@ -140,10 +141,27 @@ function sanitizeSmsUrlsForClickSend(str) {
   return out;
 }
 
-async function sendClickSendSms(toPhone, bodyText, cfg) {
+function normalizeClickSendSender(rawFrom) {
+  const s = String(rawFrom || '').trim();
+  if (!s) return '';
+  if (/^[+\d\s().-]+$/.test(s)) {
+    const digits = s.replace(/\D/g, '');
+    if (digits.startsWith('04') && digits.length === 10) return `+61${digits.slice(1)}`;
+    if (digits.startsWith('614') && digits.length === 11) return `+${digits}`;
+    if (digits.startsWith('4') && digits.length === 9) return `+61${digits}`;
+    return `+${digits}`;
+  }
+  return s;
+}
+
+async function sendClickSendSms(toPhone, bodyText, cfg, extraOpts = {}) {
+  let senderMode = extraOpts.senderMode || '';
+  let fromOverride = extraOpts.fromOverride || '';
   if (typeof toPhone === 'object' && toPhone !== null) {
     cfg = toPhone.cfg || cfg;
     bodyText = toPhone.message || toPhone.body || bodyText;
+    senderMode = toPhone.senderMode || senderMode;
+    fromOverride = toPhone.fromOverride || fromOverride;
     toPhone = toPhone.to || toPhone.phone;
   }
   const formattedTo = normalizeAuPhone(toPhone);
@@ -154,6 +172,15 @@ async function sendClickSendSms(toPhone, bodyText, cfg) {
   if (!cfg.clicksendUsername || !cfg.clicksendApiKey) {
     return { sent: false, reason: 'Chưa có ClickSend Username / API Key (Hãy bấm nút Cấu hình ClickSend trên /admin hoặc thêm vào Cloudflare)' };
   }
+
+  // Dual-Sender Routing:
+  // - 'outbound': Dedicated 2-Way AU Mobile (+614xx...) so tradies see a local mobile number & can reply Y/N
+  // - 'brand' (default for paid/post-payment/launch): Brand Name ('WynnPages') for official studio credibility
+  const outboundNum = normalizeClickSendSender(cfg.clicksendOutboundFrom || '');
+  const brandSender = normalizeClickSendSender(cfg.clicksendFrom || 'WynnPages');
+  const resolvedFrom = fromOverride
+    ? normalizeClickSendSender(fromOverride)
+    : (senderMode === 'outbound' ? (outboundNum || brandSender) : brandSender);
 
   async function attemptSend(fromValue) {
     const auth = btoa(`${cfg.clicksendUsername}:${cfg.clicksendApiKey}`);
@@ -182,11 +209,11 @@ async function sendClickSendSms(toPhone, bodyText, cfg) {
   }
 
   try {
-    let { res, data, firstMsg, msgStatus } = await attemptSend(cfg.clicksendFrom);
+    let usedFrom = resolvedFrom;
+    let { res, data, firstMsg, msgStatus } = await attemptSend(resolvedFrom);
 
-    // At Australia (ACMA), unapproved alphanumeric Sender IDs return INVALID_SENDER_ID.
-    // Automatically retry without 'from' so ClickSend uses its shared Australian number pool!
-    if (cfg.clicksendFrom && msgStatus && msgStatus !== 'SUCCESS') {
+    if (resolvedFrom && msgStatus && msgStatus !== 'SUCCESS') {
+      usedFrom = '';
       const retry = await attemptSend('');
       res = retry.res;
       data = retry.data;
@@ -195,20 +222,23 @@ async function sendClickSendSms(toPhone, bodyText, cfg) {
     }
 
     if (!res.ok || data.response_code !== 'SUCCESS') {
-      return { sent: false, reason: data.response_msg || `ClickSend HTTP ${res.status}`, raw: data };
+      return { sent: false, reason: data.response_msg || `ClickSend HTTP ${res.status}`, raw: data, fromUsed: usedFrom };
     }
 
     if (msgStatus && msgStatus !== 'SUCCESS') {
       return {
         sent: false,
         reason: `ClickSend từ chối gửi: ${msgStatus} (${firstMsg.error_text || 'Kiểm tra số dư hoặc Sender ID trên ClickSend'})`,
-        raw: firstMsg
+        raw: firstMsg,
+        fromUsed: usedFrom
       };
     }
 
     return {
       sent: true,
       to: formattedTo,
+      fromUsed: usedFrom || (firstMsg && firstMsg.from) || '',
+      senderMode: senderMode || 'brand',
       messageId: firstMsg ? firstMsg.message_id : null,
       status: msgStatus || 'SUCCESS',
       price: firstMsg ? firstMsg.message_price : null
@@ -225,6 +255,7 @@ const WYNN_SYNCED_SETTING_KEYS = [
   'clicksendUsername',
   'clicksendApiKey',
   'clicksendFrom',
+  'clicksendOutboundFrom',
   'resendApiKey',
   'resendFromEmail',
   'googleDriveWebhookUrl',
@@ -506,6 +537,7 @@ async function loadSyncedRuntime(env, overrides = {}) {
     stripeSecretKey: (validOverrideStripe || baseCfg.stripeSecretKey || '').trim(),
     stripeWebhookSecret: (mergedOverrides.stripeWebhookSecret || (env && env.STRIPE_WEBHOOK_SECRET) || '').trim(),
     clicksendFrom: (mergedOverrides.clicksendFrom || baseCfg.clicksendFrom || '').trim(),
+    clicksendOutboundFrom: (mergedOverrides.clicksendOutboundFrom || baseCfg.clicksendOutboundFrom || '').trim(),
     telegramBotToken: (mergedOverrides.telegramBotToken || (env && env.TELEGRAM_BOT_TOKEN) || '').trim(),
     telegramChatId: (mergedOverrides.telegramChatId || (env && env.TELEGRAM_CHAT_ID) || '').trim(),
     geminiApiKey: (mergedOverrides.geminiApiKey || mergedOverrides.googlePlacesApiKey || baseCfg.geminiApiKey || (env && env.GEMINI_API_KEY) || '').trim(),
@@ -2641,7 +2673,13 @@ async function triggerLifecycleNotification({ stage, client, origin, cfg, env = 
   } else if (stage === 'outbound_pitch') {
     const bizLabel = cleanBizLabel;
     const previewLink = shortDemoUrl;
-    smsText = buildNurtureStepSms({ stepKey: 'step1', biz: bizLabel, demoUrl: previewLink });
+    smsText = buildNurtureStepSms({
+      stepKey: 'step1',
+      biz: bizLabel,
+      demoUrl: previewLink,
+      client,
+      hasTwoWayNumber: Boolean(cfg && cfg.clicksendOutboundFrom)
+    });
     const pitchMail = buildNurtureStepEmail({ stepKey: 'step1', client: { ...client, businessName: bizLabel }, demoUrl: previewLink });
     emailSubject = pitchMail.subject;
     emailHtml = pitchMail.html;
@@ -2732,7 +2770,9 @@ async function triggerLifecycleNotification({ stage, client, origin, cfg, env = 
       stepKey,
       biz: bizLabel,
       demoUrl: previewLink,
-      views: viewsCnt
+      views: viewsCnt,
+      client,
+      hasTwoWayNumber: Boolean(cfg && cfg.clicksendOutboundFrom)
     });
     const followMail = buildNurtureStepEmail({ stepKey, client: { ...client, businessName: bizLabel }, demoUrl: previewLink, views: viewsCnt });
     emailSubject = followMail.subject;
@@ -2760,8 +2800,11 @@ async function triggerLifecycleNotification({ stage, client, origin, cfg, env = 
     });
   }
 
+  const isOutboundLifecycle = stage === 'outbound_pitch' || stage === 'outbound_followup';
+  const smsSenderMode = isOutboundLifecycle ? 'outbound' : 'brand';
+
   const [smsResult, emailResult] = await Promise.all([
-    phone ? Promise.resolve(sendClickSendSms(phone, smsText, cfg)).catch((err) => ({ sent: false, reason: (err && err.message) || 'SMS delivery error' })) : Promise.resolve({ sent: false, reason: 'No phone number on record' }),
+    phone ? Promise.resolve(sendClickSendSms(phone, smsText, cfg, { senderMode: smsSenderMode })).catch((err) => ({ sent: false, reason: (err && err.message) || 'SMS delivery error' })) : Promise.resolve({ sent: false, reason: 'No phone number on record' }),
     email ? Promise.resolve(sendResendEmail({ to: email, subject: emailSubject, html: emailHtml, cfg })).catch((err) => ({ sent: false, reason: (err && err.message) || 'Email delivery skipped' })) : Promise.resolve({ sent: false, reason: 'No email on record' })
   ]);
 
@@ -2804,29 +2847,78 @@ async function triggerLifecycleNotification({ stage, client, origin, cfg, env = 
   return { smsResult, emailResult, stage, smsText, phone, emailSubject, telegramNotified: Boolean(telegramRes && telegramRes.telegramSent) };
 }
 
-function buildNurtureStepSms({ stepKey, biz, demoUrl, views = 0 }) {
-  const b = formatCleanBusinessDisplayName(biz || 'your business');
-  const url = (demoUrl || 'https://wynnpages.com.au').trim();
+function extractFriendlySuburbForSms(client) {
+  if (!client) return '';
+  if (client.suburb) {
+    const clean = String(client.suburb).split(',')[0].replace(/\b(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)\b/gi, '').replace(/\b\d{4}\b/g, '').trim();
+    if (clean && clean.length >= 3 && clean.length <= 30) return clean;
+  }
+  if (client.businessAddress) {
+    const parsed = parseAustralianLocationContext(client.businessAddress, '', '');
+    if (parsed && parsed.suburb && parsed.suburb !== 'Australia') return parsed.suburb;
+  }
+  return '';
+}
+
+function buildYesReplyDemoSms({ client, demoUrl }) {
+  const url = (demoUrl || (client && (client.demoUrl || client.brandedDemoUrl)) || 'https://wynnpages.com.au').trim();
+  const suburb = extractFriendlySuburbForSms(client);
+  const phone = String((client && (client.displayPhone || client.phone)) || '').trim();
+  const areaPart = suburb ? `your ${suburb} area, ` : '';
+  const phonePart = phone ? `${phone} and ` : '';
+  return `Legend, here's the link: ${url} - already set up with ${areaPart}${phonePart}Google reviews & a quick quote calculator. Have a scroll when you're off the tools and let me know what you reckon. No pressure at all.`;
+}
+
+function buildNurtureStepSms({ stepKey, biz, demoUrl, views = 0, client = null, hasTwoWayNumber = false }) {
+  const b = formatCleanBusinessDisplayName(biz || (client && (client.businessName || client.name)) || 'your business')
+    .replace(/\s*\b(?:Pty\.?\s*Ltd\.?|Ltd\.?|Limited)\b\.?/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim() || 'your business';
+  const url = (demoUrl || (client && (client.demoUrl || client.brandedDemoUrl)) || 'https://wynnpages.com.au').trim();
+  const suburb = extractFriendlySuburbForSms(client);
+  const ratingNum = Number((client && client.googleRating) || 0);
+  const suburbClause = suburb ? ` in ${suburb}` : '';
+  const alreadyGotLink = Boolean((client && (client.smsReplyStatus === 'yes' || client.smsDemoLinkSent)) || Number(views || 0) >= 1);
+
   if (stepKey === 'step1' || stepKey === 'aussie_pitch' || stepKey === 'pitch') {
-    return `Hi ${b}, Wynn here from WynnPages Studio! Spotted your great local reviews on Google, noticed you don't have a website yet — which means local homeowners searching for a landscaper often call competitors instead. I built a custom website preview for ${b} with a quote calculator & 1-tap Call/SMS buttons to help you win more local jobs: ${url} — Sample photos are placeholders; we swap in your real projects, logo, services & domain ($599 AUD flat, $0/mth forever). Have a look whenever you're off the tools! Warmly, Wynn`;
-  }
-  if (stepKey === 'aussie_followup_views' || stepKey === 'followup_views') {
-    return `Hi ${b}, Wynn from WynnPages Studio! Saw you checked out your ${b} website preview (${url}) — hope it looked sharp on your phone. A proper website turns local Google searches & word-of-mouth lookups straight into booked site walks (zero monthly fees or lead commissions). Once claimed ($599 AUD flat), I swap in your real project photos, logo, services & domain. Text back anytime if you'd like tweaks! Warmly, Wynn`;
-  }
-  if (stepKey === 'step2' || stepKey === 'day3_reminder') {
-    if (Number(views || 0) >= 2) {
-      return `Hi ${b}, Wynn from WynnPages Studio! Saw you checked out your ${b} website preview (${url}) — hope it looked sharp on your phone. A proper website turns local Google searches & word-of-mouth lookups straight into booked site walks (zero monthly fees or lead commissions). Once claimed ($599 AUD flat), I swap in your real project photos, logo, services & domain. Text back anytime if you'd like tweaks! Warmly, Wynn`;
+    if (hasTwoWayNumber) {
+      // Permission-First 2-Way SMS (NO LINK — bypasses AU anti-smishing filters & feels 100% human!)
+      if (ratingNum >= 4.0) {
+        return `Hey mate, Wynn here from Brisbane. Spotted ${b} has ${ratingNum.toFixed(1)} stars on Google${suburbClause} but no website linked yet. I mocked up a quick demo site with your reviews & number already on it - mind if I flick the link over? Just reply Y to have a look, or N and I won't bug you again.`;
+      }
+      return `Hey mate, Wynn here from Brisbane. Spotted ${b} on Google${suburbClause} with no website linked yet. I mocked up a quick demo site with your details & number already on it - mind if I flick the link over? Just reply Y to have a look, or N and I won't bug you again.`;
     }
-    return `Hi ${b}, hope you've had a solid week on the tools! Wynn here from WynnPages Studio — bumping your custom landscaping website preview back to the top in case my first text got buried: ${url} — Built to help local homeowners find you on Google and book site walks directly ($599 AUD flat, $0/mth forever, tailored with your real project photos, services & domain). Take a quick look over a cuppa! Warmly, Wynn`;
+    // 1-way fallback when Dedicated AU Mobile Number is not configured yet
+    return `Hey mate, Wynn here from Brisbane. Spotted ${b} on Google${suburbClause} with no website linked yet, so I mocked up a quick sample site with your reviews, quote estimator & direct call button: ${url} - Sample photos are placeholders; we swap in your real jobs & domain ($599 flat, $0/mth forever). Have a look when you're off the tools!`;
   }
+
+  if (stepKey === 'aussie_followup_views' || stepKey === 'followup_views') {
+    return `Hey mate, Wynn again - saw you had a quick scroll through the ${b} sample site (${url}), hope it looked sharp on your phone. Happy to swap in your real project photos, logo & domain ($599 flat, $0/mth forever) whenever you're ready. Just reply here if you want any tweaks or have a quick question.`;
+  }
+
+  if (stepKey === 'step2' || stepKey === 'day3_reminder') {
+    if (alreadyGotLink) {
+      return `Hey mate, Wynn again - did you get a chance to look over the ${b} sample site? ${url} Happy to swap in your real project photos, logo or tweak anything if you're keen ($599 flat, $0/mth forever). Just reply here anytime, no pressure.`;
+    }
+    if (hasTwoWayNumber) {
+      return `Hey mate, Wynn here - just bumping my note from the other day. Still got that sample site for ${b} sitting ready if you want a quick squiz. Reply Y and I'll flick the link over, or N to leave it.`;
+    }
+    return `Hey mate, hope you've had a solid week on the tools. Wynn here - bumping that sample website for ${b} back up in case my first text got buried: ${url} ($599 flat, $0/mth forever, customised with your real photos & domain). Have a look over a cuppa!`;
+  }
+
   if (stepKey === 'day7_nudge_0views') {
-    return `Hi ${b}, hope you've had a solid week on the tools! Wynn here from WynnPages Studio — bumping your custom landscaping website preview back to the top in case my first text got buried: ${url} — Built to help local homeowners find you on Google and book site walks directly ($599 AUD flat, $0/mth forever, tailored with your real project photos, services & domain). Take a quick look over a cuppa! Warmly, Wynn`;
+    if (hasTwoWayNumber && !alreadyGotLink) {
+      return `Hey mate, Wynn here - still holding that sample site for ${b} before I clear out old previews. Want me to flick the link over? Reply Y for a look, or N and I'll leave you in peace.`;
+    }
+    return `Hey mate, hope you've had a solid week on the tools. Wynn here - bumping that sample website for ${b} back up in case my first text got buried: ${url} ($599 flat, $0/mth forever). Have a look over a cuppa!`;
   }
+
   if (stepKey === 'step3' || stepKey === 'day7_deal' || stepKey === 'aussie_flash_deal_299' || stepKey === 'flash_deal_299') {
-    return `Hi ${b}, Wynn here from WynnPages Studio! Since I've already built the custom landscaping website for ${b}, I'd much rather see it bringing you direct homeowner enquiries than sitting archived. For the next 72 hours, take 50% OFF — just $299 AUD one-off (normally $599, save $300, still $0/mth forever), fully tailored with your real project photos, logo, services & free domain setup: ${url} Warmly, Wynn`;
+    return `Hey mate, Wynn here. Since I already built the ${b} site (${url}) and it's just sitting there, happy to hand it over for half price - $299 one-off, $0/mth forever, all yours with your real photos & domain - if you want it before I clear the preview in a few days. Reply here or claim on the site, or reply N to opt out.`;
   }
+
   if (stepKey === 'step4' || stepKey === 'day9_warning') {
-    return `Hi ${b}, Wynn here from WynnPages Studio — last text so I don't crowd your phone! Just a heads-up that your 50% OFF offer ($299 AUD flat instead of $599, $0/mth forever) and private website preview (${url}) expire tomorrow before I archive the build. Claim it before tomorrow and I'll tailor it 100% with your real projects, services & domain so local homeowners can find and call you directly! Warmly, Wynn`;
+    return `Hey mate, quick heads-up - I'm clearing out the ${b} preview tomorrow so the $299 link (${url}) will come down. No stress either way, just didn't want to pull it without letting you know. Reply N anytime to stop.`;
   }
   return '';
 }
@@ -3671,6 +3763,12 @@ function formatCustomerRecord(cust) {
     welcomeSent: m.welcome_sent || 'false',
     lastSmsLog: m.last_sms_log || '',
     lastEmailLog: m.last_email_log || '',
+    smsReplyStatus: m.sms_reply_status || '',
+    smsOptOut: m.sms_opt_out === 'true',
+    smsLastReply: m.sms_last_reply || '',
+    smsLastReplyAt: m.sms_last_reply_at || '',
+    smsUnread: m.sms_unread === 'true',
+    smsDemoLinkSent: m.sms_demo_link_sent === 'true',
     demoSentAt: m.demo_sent_at || '',
     reminderCount: Number(m.reminder_count || 0),
     dealStatus: m.deal_status || 'standard',
@@ -7096,6 +7194,7 @@ async function runScheduledAutopilot(env, options = {}) {
     const isOutbound = c.source === 'admin_lead_hunter' || c.source === 'outbound_admin' || c.outboundPitched || c.isOutboundLead || Boolean(c.demoUrl || c.brandedDemoUrl);
     const isPaid = c.paymentStatus === 'paid' || c.stage === 'launched' || c.stage === 'site_launched' || Boolean(c.launchedAt);
     if (!isOutbound || isPaid) continue;
+    if (c.smsOptOut === true || c.smsReplyStatus === 'opt_out') continue;
     const isTurbo = c.turboTestMode === true;
     if (c.nurtureAutoEnabled === false && !isTurbo) continue;
 
@@ -7196,10 +7295,10 @@ async function runScheduledAutopilot(env, options = {}) {
         }
         continue;
       } else if ((settings.autoSms || force || isTurbo) && ((c.phone && cfg.clicksendApiKey) || (c.email && cfg.resendApiKey))) {
-        const reminderMsg = buildNurtureStepSms({ stepKey: 'step2', biz, demoUrl, views: d3Views });
+        const reminderMsg = buildNurtureStepSms({ stepKey: 'step2', biz, demoUrl, views: d3Views, client: c, hasTwoWayNumber: Boolean(cfg.clicksendOutboundFrom) });
         let smsRes = { sent: false, reason: c.phone ? 'Chưa cấu hình ClickSend' : 'Chưa có SĐT' };
         if (c.phone && cfg.clicksendApiKey) {
-          smsRes = await sendClickSendSms(c.phone, reminderMsg, cfg);
+          smsRes = await sendClickSendSms(c.phone, reminderMsg, cfg, { senderMode: 'outbound' });
         }
         let emailSent = false;
         let emailRes = { sent: false, reason: c.email ? 'Chưa cấu hình Resend' : 'Chưa có Email' };
@@ -7299,10 +7398,10 @@ async function runScheduledAutopilot(env, options = {}) {
         uP.append('metadata[nurture_step]', 'day7_deal_active');
         uP.append('metadata[fb_due_step]', '');
         let smsSent = false;
-        let dealMsg = buildNurtureStepSms({ stepKey: 'step3', biz, demoUrl });
+        let dealMsg = buildNurtureStepSms({ stepKey: 'step3', biz, demoUrl, client: c, hasTwoWayNumber: Boolean(cfg.clicksendOutboundFrom) });
         let smsRes = { sent: false, reason: c.phone ? 'Chưa cấu hình ClickSend' : 'Chưa có SĐT' };
         if ((settings.autoSms || force || isTurbo) && c.phone && cfg.clicksendApiKey) {
-          smsRes = await sendClickSendSms(c.phone, dealMsg, cfg);
+          smsRes = await sendClickSendSms(c.phone, dealMsg, cfg, { senderMode: 'outbound' });
           smsSent = Boolean(smsRes && smsRes.sent);
           if (smsSent) smsSentCount++;
           if (smsRes) uP.append('metadata[last_sms_log]', `${smsRes.sent ? 'OK' : 'ERR'} (${c.phone}) [day7_deal] @ ${nowIso}`.slice(0, 480));
@@ -7390,10 +7489,10 @@ async function runScheduledAutopilot(env, options = {}) {
         }
         continue;
       } else if ((settings.autoSms || force || isTurbo) && ((c.phone && cfg.clicksendApiKey) || (c.email && cfg.resendApiKey))) {
-        const warningMsg = buildNurtureStepSms({ stepKey: 'step4', biz, demoUrl });
+        const warningMsg = buildNurtureStepSms({ stepKey: 'step4', biz, demoUrl, client: c, hasTwoWayNumber: Boolean(cfg.clicksendOutboundFrom) });
         let smsRes = { sent: false, reason: c.phone ? 'Chưa cấu hình ClickSend' : 'Chưa có SĐT' };
         if (c.phone && cfg.clicksendApiKey) {
-          smsRes = await sendClickSendSms(c.phone, warningMsg, cfg);
+          smsRes = await sendClickSendSms(c.phone, warningMsg, cfg, { senderMode: 'outbound' });
         }
         let emailSent = false;
         let emailRes = { sent: false, reason: c.email ? 'Chưa cấu hình Resend' : 'Chưa có Email' };
@@ -10910,6 +11009,7 @@ export default {
             stripeEnvConfigured: rt.stripeEnvConfigured,
             stripeWebhookSecret: Boolean(rt.cfg.stripeWebhookSecret),
             clicksend: Boolean(rt.cfg.clicksendUsername && rt.cfg.clicksendApiKey),
+            twoWayOutbound: Boolean(rt.cfg.clicksendOutboundFrom),
             resend: Boolean(rt.cfg.resendApiKey),
             googlePlaces: Boolean(rt.cfg.googlePlacesApiKey),
             gemini: Boolean(rt.cfg.geminiApiKey),
@@ -10937,6 +11037,7 @@ export default {
           stripeEnvConfigured: rt.stripeEnvConfigured,
           stripeWebhookSecret: Boolean(rt.cfg.stripeWebhookSecret),
           clicksend: Boolean(rt.cfg.clicksendUsername && rt.cfg.clicksendApiKey),
+          twoWayOutbound: Boolean(rt.cfg.clicksendOutboundFrom),
           resend: Boolean(rt.cfg.resendApiKey),
           googlePlaces: Boolean(rt.cfg.googlePlacesApiKey),
           gemini: Boolean(rt.cfg.geminiApiKey),
@@ -11422,6 +11523,215 @@ export default {
         lastViewedAt: d1Track.lastViewedAt,
         lastClickedAt: d1Track.lastClickedAt
       }), { status: 200, headers: corsHeaders });
+    }
+
+    // 5b-2b. ClickSend 2-Way Inbound SMS Webhook (GET health / POST /api/webhooks/clicksend-inbound)
+    if (url.pathname === '/api/webhooks/clicksend-inbound' || url.pathname === '/api/clicksend-inbound') {
+      if (request.method === 'GET') {
+        return new Response(JSON.stringify({ ok: true, service: 'WynnPages 2-Way SMS Inbound Webhook' }), { status: 200, headers: corsHeaders });
+      }
+      if (request.method === 'POST') {
+        try {
+          const ct = (request.headers.get('content-type') || '').toLowerCase();
+          let payload = {};
+          if (ct.includes('application/json')) {
+            payload = await request.json().catch(() => ({}));
+          } else if (ct.includes('application/x-www-form-urlencoded') || ct.includes('multipart/form-data')) {
+            const fd = await request.formData().catch(() => null);
+            if (fd) {
+              for (const [k, v] of fd.entries()) payload[k] = typeof v === 'string' ? v : '';
+            }
+          } else {
+            const rawTxt = await request.text().catch(() => '');
+            try {
+              payload = JSON.parse(rawTxt);
+            } catch (_) {
+              const sp = new URLSearchParams(rawTxt);
+              for (const [k, v] of sp.entries()) payload[k] = v;
+            }
+          }
+
+          const rawFrom = String(payload.from || payload.from_number || payload.sender || payload.originalsenderid || '').trim();
+          const rawBody = String(payload.body || payload.message || payload.text || '').trim();
+          const rawTo = String(payload.to || payload.to_number || '').trim();
+          if (!rawFrom || !rawBody) {
+            return new Response(JSON.stringify({ ok: true, ignored: 'missing_from_or_body' }), { status: 200, headers: corsHeaders });
+          }
+
+          const rt = await loadSyncedRuntime(env);
+          const effectiveCfg = rt.cfg;
+          const incomingLast9 = rawFrom.replace(/\D/g, '').slice(-9);
+          const nowIso = new Date().toISOString();
+
+          let matchedClient = null;
+          const dbIn = getD1(env);
+          if (dbIn && incomingLast9.length >= 8) {
+            await ensureD1Schema(env);
+            const rows = await dbIn.prepare('SELECT id, phone, business_name, name, demo_slug, demo_url, metadata_json FROM clients WHERE phone IS NOT NULL AND phone != "" LIMIT 400').all().catch(() => null);
+            if (rows && Array.isArray(rows.results)) {
+              const hit = rows.results.find((r) => String(r.phone || '').replace(/\D/g, '').slice(-9) === incomingLast9);
+              if (hit && hit.id) {
+                let parsedMeta = {};
+                try { parsedMeta = hit.metadata_json ? JSON.parse(hit.metadata_json) : {}; } catch (_) {}
+                matchedClient = { ...parsedMeta, id: hit.id, phone: hit.phone, businessName: hit.business_name || parsedMeta.businessName || hit.name || '', name: hit.name || parsedMeta.name || '', demoSlug: hit.demo_slug || parsedMeta.demoSlug || '', demoUrl: hit.demo_url || parsedMeta.demoUrl || '' };
+              }
+            }
+          }
+
+          if (!matchedClient && effectiveCfg.stripeSecretKey && incomingLast9.length >= 8) {
+            const listR = await fetch('https://api.stripe.com/v1/customers?limit=100', {
+              headers: { 'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}` }
+            }).catch(() => null);
+            if (listR && listR.ok) {
+              const ld = await listR.json().catch(() => null);
+              const found = (ld && Array.isArray(ld.data))
+                ? ld.data.find((cu) => {
+                    const p1 = String(cu.phone || '').replace(/\D/g, '').slice(-9);
+                    const p2 = String((cu.metadata && (cu.metadata.customer_phone || cu.metadata.display_phone)) || '').replace(/\D/g, '').slice(-9);
+                    return (p1 && p1 === incomingLast9) || (p2 && p2 === incomingLast9);
+                  })
+                : null;
+              if (found) matchedClient = formatCustomerRecord(found);
+            }
+          }
+
+          const cleanLower = rawBody.toLowerCase().replace(/[!.,]+/g, ' ').trim();
+          const isOptOutIntent = /^(n|no|nah|nope|stop|unsubscribe|unsub|cancel|opt\s*out|remove|not interested|no thanks|no thx|pass|don'?t text|leave me alone|wrong number)\b/i.test(cleanLower) && cleanLower.length <= 60;
+          const isYesIntent = !isOptOutIntent
+            && !rawBody.includes('?')
+            && !/\b(how much|price|cost|who is|who are|call me|what is|which)\b/i.test(cleanLower)
+            && /^(y|yes|yep|yeah|yea|yup|ya|ok|okay|sure|keen|send|send it|link|please|pls|go ahead|sounds good|cheers|mate|yeah mate|yes please|sure thing|flick it|send through|👍|👌)\b/i.test(cleanLower)
+            && cleanLower.length <= 45;
+
+          const bizLabel = matchedClient ? (matchedClient.businessName || matchedClient.name || rawFrom) : rawFrom;
+          const demoUrl = matchedClient
+            ? (matchedClient.demoUrl || matchedClient.brandedDemoUrl || (matchedClient.demoSlug ? `https://${matchedClient.demoSlug}.wynnpages.com.au` : 'https://wynnpages.com.au'))
+            : '';
+
+          if (matchedClient && matchedClient.id && effectiveCfg.stripeSecretKey) {
+            const uP = new URLSearchParams();
+            uP.append('metadata[sms_last_reply]', rawBody.slice(0, 450));
+            uP.append('metadata[sms_last_reply_at]', nowIso);
+
+            if (isOptOutIntent) {
+              uP.append('metadata[sms_reply_status]', 'opt_out');
+              uP.append('metadata[sms_opt_out]', 'true');
+              uP.append('metadata[nurture_auto_enabled]', 'false');
+              uP.append('metadata[sms_unread]', 'false');
+            } else if (isYesIntent) {
+              uP.append('metadata[sms_reply_status]', 'yes');
+              uP.append('metadata[sms_demo_link_sent]', 'true');
+              uP.append('metadata[sms_unread]', 'false');
+            } else {
+              uP.append('metadata[sms_reply_status]', 'replied');
+              uP.append('metadata[sms_unread]', 'true');
+            }
+
+            const patchR = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(matchedClient.id)}`, {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}`,
+                'Content-Type': 'application/x-www-form-urlencoded'
+              },
+              body: uP.toString()
+            }).catch(() => null);
+            if (patchR && patchR.ok) {
+              const updated = formatCustomerRecord(await patchR.json());
+              if (updated) {
+                matchedClient = updated;
+                await upsertD1Client(env, updated);
+                runInBg(ctx, syncClientsKvSnapshot(env));
+              }
+            }
+
+            await recordSmsHistory({
+              customerId: matchedClient.id,
+              env,
+              stripeSecretKey: effectiveCfg.stripeSecretKey,
+              type: isOptOutIntent ? 'inbound_opt_out' : (isYesIntent ? 'inbound_yes' : 'inbound_question'),
+              to: rawFrom,
+              text: `[KHÁCH NHẮN]: ${rawBody}`,
+              status: true,
+              reason: `Inbound to ${rawTo || effectiveCfg.clicksendOutboundFrom || '2-way'}`
+            });
+          }
+
+          const handleFollowup = async () => {
+            if (isYesIntent && matchedClient && demoUrl) {
+              // Natural 8s human reading/typing pause before flicking the demo link
+              await new Promise((r) => setTimeout(r, 8000));
+              const demoReplySms = buildYesReplyDemoSms({ client: matchedClient, demoUrl });
+              const sendRes = await sendClickSendSms({
+                to: rawFrom,
+                message: demoReplySms,
+                cfg: effectiveCfg,
+                senderMode: 'outbound'
+              });
+              if (matchedClient.id) {
+                await recordSmsHistory({
+                  customerId: matchedClient.id,
+                  env,
+                  stripeSecretKey: effectiveCfg.stripeSecretKey,
+                  type: 'auto_demo_link',
+                  to: rawFrom,
+                  text: demoReplySms,
+                  status: Boolean(sendRes && sendRes.sent),
+                  reason: (sendRes && sendRes.reason) || 'Auto-sent on Y reply'
+                });
+              }
+              await notifyTelegramAutomatedComms({
+                env,
+                ctx: null,
+                client: matchedClient,
+                triggerType: 'inbound_sms_yes',
+                icon: '🔥',
+                title: `🔥 [Khách rep YES] ${bizLabel} vừa đồng ý xem Demo!`,
+                messageTypeLabel: `Khách nhắn: "${rawBody}" → Đã tự động gửi Link Demo sau 8 giây`,
+                views: Number(matchedClient.demoViewCount || 0),
+                smsSent: Boolean(sendRes && sendRes.sent),
+                smsSkippedReason: sendRes && sendRes.reason,
+                smsTo: rawFrom,
+                smsText: demoReplySms,
+                waitForTelegram: true
+              });
+            } else if (isOptOutIntent) {
+              await recordStudioActivity(env, {
+                type: 'sms_opt_out',
+                icon: '🛑',
+                title: `🛑 [Opt-Out] ${bizLabel} vừa nhắn "${rawBody}"`,
+                message: `Khách hàng (${rawFrom}) đã từ chối nhận tin. Hệ thống đã tự động khóa chuỗi Autopilot cho khách này.`,
+                clientName: bizLabel,
+                slug: (matchedClient && matchedClient.demoSlug) || '',
+                waitForTelegram: true
+              }, null);
+            } else {
+              await recordStudioActivity(env, {
+                type: 'sms_inbound_reply',
+                icon: '💬',
+                title: `💬 [TIN NHẮN MỚI TỪ KHÁCH] ${bizLabel} (${rawFrom})`,
+                message: `Khách vừa nhắn: "${rawBody}"\n👉 Vào Admin Tab 1 để nhắn trả lời trực tiếp bằng số 2 chiều hoặc gọi chốt nóng ngay!`,
+                clientName: bizLabel,
+                slug: (matchedClient && matchedClient.demoSlug) || '',
+                waitForTelegram: true
+              }, null);
+            }
+          };
+
+          if (ctx && typeof ctx.waitUntil === 'function') {
+            ctx.waitUntil(handleFollowup());
+          } else {
+            await handleFollowup();
+          }
+
+          return new Response(JSON.stringify({
+            ok: true,
+            matchedClientId: matchedClient ? matchedClient.id : null,
+            intent: isOptOutIntent ? 'opt_out' : (isYesIntent ? 'yes' : 'human_question')
+          }), { status: 200, headers: corsHeaders });
+        } catch (err) {
+          return new Response(JSON.stringify({ ok: false, error: err.message }), { status: 200, headers: corsHeaders });
+        }
+      }
     }
 
     // 5b-3. Stripe Webhook Receiver (POST /api/stripe-webhook or /api/webhook)
@@ -12478,8 +12788,8 @@ export default {
             const uP0 = new URLSearchParams();
             uP0.append('metadata[nurture_step]', 'day7_nudge_0views');
             if (body.notify && custToNotify && custToNotify.phone && effectiveCfg.clicksendApiKey) {
-              nudgeText = buildNurtureStepSms({ stepKey: 'day7_nudge_0views', biz, demoUrl: demoLink, views: 0 });
-              nudgeRes = await sendClickSendSms({ to: custToNotify.phone, message: nudgeText, cfg: effectiveCfg });
+              nudgeText = buildNurtureStepSms({ stepKey: 'day7_nudge_0views', biz, demoUrl: demoLink, views: 0, client: custToNotify, hasTwoWayNumber: Boolean(effectiveCfg.clicksendOutboundFrom) });
+              nudgeRes = await sendClickSendSms({ to: custToNotify.phone, message: nudgeText, cfg: effectiveCfg, senderMode: 'outbound' });
               if (nudgeRes) {
                 const nowIso0 = new Date().toISOString();
                 const logMsg0 = nudgeRes.sent
@@ -12552,8 +12862,8 @@ export default {
           const demoLink = (custToNotify && (custToNotify.demoUrl || custToNotify.brandedDemoUrl)) || ( custToNotify && custToNotify.demoSlug ? `https://${custToNotify.demoSlug}.wynnpages.com.au` : `https://${customerId}.wynnpages.com.au`);
 
           if (body.notify && custToNotify && custToNotify.phone && effectiveCfg.clicksendApiKey) {
-            dealSmsText = buildNurtureStepSms({ stepKey: 'step3', biz, demoUrl: demoLink, views: Number((custToNotify && custToNotify.views) || 0) });
-            notifyRes = await sendClickSendSms({ to: custToNotify.phone, message: dealSmsText, cfg: effectiveCfg });
+            dealSmsText = buildNurtureStepSms({ stepKey: 'step3', biz, demoUrl: demoLink, views: Number((custToNotify && custToNotify.views) || 0), client: custToNotify, hasTwoWayNumber: Boolean(effectiveCfg.clicksendOutboundFrom) });
+            notifyRes = await sendClickSendSms({ to: custToNotify.phone, message: dealSmsText, cfg: effectiveCfg, senderMode: 'outbound' });
             if (notifyRes) {
               const nowIso = new Date().toISOString();
               logMsg = notifyRes.sent
@@ -12768,16 +13078,17 @@ export default {
           }
 
           let smsText = '';
+          const has2Way = Boolean(effectiveCfg.clicksendOutboundFrom);
           if (body.customMessage && String(body.customMessage).trim()) {
             smsText = String(body.customMessage).trim();
           } else if (templateKey === 'day3_reminder') {
             if (realViews >= 2) templateKey = 'aussie_followup_views';
-            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews });
+            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews, client: formatted, hasTwoWayNumber: has2Way });
           } else if (templateKey === 'day7_deal') {
             if (realViews === 0 && body.onlyIfViewed === true) templateKey = 'day7_nudge_0views';
-            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews });
+            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews, client: formatted, hasTwoWayNumber: has2Way });
           } else {
-            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews }) || (body.customMessage || '').trim();
+            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews, client: formatted, hasTwoWayNumber: has2Way }) || (body.customMessage || '').trim();
           }
 
           if (!smsText) {
@@ -12787,7 +13098,7 @@ export default {
           const nowIso = new Date().toISOString();
           let smsRes = { sent: false, reason: 'No phone number' };
           if (formatted.phone) {
-            smsRes = await sendClickSendSms({ to: formatted.phone, message: smsText, cfg: effectiveCfg });
+            smsRes = await sendClickSendSms({ to: formatted.phone, message: smsText, cfg: effectiveCfg, senderMode: 'outbound' });
           }
           let emailRes = null;
           let sentMailSubject = '';
@@ -13105,10 +13416,10 @@ export default {
             uP.append('metadata[nurture_step]', 'aussie_pitch');
             const biz = c.businessName || c.name || 'Boutique';
             const demoUrl = c.demoUrl || c.brandedDemoUrl || `https://${c.demoSlug || c.id}.wynnpages.com.au`;
-            const pitchSms = buildNurtureStepSms({ stepKey: 'step1', biz, demoUrl });
+            const pitchSms = buildNurtureStepSms({ stepKey: 'step1', biz, demoUrl, client: c, hasTwoWayNumber: Boolean(effectiveCfg.clicksendOutboundFrom) });
             let ffSmsRes = { sent: false, reason: c.phone ? 'Chưa cấu hình ClickSend' : 'Chưa có SĐT' };
             if (!isFbMode && c.phone && effectiveCfg.clicksendApiKey) {
-              ffSmsRes = await sendClickSendSms(c.phone, pitchSms, effectiveCfg);
+              ffSmsRes = await sendClickSendSms(c.phone, pitchSms, effectiveCfg, { senderMode: 'outbound' });
               await recordSmsHistory({ customerId: c.id, env, stripeSecretKey: effectiveCfg.stripeSecretKey, type: 'aussie_pitch', to: c.phone, text: pitchSms, status: ffSmsRes.sent, reason: ffSmsRes.reason });
             }
             let ffEmailRes = { sent: false, reason: c.email ? 'Chưa cấu hình Resend' : 'Chưa có Email' };
@@ -13891,6 +14202,82 @@ export default {
               hydratedFields: hydrated.hydratedFields
             }
           }), { status: 200, headers: corsHeaders });
+        }
+
+        // Action: Direct 2-Way SMS Reply from Admin Tab 1 (uses Dedicated AU Mobile for outbound, Brand Name for paid)
+        if (action === 'send_direct_sms' && customerId) {
+          const msgText = String(body.message || '').trim();
+          if (!msgText) {
+            return new Response(JSON.stringify({ error: 'Vui lòng nhập nội dung tin nhắn!' }), { status: 400, headers: corsHeaders });
+          }
+          const getRes = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(customerId)}`, {
+            headers: { 'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}` }
+          });
+          if (!getRes.ok) {
+            return new Response(JSON.stringify({ error: 'Không tìm thấy khách hàng!' }), { status: 404, headers: corsHeaders });
+          }
+          let c = formatCustomerRecord(await getRes.json());
+          const targetPhone = c.phone || c.displayPhone || '';
+          if (!targetPhone) {
+            return new Response(JSON.stringify({ error: 'Khách hàng chưa có số điện thoại!' }), { status: 400, headers: corsHeaders });
+          }
+          const isPaid = c.paymentStatus === 'paid' || c.stage === 'launched' || c.stage === 'site_launched';
+          const resolvedMode = body.senderMode || (isPaid ? 'brand' : 'outbound');
+          const sendRes = await sendClickSendSms({
+            to: targetPhone,
+            message: msgText,
+            cfg: effectiveCfg,
+            senderMode: resolvedMode
+          });
+          const nowIso = new Date().toISOString();
+          await recordSmsHistory({
+            customerId,
+            env,
+            stripeSecretKey: effectiveCfg.stripeSecretKey,
+            type: 'direct_reply',
+            to: targetPhone,
+            text: msgText,
+            status: Boolean(sendRes && sendRes.sent),
+            reason: (sendRes && sendRes.reason) || (sendRes && sendRes.fromUsed ? `From ${sendRes.fromUsed}` : '')
+          });
+
+          const uP = new URLSearchParams();
+          uP.append('metadata[sms_unread]', 'false');
+          uP.append('metadata[last_sms_log]', `${sendRes && sendRes.sent ? 'OK' : 'ERR'} (${targetPhone}) [direct_reply:${sendRes?.fromUsed || resolvedMode}] @ ${nowIso}`.slice(0, 480));
+          const patchR = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(customerId)}`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}`,
+              'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: uP.toString()
+          });
+          if (patchR.ok) {
+            c = formatCustomerRecord(await patchR.json());
+            await upsertD1Client(env, c);
+            runInBg(ctx, syncClientsKvSnapshot(env));
+          }
+          return new Response(JSON.stringify({ ok: Boolean(sendRes && sendRes.sent), smsResult: sendRes, client: c, error: sendRes && !sendRes.sent ? sendRes.reason : undefined }), { status: 200, headers: corsHeaders });
+        }
+
+        if (action === 'mark_sms_read' && customerId) {
+          const uP = new URLSearchParams();
+          uP.append('metadata[sms_unread]', 'false');
+          const patchR = await fetch(`https://api.stripe.com/v1/customers/${encodeURIComponent(customerId)}`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${effectiveCfg.stripeSecretKey}`,
+              'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: uP.toString()
+          });
+          let c = null;
+          if (patchR.ok) {
+            c = formatCustomerRecord(await patchR.json());
+            await upsertD1Client(env, c);
+            runInBg(ctx, syncClientsKvSnapshot(env));
+          }
+          return new Response(JSON.stringify({ ok: true, client: c }), { status: 200, headers: corsHeaders });
         }
 
         return new Response(JSON.stringify({ error: `Unknown admin action: ${action}` }), { status: 400, headers: corsHeaders });
