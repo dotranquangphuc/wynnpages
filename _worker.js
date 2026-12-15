@@ -4531,104 +4531,90 @@ function buildClaimBarSnippet(client) {
     ? 'Setup Site'
     : (isFlashDeal ? 'Claim $299' : 'Claim $599');
   const priceTag = isFlashDeal ? '$299 AUD' : '$599 AUD';
-  // ALWAYS keep iOS Safari top status bar & bottom URL toolbar synced to Warm Sand/Cream (#F7F3EC)
-  // so Safari NEVER boxes the luxury cream website in heavy dark brown bars!
-  const openThemeColor = '#F7F3EC';
+  // Rich contrasting Deep Espresso / Emerald top canopy matching the fixed studio header
+  const openThemeColor = isPaid ? '#0D2018' : (isLast24h ? '#2D100C' : (isFlashDeal ? '#24120C' : '#1B120C'));
 
   return `
   <style id="wynn-claim-ribbon-styles">
     :root {
-      --wynn-bar-h: 42px;
+      --wynn-bar-h: calc(46px + env(safe-area-inset-top, 0px));
     }
     html {
-      scroll-padding-top: calc(var(--wynn-bar-h, 42px) + 88px);
+      scroll-padding-top: calc(var(--wynn-bar-h, 46px) + 88px);
     }
-    /* Coordinate client sticky headers & mobile sticky cards smoothly below the Top Studio Ribbon */
+    body.wynn-claim-expanded {
+      padding-top: var(--wynn-bar-h, 46px);
+    }
+    /* Coordinate client sticky headers & mobile sticky cards smoothly below the always-sticky Top Studio Canopy */
     body.wynn-claim-expanded header#atelier-header {
-      top: calc(var(--wynn-bar-h, 42px) + 6px) !important;
-      transition: top 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      top: calc(var(--wynn-bar-h, 46px) + 8px) !important;
     }
-    body.wynn-claim-collapsed header#atelier-header {
-      transition: top 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    /* Soft cream feather immediately beneath open Top Ribbon so scrolled photos dissolve gently into #F7F3EC */
+    /* Soft cream feather immediately beneath the dark Top Canopy so scrolled photos dissolve gently into #F7F3EC */
     .wynn-ribbon-bridge {
       position: fixed;
-      top: var(--wynn-bar-h, 42px);
+      top: var(--wynn-bar-h, 46px);
       left: 0;
       right: 0;
-      height: 22px;
-      z-index: 48;
+      height: 24px;
+      z-index: 54;
       pointer-events: none;
-      background: linear-gradient(180deg, #F7F3EC 0%, rgba(247, 243, 236, 0.90) 46%, rgba(247, 243, 236, 0) 100%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    body.wynn-claim-expanded .wynn-ribbon-bridge {
-      opacity: 1;
+      background: linear-gradient(180deg, #F7F3EC 0%, rgba(247, 243, 236, 0.92) 48%, rgba(247, 243, 236, 0) 100%);
     }
     @media (max-width: 980px) {
       body.wynn-claim-expanded .calc-summary-card {
-        top: calc(var(--wynn-bar-h, 38px) + 66px) !important;
+        top: calc(var(--wynn-bar-h, 44px) + 68px) !important;
       }
     }
 
     /* ========================================================================
-       WYNNPAGES QUIET-LUXURY CHAMPAGNE IVORY TOP RIBBON (ZERO DARK iOS BARS)
+       WYNNPAGES ALWAYS-STICKY TOP ESPRESSO CANOPY (SEAMLESS FULL iOS TOP COVER)
        ======================================================================== */
     .claim-bar {
-      position: sticky;
+      position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 999990;
       width: 100%;
       padding-top: env(safe-area-inset-top, 0px);
-      min-height: 42px;
-      background: linear-gradient(90deg, rgba(247, 243, 236, 0.97) 0%, rgba(252, 249, 244, 0.98) 50%, rgba(247, 243, 236, 0.97) 100%) !important;
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border-bottom: 1px solid rgba(197, 160, 89, 0.36) !important;
-      box-shadow: 0 6px 20px -14px rgba(44, 30, 22, 0.16) !important;
-      color: #2C1E16;
+      min-height: 46px;
+      background: linear-gradient(90deg, #1B120C 0%, #291911 50%, #1B120C 100%) !important;
+      border-bottom: 1px solid rgba(212, 175, 106, 0.45) !important;
+      box-shadow: 0 10px 28px -12px rgba(20, 12, 8, 0.48), inset 0 -1px 0 rgba(255, 244, 218, 0.08) !important;
+      color: #F7F2E8;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       box-sizing: border-box;
-      transform: translate3d(0, 0, 0);
-      opacity: 1;
-      transition:
-        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.24s ease,
-        margin-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
     }
-    .claim-bar[hidden] {
-      display: none !important;
+    /* Solid overscroll canopy extending 220px above y=0 so the entire top of iPhone (notch/Dynamic Island/bounce) is ONE seamless dark espresso block */
+    .claim-bar::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 220px;
+      background: inherit;
+      pointer-events: none;
     }
     .claim-bar.deal-active {
-      background: linear-gradient(90deg, rgba(251, 242, 226, 0.97) 0%, rgba(255, 249, 238, 0.98) 50%, rgba(251, 242, 226, 0.97) 100%) !important;
-      border-bottom: 1px solid rgba(197, 148, 62, 0.56) !important;
-      box-shadow: 0 6px 20px -12px rgba(154, 96, 36, 0.20) !important;
+      background: linear-gradient(90deg, #24120C 0%, #3C1A10 50%, #24120C 100%) !important;
+      border-bottom: 1px solid rgba(232, 185, 72, 0.72) !important;
+      box-shadow: 0 10px 28px -10px rgba(20, 12, 8, 0.56), 0 1px 16px rgba(232, 185, 72, 0.22) !important;
     }
     .claim-bar.last24-active {
-      background: linear-gradient(90deg, rgba(253, 241, 237, 0.97) 0%, rgba(255, 247, 244, 0.98) 50%, rgba(253, 241, 237, 0.97) 100%) !important;
-      border-bottom: 1px solid rgba(196, 72, 48, 0.48) !important;
+      background: linear-gradient(90deg, #2D100C 0%, #4E1810 50%, #2D100C 100%) !important;
+      border-bottom: 1px solid rgba(248, 196, 113, 0.85) !important;
     }
     .claim-bar.claimed-active {
-      background: linear-gradient(90deg, rgba(238, 248, 243, 0.97) 0%, rgba(246, 252, 249, 0.98) 50%, rgba(238, 248, 243, 0.97) 100%) !important;
-      border-bottom: 1px solid rgba(16, 185, 129, 0.38) !important;
-    }
-    .claim-bar.is-collapsed {
-      transform: translate3d(0, -108%, 0);
-      opacity: 0;
-      pointer-events: none;
-      margin-bottom: calc(-1 * var(--wynn-bar-raw-h, 42px));
+      background: linear-gradient(90deg, #0D2018 0%, #143024 50%, #0D2018 100%) !important;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.48) !important;
     }
 
     .claim-ribbon-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 5px 16px;
-      min-height: 42px;
+      padding: 6px 16px;
+      min-height: 46px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -4664,19 +4650,19 @@ function buildClaimBarSnippet(client) {
       text-transform: uppercase;
       white-space: nowrap;
       flex-shrink: 0;
-      background: rgba(197, 160, 89, 0.14);
-      border: 1px solid rgba(197, 160, 89, 0.44);
-      color: #7D5B26;
+      background: rgba(212, 175, 106, 0.16);
+      border: 1px solid rgba(212, 175, 106, 0.44);
+      color: #F3D99B;
     }
     .claim-pill-tag.is-deal {
-      background: linear-gradient(135deg, #D9A74A 0%, #B88329 100%);
-      border-color: rgba(184, 131, 41, 0.65);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #F4D27A 0%, #D49B28 100%);
+      border-color: rgba(255, 248, 228, 0.72);
+      color: #1D130A;
     }
     .claim-pill-tag.is-paid {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.42);
-      color: #065F46;
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(110, 231, 183, 0.48);
+      color: #A7F3D0;
     }
 
     .claim-copy-stack {
@@ -4687,9 +4673,9 @@ function buildClaimBarSnippet(client) {
       overflow: hidden;
     }
     .claim-biz-highlight {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
-      color: #2C1E16;
+      color: #FFFFFF;
       letter-spacing: -0.01em;
       white-space: nowrap;
       overflow: hidden;
@@ -4697,9 +4683,9 @@ function buildClaimBarSnippet(client) {
       min-width: 0;
     }
     .claim-sub-note {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 500;
-      color: #6B5B52;
+      color: rgba(246, 238, 224, 0.76);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -4709,7 +4695,7 @@ function buildClaimBarSnippet(client) {
       font-size: 9.5px;
       font-weight: 500;
       line-height: 1.15;
-      color: #7A6759;
+      color: rgba(235, 206, 148, 0.88);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -4721,12 +4707,12 @@ function buildClaimBarSnippet(client) {
       gap: 4px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(184, 131, 41, 0.12);
-      border: 1px solid rgba(184, 131, 41, 0.36);
+      background: rgba(232, 185, 72, 0.14);
+      border: 1px solid rgba(232, 185, 72, 0.40);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
       font-size: 10.5px;
       font-weight: 700;
-      color: #8A5A17;
+      color: #FCE2A6;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -4734,65 +4720,63 @@ function buildClaimBarSnippet(client) {
     .claim-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-shrink: 0;
     }
-    .claim-info-btn,
-    .claim-collapse-btn {
-      width: 26px;
-      height: 26px;
+    .claim-info-btn {
+      width: 28px;
+      height: 28px;
       padding: 0;
       border-radius: 999px;
-      border: 1px solid rgba(44, 30, 22, 0.14);
-      background: rgba(255, 253, 249, 0.72);
-      color: #6B5B52;
+      border: 1px solid rgba(235, 198, 120, 0.30);
+      background: rgba(255, 250, 240, 0.06);
+      color: rgba(247, 242, 232, 0.84);
       display: inline-grid;
       place-items: center;
       cursor: pointer;
       flex-shrink: 0;
       line-height: 0;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
     .claim-info-btn:hover,
-    .claim-collapse-btn:hover,
     .claim-info-btn[aria-expanded="true"] {
-      background: rgba(197, 160, 89, 0.18);
-      border-color: rgba(197, 160, 89, 0.56);
-      color: #2C1E16;
+      background: rgba(212, 175, 106, 0.22);
+      border-color: rgba(235, 198, 120, 0.65);
+      color: #FFFFFF;
     }
 
     .claim-btn {
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
-      background: linear-gradient(135deg, #D9B368 0%, #BD9142 62%, #A4782D 100%) !important;
-      color: #1F140D !important;
+      background: linear-gradient(135deg, #E4C076 0%, #C59A4B 60%, #A97D32 100%) !important;
+      color: #1B110B !important;
       text-decoration: none;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.01em;
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      border: 1px solid rgba(164, 120, 45, 0.42);
-      box-shadow: 0 5px 14px -6px rgba(164, 120, 45, 0.48), inset 0 1px 0 rgba(255, 250, 236, 0.52);
+      gap: 6px;
+      border: 1px solid rgba(255, 249, 232, 0.56);
+      box-shadow: 0 6px 18px -6px rgba(212, 175, 106, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.48);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
       white-space: nowrap;
       box-sizing: border-box;
     }
     .claim-btn.claim-deal-btn {
-      background: linear-gradient(135deg, #B53B20 0%, #8A2611 100%) !important;
+      background: linear-gradient(135deg, #D24A2C 0%, #9E2F18 100%) !important;
       color: #FFFFFF !important;
-      border-color: rgba(138, 38, 17, 0.48);
-      box-shadow: 0 6px 16px -6px rgba(154, 42, 18, 0.45);
+      border-color: rgba(244, 210, 122, 0.72);
+      box-shadow: 0 8px 20px -6px rgba(210, 74, 44, 0.62);
     }
     .claim-btn.claim-claimed-btn {
       background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
       color: #FFFFFF !important;
-      border-color: rgba(5, 150, 105, 0.45);
-      box-shadow: 0 6px 16px -6px rgba(5, 150, 105, 0.38);
+      border-color: rgba(167, 243, 208, 0.58);
+      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.48);
     }
     .claim-btn::after {
       content: '';
@@ -4801,14 +4785,14 @@ function buildClaimBarSnippet(client) {
       left: -130%;
       width: 65%;
       height: 160%;
-      background: linear-gradient(108deg, transparent 20%, rgba(255, 255, 255, 0.40) 50%, transparent 80%);
+      background: linear-gradient(108deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
       transform: skewX(-20deg);
       pointer-events: none;
       animation: claim-sheen 5.2s ease-in-out infinite;
     }
     .claim-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 20px -6px rgba(164, 120, 45, 0.56);
+      box-shadow: 0 10px 24px -6px rgba(212, 175, 106, 0.68);
     }
     .claim-btn-mobile-text {
       display: none;
@@ -4827,21 +4811,21 @@ function buildClaimBarSnippet(client) {
       92%, 100% { left: 160%; opacity: 0; }
     }
 
-    /* Warm Alabaster Editorial Details Popover directly beneath the Top Ribbon */
+    /* Matching Deep Espresso Details Popover directly beneath the Top Canopy */
     .claim-popover {
       position: fixed;
-      top: calc(var(--wynn-bar-h, 42px) + 8px);
+      top: calc(var(--wynn-bar-h, 46px) + 8px);
       right: 16px;
       z-index: 999992;
       width: min(370px, calc(100vw - 24px));
       padding: 18px 18px 16px;
       border-radius: 20px;
-      background: rgba(252, 249, 244, 0.98);
+      background: linear-gradient(155deg, rgba(35, 23, 16, 0.98) 0%, rgba(22, 14, 10, 0.99) 100%);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(197, 160, 89, 0.48);
-      box-shadow: 0 24px 54px -16px rgba(44, 30, 22, 0.22);
-      color: #2C1E16;
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      box-shadow: 0 24px 54px -14px rgba(15, 9, 6, 0.62);
+      color: #F7F2E8;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       opacity: 0;
       transform: translate3d(0, -8px, 0) scale(0.98);
@@ -4859,12 +4843,12 @@ function buildClaimBarSnippet(client) {
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #9A7332;
+      color: #E6C67E;
     }
     .claim-popover-title {
       font-size: 16px;
       font-weight: 700;
-      color: #2C1E16;
+      color: #FFFFFF;
       margin: 5px 0 10px;
       line-height: 1.3;
     }
@@ -4876,7 +4860,7 @@ function buildClaimBarSnippet(client) {
       flex-direction: column;
       gap: 7px;
       font-size: 12px;
-      color: #5C4B41;
+      color: rgba(247, 242, 232, 0.86);
       line-height: 1.45;
     }
     .claim-popover-list li {
@@ -4885,7 +4869,7 @@ function buildClaimBarSnippet(client) {
       gap: 8px;
     }
     .claim-popover-check {
-      color: #B38637;
+      color: #E6C67E;
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -4895,68 +4879,16 @@ function buildClaimBarSnippet(client) {
       justify-content: space-between;
       gap: 10px;
       padding-top: 11px;
-      border-top: 1px solid rgba(44, 30, 22, 0.08);
+      border-top: 1px solid rgba(212, 175, 106, 0.22);
     }
     .claim-popover-studio {
       font-size: 11.5px;
       font-weight: 600;
-      color: #6E2C1A;
+      color: #E6C67E;
       text-decoration: none;
     }
     .claim-popover-studio:hover {
       text-decoration: underline;
-    }
-
-    /* Warm Champagne Glass Restore Pill — ONLY appears when Top Ribbon is dismissed
-       (and on mobile, stays hidden at the Hero top so Estimate Scope is 100% unobstructed!) */
-    .claim-restore-tab {
-      position: fixed;
-      right: 16px;
-      bottom: 20px;
-      z-index: 999988;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      background: rgba(252, 249, 244, 0.96) !important;
-      backdrop-filter: blur(18px) saturate(160%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-      color: #2C1E16;
-      border: 1px solid rgba(197, 160, 89, 0.56) !important;
-      border-radius: 9999px;
-      padding: 7.5px 13px;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-      box-shadow: 0 12px 28px -10px rgba(44, 30, 22, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
-      cursor: pointer;
-      opacity: 0;
-      transform: translate3d(0, 14px, 0) scale(0.92);
-      pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
-    }
-    .claim-restore-tab:hover {
-      border-color: rgba(197, 160, 89, 0.92) !important;
-      transform: translate3d(0, -1px, 0) scale(1.02);
-    }
-    .claim-restore-tab.visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      pointer-events: auto;
-    }
-    .claim-restore-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: #C59A4B;
-      box-shadow: 0 0 8px rgba(197, 154, 75, 0.65);
-      flex-shrink: 0;
-    }
-    .claim-restore-price {
-      color: #6E2C1A;
-      font-weight: 800;
     }
 
     /* Preserved Header Brand Identity & Book Visit CTA Mobile Responsiveness (for Nail Salon demos) */
@@ -5117,20 +5049,20 @@ function buildClaimBarSnippet(client) {
       gap: 8px;
       padding: 8px 12px;
       border-radius: 12px;
-      background: rgba(197, 160, 89, 0.14);
-      border: 1px solid rgba(197, 160, 89, 0.42);
+      background: rgba(232, 185, 72, 0.14);
+      border: 1px solid rgba(232, 185, 72, 0.40);
       margin-bottom: 12px;
       font-size: 11px;
-      color: #7D5B26;
+      color: #FCE2A6;
     }
     .claim-popover-cd strong {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
       font-size: 12px;
-      color: #2C1E16;
+      color: #FFFFFF;
     }
     .claim-mobile-cd {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      color: #8A5A17;
+      color: #FCE2A6;
       font-weight: 700;
     }
   </style>
@@ -5180,9 +5112,6 @@ function buildClaimBarSnippet(client) {
             <span class="claim-arrow">&rarr;</span>
           </a>
         `}
-        <button type="button" id="wynn-claim-collapse" class="claim-collapse-btn" title="Hide preview bar" aria-label="Hide preview bar">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
       </div>
     </div>
   </aside>
@@ -5210,39 +5139,19 @@ function buildClaimBarSnippet(client) {
     </div>
   </div>
 
-  <button type="button" id="wynn-claim-restore" class="claim-restore-tab" aria-label="Show website preview bar">
-    <span class="claim-restore-dot" style="${isPaid ? 'background:#34D399;box-shadow:0 0 8px rgba(52,211,153,0.9);' : (isFlashDeal ? 'background:#F87171;box-shadow:0 0 8px rgba(248,113,113,0.9);' : '')}"></span>
-    <span>${isPaid ? 'Setup Site' : (isLast24h ? 'Final 24h <span class="claim-restore-price">$299</span>' : (isFlashDeal ? '50% Off <span class="claim-restore-price">$299</span>' : 'Claim <span class="claim-restore-price">$599</span>'))}</span>
-  </button>
-
   <script>
     (function(){
       var bar = document.getElementById('wynn-claim-bar');
-      var collapseBtn = document.getElementById('wynn-claim-collapse');
-      var restoreBtn = document.getElementById('wynn-claim-restore');
       var infoBtn = document.getElementById('wynn-claim-info-btn');
       var popover = document.getElementById('wynn-claim-popover');
-      if (!bar || !collapseBtn || !restoreBtn) return;
+      if (!bar) return;
 
-      // Keep iOS Safari Dynamic Island / Status Bar color 100% synchronized with Ribbon open/closed state
-      var themeMeta = document.querySelector('meta[name="theme-color"]');
-      var origThemeColor = (themeMeta && themeMeta.getAttribute('content')) || '#F7F3EC';
-      var openThemeColor = bar.getAttribute('data-open-theme') || '#1A110C';
-      var hideTimer = null;
-
-      function setThemeColor(hex) {
-        if (!themeMeta) {
-          themeMeta = document.createElement('meta');
-          themeMeta.setAttribute('name', 'theme-color');
-          document.head.appendChild(themeMeta);
-        }
-        themeMeta.setAttribute('content', hex);
-      }
+      document.body.classList.add('wynn-claim-expanded');
+      document.body.classList.remove('wynn-claim-collapsed');
 
       function syncBarHeight() {
-        var h = (bar.hidden || bar.classList.contains('is-collapsed')) ? 0 : Math.round(bar.getBoundingClientRect().height || 46);
+        var h = Math.round(bar.getBoundingClientRect().height || 46);
         document.documentElement.style.setProperty('--wynn-bar-h', h + 'px');
-        if (h > 0) document.documentElement.style.setProperty('--wynn-bar-raw-h', h + 'px');
       }
 
       function setPopoverOpen(open) {
@@ -5251,67 +5160,11 @@ function buildClaimBarSnippet(client) {
         infoBtn.setAttribute('aria-expanded', String(Boolean(open)));
       }
 
-      function syncRestoreVisibility() {
-        var isColl = bar.classList.contains('is-collapsed');
-        if (!isColl) {
-          restoreBtn.classList.remove('visible');
-          return;
-        }
-        // On mobile, stay cleanly hidden while over the Hero CTA buttons so "Estimate Scope" is 100% unobstructed
-        var isMobileView = window.innerWidth <= 760;
-        var shouldShow = !isMobileView || (window.scrollY || 0) > 220;
-        restoreBtn.classList.toggle('visible', shouldShow);
-      }
-
-      function setCollapsed(collapsed, immediate) {
-        var isColl = Boolean(collapsed);
-        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
-        setThemeColor('#F7F3EC');
-        if (isColl) {
-          setPopoverOpen(false);
-          bar.classList.add('is-collapsed');
-          document.body.classList.remove('wynn-claim-expanded');
-          document.body.classList.add('wynn-claim-collapsed');
-          syncRestoreVisibility();
-          syncBarHeight();
-          if (immediate) {
-            bar.hidden = true;
-          } else {
-            hideTimer = setTimeout(function() {
-              if (bar.classList.contains('is-collapsed')) {
-                bar.hidden = true;
-                syncBarHeight();
-              }
-            }, 350);
-          }
-        } else {
-          bar.hidden = false;
-          void bar.offsetHeight;
-          bar.classList.remove('is-collapsed');
-          restoreBtn.classList.remove('visible');
-          document.body.classList.add('wynn-claim-expanded');
-          document.body.classList.remove('wynn-claim-collapsed');
-          syncBarHeight();
-        }
-      }
-
-      // Start open at the top — airy champagne ivory so iOS Safari top & bottom bars stay sunlit cream
-      setCollapsed(false, true);
-      window.addEventListener('resize', function() { syncBarHeight(); syncRestoreVisibility(); }, { passive: true });
-      window.addEventListener('scroll', syncRestoreVisibility, { passive: true });
+      syncBarHeight();
+      window.addEventListener('resize', syncBarHeight, { passive: true });
       if (typeof ResizeObserver !== 'undefined') {
         try { new ResizeObserver(syncBarHeight).observe(bar); } catch (_) {}
       }
-
-      collapseBtn.addEventListener('click', function(ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        setCollapsed(true, false);
-      });
-
-      restoreBtn.addEventListener('click', function() {
-        setCollapsed(false, false);
-      });
 
       if (infoBtn && popover) {
         infoBtn.addEventListener('click', function(ev) {
@@ -5477,8 +5330,17 @@ function injectClaimBarIntoHtml(rawHtml, client) {
   const topRibbonSnippet = buildClaimBarSnippet(client);
   let html = rawHtml;
 
-  // Inject the sleek Atelier Top Claim Ribbon directly at the top of <body> so it sits cleanly above the site nav
-  // and NEVER obstructs mobile bottom Call / SMS / Book action docks.
+  // Set <meta name="theme-color"> SERVER-SIDE before initial paint so iOS Safari paints the ENTIRE
+  // top status bar / Dynamic Island seamlessly matching the always-sticky Espresso / Emerald Claim Canopy!
+  const themeMatch = topRibbonSnippet.match(/data-open-theme="(#[0-9A-Fa-f]{6})"/);
+  const canopyHex = (themeMatch && themeMatch[1]) || '#1B120C';
+  if (/<meta\s+name=["']theme-color["'][^>]*>/i.test(html)) {
+    html = html.replace(/<meta\s+name=["']theme-color["'][^>]*>/i, `<meta name="theme-color" content="${canopyHex}">`);
+  } else if (/<\/head>/i.test(html)) {
+    html = html.replace(/<\/head>/i, `  <meta name="theme-color" content="${canopyHex}">\n</head>`);
+  }
+
+  // Inject the always-sticky Top Claim Canopy directly at the top of <body>
   if (/<body[^>]*>/i.test(html)) {
     html = html.replace(/(<body[^>]*>)/i, `$1${topRibbonSnippet}`);
   } else {
