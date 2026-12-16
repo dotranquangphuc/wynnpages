@@ -3728,6 +3728,12 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                          </span>`
               : ''
             }
+                    ${c.scheduledPitchAfter && !isPitched
+              ? `<span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-black bg-amber-100 text-amber-950 border border-amber-300 inline-flex items-center gap-1 leading-snug" title="Cloudflare Cron tự động gửi trong khung 17:30–19:30 giờ địa phương của khách sau ${new Date(c.scheduledPitchAfter).toLocaleString('vi-VN')}">
+                           <span>⏰ Hẹn tự gửi 17:30–19:30 địa phương</span>
+                         </span>`
+              : ''
+            }
                     ${c.smsAbVariant
               ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-50 text-indigo-800 border border-indigo-200 inline-flex items-center gap-1 leading-snug" title="Đã gửi theo kịch bản A/B Testing Mẫu ${escapeHtml(c.smsAbVariant)}">
                            <span>🧪 Mẫu ${escapeHtml(c.smsAbVariant)}</span>

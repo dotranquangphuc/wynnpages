@@ -3779,6 +3779,7 @@ function formatCustomerRecord(cust) {
     smsUnread: m.sms_unread === 'true',
     smsDemoLinkSent: m.sms_demo_link_sent === 'true',
     smsAbVariant: m.sms_ab_variant || '',
+    scheduledPitchAfter: m.scheduled_pitch_after || '',
     demoSentAt: m.demo_sent_at || '',
     reminderCount: Number(m.reminder_count || 0),
     dealStatus: m.deal_status || 'standard',
@@ -7093,6 +7094,50 @@ async function runScheduledAutopilot(env, options = {}) {
     return null;
   }
 
+  const getClientLocalAuTime = (client, nowMs) => {
+    const loc = parseAustralianLocationContext(client.businessAddress || '', client.suburb || '', '');
+    const tzMap = {
+      QLD: 'Australia/Brisbane',
+      NSW: 'Australia/Sydney',
+      ACT: 'Australia/Sydney',
+      VIC: 'Australia/Melbourne',
+      TAS: 'Australia/Hobart',
+      SA: 'Australia/Adelaide',
+      WA: 'Australia/Perth',
+      NT: 'Australia/Darwin'
+    };
+    const tz = tzMap[loc.state] || 'Australia/Brisbane';
+    try {
+      const parts = new Intl.DateTimeFormat('en-AU', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        weekday: 'short',
+        hour12: false
+      }).formatToParts(new Date(nowMs));
+      const hour = Number(parts.find((p) => p.type === 'hour')?.value || 0) % 24;
+      const minute = Number(parts.find((p) => p.type === 'minute')?.value || 0);
+      const weekday = String(parts.find((p) => p.type === 'weekday')?.value || '');
+      const minutesOfDay = hour * 60 + minute;
+      return {
+        state: loc.state,
+        tz,
+        hour,
+        minute,
+        weekday,
+        minutesOfDay,
+        // Tradie Golden Window: 5:30 PM – 7:30 PM local time (off the tools, relaxing on the couch!)
+        isPitchGoldenHour: minutesOfDay >= (17 * 60 + 30) && minutesOfDay <= (19 * 60 + 30),
+        // Follow-up Golden Window: 5:00 PM – 7:45 PM local time
+        isFollowupGoldenHour: minutesOfDay >= (17 * 60) && minutesOfDay <= (19 * 60 + 45)
+      };
+    } catch (_) {
+      return { state: 'QLD', tz: 'Australia/Brisbane', hour: 18, minute: 0, weekday: 'Thu', minutesOfDay: 1080, isPitchGoldenHour: true, isFollowupGoldenHour: true };
+    }
+  };
+
+  let scheduledPitchDispatched = 0;
+
   for (const rawCust of allCustomers) {
     const c = formatCustomerRecord(rawCust);
     if (!c) continue;
@@ -7104,11 +7149,76 @@ async function runScheduledAutopilot(env, options = {}) {
     if (c.nurtureAutoEnabled === false && !isTurbo) continue;
 
     const sentTime = c.sequenceStartedAt || c.demoSentAt || c.fbPitchedAt;
-    if (!sentTime) continue;
-
-    scannedCount++;
     const now = Date.now();
     const nowIso = new Date(now).toISOString();
+    const localAu = getClientLocalAuTime(c, now);
+
+    // Phase 0: Scheduled Local-Timezone Golden-Hour Auto-Pitch (Step 1)
+    // Fires automatically between 17:30 and 19:30 in THAT tradie's own AU state timezone (max 2/tick for natural pacing!)
+    if (!sentTime) {
+      if (c.scheduledPitchAfter && c.phone && settings.autoSms && cfg.clicksendApiKey && scheduledPitchDispatched < 2) {
+        const afterMs = new Date(c.scheduledPitchAfter).getTime();
+        if (Number.isFinite(afterMs) && now >= afterMs && localAu.isPitchGoldenHour) {
+          const biz0 = c.businessName || c.name || 'your business';
+          const demoUrl0 = c.demoUrl || c.brandedDemoUrl || (c.demoSlug ? `https://${c.demoSlug}.wynnpages.com.au` : `https://${c.id}.wynnpages.com.au`);
+          const abVar0 = ['A', 'B', 'C'].includes(String(c.smsAbVariant || '').toUpperCase()) ? String(c.smsAbVariant).toUpperCase() : 'A';
+          const pitchSms0 = buildNurtureStepSms({
+            stepKey: 'step1',
+            biz: biz0,
+            demoUrl: demoUrl0,
+            views: 0,
+            client: c,
+            hasTwoWayNumber: Boolean(cfg.clicksendOutboundFrom),
+            abVariant: abVar0
+          });
+          const smsRes0 = await sendClickSendSms({ to: c.phone, message: pitchSms0, cfg, senderMode: 'outbound' });
+          if (smsRes0 && smsRes0.sent) {
+            scheduledPitchDispatched++;
+            smsSentCount++;
+            const uP0 = new URLSearchParams();
+            uP0.append('metadata[demo_sent_at]', nowIso);
+            uP0.append('metadata[sequence_started_at]', nowIso);
+            uP0.append('metadata[step1_sent_at]', nowIso);
+            uP0.append('metadata[stage]', 'outbound_pitched');
+            uP0.append('metadata[nurture_step]', 'aussie_pitch');
+            uP0.append('metadata[sms_ab_variant]', abVar0);
+            uP0.append('metadata[scheduled_pitch_after]', '');
+            uP0.append('metadata[channel_mode]', 'sms');
+            uP0.append('metadata[deal_status]', 'standard');
+            uP0.append('metadata[last_sms_log]', `OK (${smsRes0.to || c.phone}) [aussie_pitch:${abVar0}:auto_${localAu.state}] @ ${nowIso}`.slice(0, 480));
+            await patchCustAndSync(c.id, uP0);
+            await recordSmsHistory({
+              customerId: c.id,
+              env,
+              stripeSecretKey: cfg.stripeSecretKey,
+              type: 'aussie_pitch',
+              to: c.phone,
+              text: pitchSms0,
+              status: true,
+              reason: `Auto Golden Hour ${localAu.hour}:${String(localAu.minute).padStart(2, '0')} ${localAu.state} [Mẫu ${abVar0}]`
+            });
+            await notifyTelegramAutomatedComms({
+              env,
+              ctx: options.ctx || null,
+              client: c,
+              triggerType: 'autopilot_scheduled_step1',
+              icon: '⏰',
+              title: `⏰ [Auto Giờ Vàng ${localAu.hour}:${String(localAu.minute).padStart(2, '0')} ${localAu.state} • Mẫu ${abVar0}] Đã gửi Bước 1 tới ${biz0}`,
+              messageTypeLabel: `Tự động gửi trong khung giờ vàng 17:30–19:30 địa phương (A/B Mẫu ${abVar0})`,
+              views: 0,
+              smsSent: true,
+              smsTo: smsRes0.to || c.phone,
+              smsText: pitchSms0,
+              waitForTelegram: true
+            });
+            reports.push(`[Auto Giờ Vàng ${localAu.state} • Mẫu ${abVar0}] Đã gửi Bước 1 tới ${biz0}`);
+          }
+        }
+      }
+      continue;
+    }
+
+    scannedCount++;
     const sentTimeMs = typeof sentTime === 'number' ? (sentTime < 1e11 ? sentTime * 1000 : sentTime) : new Date(sentTime).getTime();
     if (!sentTimeMs || isNaN(sentTimeMs)) continue;
     const elapsedMs = Math.max(0, now - sentTimeMs);
@@ -7118,6 +7228,8 @@ async function runScheduledAutopilot(env, options = {}) {
     const demoUrl = c.demoUrl || c.brandedDemoUrl || (c.demoSlug ? `https://${c.demoSlug}.wynnpages.com.au` : `https://${c.id}.wynnpages.com.au`);
     const isFbMode = c.channelMode === 'facebook' || !c.phone;
     const alertedList = String(c.fbAlertedSteps || '').split(',').map(s => s.trim()).filter(Boolean);
+    // For real SMS clients (non-turbo, non-manual-force), hold automated Steps 2/3/4 until the tradie's local 17:00–19:45 window!
+    if (!isTurbo && !force && !isFbMode && !localAu.isFollowupGoldenHour) continue;
 
     const parseMs = (val) => {
       if (!val) return 0;
@@ -13799,6 +13911,9 @@ export default {
           if (body.dealActivatedAt !== undefined) uParams.append('metadata[deal_activated_at]', String(body.dealActivatedAt).slice(0, 50));
           if (body.dealExpiresAt !== undefined) uParams.append('metadata[deal_expires_at]', String(body.dealExpiresAt).slice(0, 50));
           if (body.nurtureStep !== undefined) uParams.append('metadata[nurture_step]', String(body.nurtureStep).slice(0, 50));
+          if (body.smsAbVariant !== undefined) uParams.append('metadata[sms_ab_variant]', String(body.smsAbVariant).trim().toUpperCase().slice(0, 4));
+          if (body.scheduledPitchAfter !== undefined) uParams.append('metadata[scheduled_pitch_after]', String(body.scheduledPitchAfter).trim().slice(0, 50));
+          if (body.nurtureAutoEnabled !== undefined) uParams.append('metadata[nurture_auto_enabled]', body.nurtureAutoEnabled === false ? 'false' : 'true');
           let resolvedIgUrl = body.instagramUrl !== undefined ? String(body.instagramUrl).trim() : ((cust && cust.metadata && cust.metadata.instagram_url) || '');
           let resolvedFbUrl = body.facebookUrl !== undefined ? String(body.facebookUrl).trim() : ((cust && cust.metadata && cust.metadata.facebook_url) || '');
           if (!resolvedFbUrl && action === 'save_client' && candidateBizName && candidateBizName !== 'demo') {
