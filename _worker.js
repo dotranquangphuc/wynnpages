@@ -2869,56 +2869,65 @@ function buildYesReplyDemoSms({ client, demoUrl }) {
   return `Legend, here's the link: ${url} - already set up with ${areaPart}${phonePart}Google reviews & a quick quote calculator. Have a scroll when you're off the tools and let me know what you reckon. No pressure at all.`;
 }
 
-function buildNurtureStepSms({ stepKey, biz, demoUrl, views = 0, client = null, hasTwoWayNumber = false }) {
+function buildNurtureStepSms({ stepKey, biz, demoUrl, views = 0, client = null, hasTwoWayNumber = false, abVariant = '' }) {
   const b = formatCleanBusinessDisplayName(biz || (client && (client.businessName || client.name)) || 'your business')
-    .replace(/\s*\b(?:Pty\.?\s*Ltd\.?|Ltd\.?|Limited)\b\.?/gi, '')
+    .replace(/\s*\b(?:Pty\.?\s*Ltd\.?|Ltd\.?|Limited|Australia|Aust\.?)\b\.?/gi, '')
     .replace(/\s{2,}/g, ' ')
     .trim() || 'your business';
   const url = (demoUrl || (client && (client.demoUrl || client.brandedDemoUrl)) || 'https://wynnpages.com.au').trim();
+  const cleanHost = url.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
   const suburb = extractFriendlySuburbForSms(client);
-  const ratingNum = Number((client && client.googleRating) || 0);
-  const suburbClause = suburb ? ` in ${suburb}` : '';
   const alreadyGotLink = Boolean((client && (client.smsReplyStatus === 'yes' || client.smsDemoLinkSent)) || Number(views || 0) >= 1);
+  const variant = String(abVariant || (client && client.smsAbVariant) || 'A').toUpperCase();
 
   if (stepKey === 'step1' || stepKey === 'aussie_pitch' || stepKey === 'pitch') {
     if (hasTwoWayNumber) {
-      // Permission-First 2-Way SMS (NO LINK — bypasses AU anti-smishing filters & feels 100% human!)
-      if (ratingNum >= 4.0) {
-        return `Hey mate, Wynn here from Brisbane. Spotted ${b} has ${ratingNum.toFixed(1)} stars on Google${suburbClause} but no website linked yet. I mocked up a quick demo site with your reviews & number already on it - mind if I flick the link over? Just reply Y to have a look, or N and I won't bug you again.`;
+      // A/B/C Human-to-Human Anti-Scam Variants (ZERO "Reply Y/N" bot smell, ZERO clickable spam links!)
+      if (variant === 'B') {
+        // Variant B: Ultra-Short Curiosity (1 single SMS segment — reads in 2 seconds like a local mate)
+        return `Hey mate, Wynn here. Put together a rough website draft for ${b}${suburb ? ` with your ${suburb} reviews on it` : ''} - want me to send it through to have a look?`;
       }
-      return `Hey mate, Wynn here from Brisbane. Spotted ${b} on Google${suburbClause} with no website linked yet. I mocked up a quick demo site with your details & number already on it - mind if I flick the link over? Just reply Y to have a look, or N and I won't bug you again.`;
+      if (variant === 'C') {
+        // Variant C: Zero-Link Safe Safari Domain (No https:// clickable link, lets cautious tradies inspect safely on their own!)
+        return `Hey mate, Wynn here from WynnPages (Aus). Built a sample website for ${b} - didn't put a clickable link so it doesn't look dodgy, you can type ${cleanHost} into Safari when you're off the tools. No pressure at all.`;
+      }
+      // Variant A (Default): Anti-Scam Transparent (Directly disarms Australian smishing reflex)
+      return `Hey mate, Wynn here (web designer in Aus). Put together a quick sample site for ${b} - no link in this text so you know it's not spam. Happy to flick it over if you want a look, just let me know. Cheers`;
     }
-    // 1-way fallback when Dedicated AU Mobile Number is not configured yet
-    return `Hey mate, Wynn here from Brisbane. Spotted ${b} on Google${suburbClause} with no website linked yet, so I mocked up a quick sample site with your reviews, quote estimator & direct call button: ${url} - Sample photos are placeholders; we swap in your real jobs & domain ($599 flat, $0/mth forever). Have a look when you're off the tools!`;
+    // 1-way fallback when Dedicated AU Mobile Number is not configured
+    return `Hey mate, Wynn here from WynnPages (Aus). Built a sample website for ${b} - you can type ${cleanHost} into Safari when you're off the tools ($599 flat, $0/mth forever, tailored with your real jobs & domain). No pressure at all.`;
   }
 
   if (stepKey === 'aussie_followup_views' || stepKey === 'followup_views') {
-    return `Hey mate, Wynn again - saw you had a quick scroll through the ${b} sample site (${url}), hope it looked sharp on your phone. Happy to swap in your real project photos, logo & domain ($599 flat, $0/mth forever) whenever you're ready. Just reply here if you want any tweaks or have a quick question.`;
+    return `Hey mate, Wynn again - saw you had a quick look at the ${b} sample site (${url}), hope it looked sharp on your phone. Happy to swap in your real project photos, logo & domain ($599 flat, $0/mth forever) whenever you're ready. Just reply here if you want any tweaks.`;
   }
 
   if (stepKey === 'step2' || stepKey === 'day3_reminder') {
     if (alreadyGotLink) {
-      return `Hey mate, Wynn again - did you get a chance to look over the ${b} sample site? ${url} Happy to swap in your real project photos, logo or tweak anything if you're keen ($599 flat, $0/mth forever). Just reply here anytime, no pressure.`;
+      return `Hey mate, Wynn again - did you get a chance to check out the ${b} sample site? ${url} Happy to swap in your real project photos, logo or tweak anything if you're keen ($599 flat, $0/mth forever). Just reply here anytime, no pressure.`;
     }
     if (hasTwoWayNumber) {
-      return `Hey mate, Wynn here - just bumping my note from the other day. Still got that sample site for ${b} sitting ready if you want a quick squiz. Reply Y and I'll flick the link over, or N to leave it.`;
+      if (variant === 'C') {
+        return `Hey mate, Wynn here - just bumping my note from the other day. That sample website for ${b} is still sitting live at ${cleanHost} whenever you get a spare minute off the tools. Let me know what you reckon, cheers.`;
+      }
+      return `Hey mate, Wynn here - just bumping my note from the other day. Still got that sample website draft for ${b} sitting ready if you want a quick squiz - just let me know and I'll send it over, or tell me to leave it.`;
     }
-    return `Hey mate, hope you've had a solid week on the tools. Wynn here - bumping that sample website for ${b} back up in case my first text got buried: ${url} ($599 flat, $0/mth forever, customised with your real photos & domain). Have a look over a cuppa!`;
+    return `Hey mate, hope you've had a solid week on the tools. Wynn here - that sample website for ${b} is still up at ${cleanHost} ($599 flat, $0/mth forever). Have a quick squiz over a cuppa!`;
   }
 
   if (stepKey === 'day7_nudge_0views') {
     if (hasTwoWayNumber && !alreadyGotLink) {
-      return `Hey mate, Wynn here - still holding that sample site for ${b} before I clear out old previews. Want me to flick the link over? Reply Y for a look, or N and I'll leave you in peace.`;
+      return `Hey mate, Wynn here - still holding that sample site for ${b} before I clear out old previews. Want me to flick it over for a look, or happy for me to leave it?`;
     }
-    return `Hey mate, hope you've had a solid week on the tools. Wynn here - bumping that sample website for ${b} back up in case my first text got buried: ${url} ($599 flat, $0/mth forever). Have a look over a cuppa!`;
+    return `Hey mate, hope you've had a solid week on the tools. Wynn here - that sample website for ${b} is still up at ${cleanHost} ($599 flat, $0/mth forever). Have a quick squiz over a cuppa!`;
   }
 
   if (stepKey === 'step3' || stepKey === 'day7_deal' || stepKey === 'aussie_flash_deal_299' || stepKey === 'flash_deal_299') {
-    return `Hey mate, Wynn here. Since I already built the ${b} site (${url}) and it's just sitting there, happy to hand it over for half price - $299 one-off, $0/mth forever, all yours with your real photos & domain - if you want it before I clear the preview in a few days. Reply here or claim on the site, or reply N to opt out.`;
+    return `Hey mate, Wynn here. Since I already built the ${b} site (${cleanHost}) and it's just sitting there, happy to hand it over for half price - $299 one-off, $0/mth forever, all yours with your real photos & domain - if you want it before I clear the preview in a few days. Reply here if keen, or say stop anytime.`;
   }
 
   if (stepKey === 'step4' || stepKey === 'day9_warning') {
-    return `Hey mate, quick heads-up - I'm clearing out the ${b} preview tomorrow so the $299 link (${url}) will come down. No stress either way, just didn't want to pull it without letting you know. Reply N anytime to stop.`;
+    return `Hey mate, quick heads-up - I'm clearing out the ${b} preview tomorrow so the $299 offer on ${cleanHost} will come down. No stress either way, just didn't want to pull it without letting you know. Cheers, Wynn`;
   }
   return '';
 }
@@ -3769,6 +3778,7 @@ function formatCustomerRecord(cust) {
     smsLastReplyAt: m.sms_last_reply_at || '',
     smsUnread: m.sms_unread === 'true',
     smsDemoLinkSent: m.sms_demo_link_sent === 'true',
+    smsAbVariant: m.sms_ab_variant || '',
     demoSentAt: m.demo_sent_at || '',
     reminderCount: Number(m.reminder_count || 0),
     dealStatus: m.deal_status || 'standard',
@@ -11491,12 +11501,12 @@ export default {
           }
 
           const cleanLower = rawBody.toLowerCase().replace(/[!.,]+/g, ' ').trim();
-          const isOptOutIntent = /^(n|no|nah|nope|stop|unsubscribe|unsub|cancel|opt\s*out|remove|not interested|no thanks|no thx|pass|don'?t text|leave me alone|wrong number)\b/i.test(cleanLower) && cleanLower.length <= 60;
+          const isOptOutIntent = /^(n|no|nah|nope|stop|unsubscribe|unsub|cancel|opt\s*out|remove|not interested|no thanks|no thx|pass|leave it|all good thanks|don'?t need|don'?t text|leave me alone|wrong number)\b/i.test(cleanLower) && cleanLower.length <= 70;
           const isYesIntent = !isOptOutIntent
             && !rawBody.includes('?')
-            && !/\b(how much|price|cost|who is|who are|call me|what is|which)\b/i.test(cleanLower)
-            && /^(y|yes|yep|yeah|yea|yup|ya|ok|okay|sure|keen|send|send it|link|please|pls|go ahead|sounds good|cheers|mate|yeah mate|yes please|sure thing|flick it|send through|👍|👌)\b/i.test(cleanLower)
-            && cleanLower.length <= 45;
+            && !/\b(how much|price|cost|who is|who are|call me|what is|which|scam)\b/i.test(cleanLower)
+            && /^(y|yes|yep|yeah|yea|yup|ya|ok|okay|sure|keen|send|send it|send through|send over|flick|flick it|link|please|pls|go ahead|go for it|sounds good|love to|would love|have a look|have a squiz|why not|show me|let'?s see|cheers|mate|yeah mate|yes please|sure thing|sure mate|screenshot|👍|👌)\b/i.test(cleanLower)
+            && cleanLower.length <= 70;
 
           const bizLabel = matchedClient ? (matchedClient.businessName || matchedClient.name || rawFrom) : rawFrom;
           const demoUrl = matchedClient
@@ -12058,9 +12068,9 @@ export default {
         } else {
           searchQueries = [
             `${keyword} in ${location} Australia`,
-            `landscaping and retaining walls in ${location} Australia`,
-            `paving and garden landscaping in ${location} Australia`,
-            `turf laying and lawn landscaping in ${location} Australia`,
+            `retaining walls and sandstone landscaping in ${location} Australia`,
+            `paving and outdoor living landscaping in ${location} Australia`,
+            `structural landscaping and excavation in ${location} Australia`,
             `pergola decking outdoor builder in ${location} Australia`
           ];
         }
@@ -12222,7 +12232,9 @@ export default {
           const userRatingCount = typeof p.userRatingCount === 'number' ? p.userRatingCount : 0;
           const website = (p.websiteUri || '').trim();
 
-          if (!name || nonContractorRegex.test(name)) {
+          const smallLawnOnlyRegex = /\b(lawn\s*mow|mowing|mow\s+worries|whipper\s*snip|rubbish\s*removal|tree\s*lopping|stump\s*grind|gutter\s*clean|pressure\s*wash|handyman|slasher|slashing|weed\s*spray)\b/i;
+          const highTicketStructuralRegex = /\b(landscap|paving|paver|retaining|pergola|deck|excavat|earthmov|pool|structural|outdoor\s+living|stone|fenc|concret|build|construct)\b/i;
+          if (!name || nonContractorRegex.test(name) || (smallLawnOnlyRegex.test(name) && !highTicketStructuralRegex.test(name))) {
             skippedNonContractor++;
             continue;
           }
@@ -12974,16 +12986,39 @@ export default {
 
           let smsText = '';
           const has2Way = Boolean(effectiveCfg.clicksendOutboundFrom);
+          // Resolve A/B/C Variant for Step 1 (Auto Round-Robin A -> B -> C or explicit selection)
+          let chosenAbVariant = String(body.abVariant || '').trim().toUpperCase();
+          if (templateKey === 'aussie_pitch' || templateKey === 'pitch' || templateKey === 'step1') {
+            if (!['A', 'B', 'C'].includes(chosenAbVariant)) {
+              if (formatted.smsAbVariant && ['A', 'B', 'C'].includes(formatted.smsAbVariant.toUpperCase())) {
+                chosenAbVariant = formatted.smsAbVariant.toUpperCase();
+              } else {
+                const variants = ['A', 'B', 'C'];
+                let rrIdx = 0;
+                if (env && env.WYNN_KV) {
+                  const prev = Number(await env.WYNN_KV.get('ab_sms_rr_counter').catch(() => '0') || '0');
+                  rrIdx = Number.isFinite(prev) ? (prev % 3) : 0;
+                  await env.WYNN_KV.put('ab_sms_rr_counter', String(prev + 1)).catch(() => {});
+                }
+                chosenAbVariant = variants[rrIdx];
+              }
+            }
+          } else {
+            chosenAbVariant = (formatted.smsAbVariant && ['A', 'B', 'C'].includes(formatted.smsAbVariant.toUpperCase()))
+              ? formatted.smsAbVariant.toUpperCase()
+              : (['A', 'B', 'C'].includes(chosenAbVariant) ? chosenAbVariant : 'A');
+          }
+
           if (body.customMessage && String(body.customMessage).trim()) {
             smsText = String(body.customMessage).trim();
           } else if (templateKey === 'day3_reminder') {
             if (realViews >= 2) templateKey = 'aussie_followup_views';
-            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews, client: formatted, hasTwoWayNumber: has2Way });
+            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews, client: formatted, hasTwoWayNumber: has2Way, abVariant: chosenAbVariant });
           } else if (templateKey === 'day7_deal') {
             if (realViews === 0 && body.onlyIfViewed === true) templateKey = 'day7_nudge_0views';
-            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews, client: formatted, hasTwoWayNumber: has2Way });
+            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews, client: formatted, hasTwoWayNumber: has2Way, abVariant: chosenAbVariant });
           } else {
-            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews, client: formatted, hasTwoWayNumber: has2Way }) || (body.customMessage || '').trim();
+            smsText = buildNurtureStepSms({ stepKey: templateKey, biz, demoUrl, views: realViews, client: formatted, hasTwoWayNumber: has2Way, abVariant: chosenAbVariant }) || (body.customMessage || '').trim();
           }
 
           if (!smsText) {
@@ -13006,7 +13041,7 @@ export default {
           }
 
           const logMsg = formatted.phone
-            ? (smsRes && smsRes.sent ? `OK (${smsRes.to}) [${templateKey}] @ ${nowIso}` : `ERR: ${(smsRes && smsRes.reason) || 'Failed'}`)
+            ? (smsRes && smsRes.sent ? `OK (${smsRes.to}) [${templateKey}:${chosenAbVariant}] @ ${nowIso}` : `ERR: ${(smsRes && smsRes.reason) || 'Failed'}`)
             : '';
 
           const uP = new URLSearchParams();
@@ -13015,9 +13050,10 @@ export default {
             uP.append('metadata[last_email_log]', `OK (${formatted.email}) [${templateKey}] @ ${nowIso}`.slice(0, 480));
           }
           uP.append('metadata[nurture_step]', templateKey);
+          uP.append('metadata[sms_ab_variant]', chosenAbVariant);
           uP.append('metadata[channel_mode]', 'sms');
           uP.append('metadata[fb_due_step]', '');
-          if (templateKey === 'aussie_pitch' || templateKey === 'pitch') {
+          if (templateKey === 'aussie_pitch' || templateKey === 'pitch' || templateKey === 'step1') {
             uP.append('metadata[demo_sent_at]', nowIso);
             uP.append('metadata[sequence_started_at]', nowIso);
             uP.append('metadata[step1_sent_at]', nowIso);
@@ -13104,8 +13140,8 @@ export default {
             client: updatedCust || formatted,
             triggerType: `nurture_${templateKey}`,
             icon: '📲',
-            title: `${tgStepLabel} Đã gửi thông báo tới ${biz}`,
-            messageTypeLabel: stepDescMapVi[templateKey] || 'Tin nhắn chăm sóc khách hàng',
+            title: `${tgStepLabel} [Mẫu ${chosenAbVariant}] Đã gửi thông báo tới ${biz}`,
+            messageTypeLabel: `${stepDescMapVi[templateKey] || 'Tin nhắn chăm sóc khách hàng'} (A/B Variant ${chosenAbVariant})`,
             views: realViews,
             smsSent: Boolean(smsRes && smsRes.sent),
             smsSkippedReason: smsRes && smsRes.reason,
@@ -13120,6 +13156,7 @@ export default {
 
           return new Response(JSON.stringify({
             ok: Boolean((smsRes && smsRes.sent) || (emailRes && emailRes.sent)),
+            abVariant: chosenAbVariant,
             result: smsRes,
             emailResult: emailRes,
             telegramNotified: Boolean(tgNotifyRes && tgNotifyRes.telegramSent),

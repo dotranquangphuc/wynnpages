@@ -2031,6 +2031,38 @@
     </div>
   </div>
 
+  <!-- Modal: 1-Click Branded Demo Preview Image Generator (FB Messenger / MMS) -->
+  <div id="demo-shot-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#fcf9f3] border border-[#d8ccb8] rounded-3xl max-w-2xl w-full p-5 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest text-[#96432b]">📸 0% Nỗi Sợ Link Lừa Đảo</span>
+          <h3 id="demo-shot-title" class="text-sm sm:text-base font-extrabold text-stone-900">Ảnh Demo Website</h3>
+        </div>
+        <button type="button" id="btn-close-demo-shot" class="px-2.5 py-1 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold cursor-pointer">✕ Đóng</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+        <div class="rounded-2xl overflow-hidden border border-[#d8ccb8] bg-white shadow-sm">
+          <canvas id="demo-shot-canvas" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="space-y-3 text-xs">
+          <p class="text-stone-600 leading-relaxed">Gửi trực tiếp <strong>tấm ảnh thiết kế có sẵn tên tiệm &amp; SĐT thật</strong> này qua Facebook Messenger (Miễn phí) hoặc MMS — khách thấy ngay web đẹp của mình mà <strong>không phải bấm link lạ</strong>!</p>
+          <div class="flex flex-col gap-2">
+            <button type="button" id="btn-copy-demo-shot" class="w-full py-2.5 px-3 rounded-xl bg-[#96432b] hover:bg-[#7d3520] text-white font-black text-xs cursor-pointer shadow-xs">📋 Copy Ảnh (Dán thẳng FB Messenger)</button>
+            <button type="button" id="btn-download-demo-shot" class="w-full py-2.5 px-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs cursor-pointer">⬇️ Tải Ảnh (.jpg — Dùng cho FB / MMS)</button>
+            <a id="demo-shot-open-fb" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-2 px-3 rounded-xl bg-[#1877F2] hover:bg-[#1565c0] text-white font-bold text-xs text-center">💬 Mở Facebook Page của khách ↗</a>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            <div class="flex items-center justify-between">
+              <label class="font-bold text-stone-700 text-[11px]">Lời nhắn chuẩn Úc kèm theo ảnh:</label>
+              <button type="button" id="btn-copy-demo-shot-msg" class="text-[11px] font-bold text-[#96432b] hover:underline cursor-pointer">📋 Copy chữ</button>
+            </div>
+            <textarea id="demo-shot-fb-msg" rows="6" class="atelier-input w-full rounded-xl p-2.5 text-[11.5px] leading-relaxed bg-white"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <script>
     (function () {
       // Global Admin Fetch Interceptor: Forward Zero Trust credentials (CF_Authorization) & safe guard against redirect loops
@@ -3477,18 +3509,73 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
       // ================================================================
       // RENDER TAB 1: OUTBOUND PROSPECT CARDS (Streamlined & Fast)
       // ================================================================
+      function buildAbScoreboardHtml(allList) {
+        const abMode = localStorage.getItem('wynn_ab_mode') || 'auto';
+        const stats = {
+          A: { sent: 0, yes: 0, views: 0, label: 'Mẫu A • Chống Scam' },
+          B: { sent: 0, yes: 0, views: 0, label: 'Mẫu B • Siêu Ngắn 1 SMS' },
+          C: { sent: 0, yes: 0, views: 0, label: 'Mẫu C • Tự Gõ Safari' }
+        };
+        for (const c of allList) {
+          const v = String(c.smsAbVariant || '').toUpperCase();
+          if (!stats[v]) continue;
+          stats[v].sent++;
+          if (c.smsReplyStatus === 'yes' || c.smsReplyStatus === 'replied') stats[v].yes++;
+          if (Number(c.demoViewCount || 0) > 0) stats[v].views++;
+        }
+        const pct = (n, d) => d > 0 ? `${Math.round((n / d) * 100)}%` : '0%';
+        return `
+          <div class="mb-4 rounded-2xl border border-[#dfd2bc] bg-gradient-to-r from-[#fcf9f3] via-white to-[#fcf9f3] p-3.5 shadow-2xs space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-lg bg-[#2C1E16] text-[#F1CE83] text-[10px] font-black tracking-wide uppercase">🧪 A/B Testing SMS</span>
+                <span class="text-xs font-bold text-stone-800">Đo hiệu quả 3 kịch bản chống sợ scam (Khung giờ vàng: 5:30 PM – 7:30 PM)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="ab-mode-select" class="text-[11px] font-bold text-stone-600">Khi bấm Bước 1:</label>
+                <select id="ab-mode-select" class="atelier-input rounded-xl px-2.5 py-1 text-xs font-bold bg-white cursor-pointer">
+                  <option value="auto" ${abMode === 'auto' ? 'selected' : ''}>🎲 Tự động chia đều A / B / C</option>
+                  <option value="A" ${abMode === 'A' ? 'selected' : ''}>Chỉ gửi Mẫu A (Chống Scam thẳng thắn)</option>
+                  <option value="B" ${abMode === 'B' ? 'selected' : ''}>Chỉ gửi Mẫu B (Siêu ngắn 1 SMS)</option>
+                  <option value="C" ${abMode === 'C' ? 'selected' : ''}>Chỉ gửi Mẫu C (Tự gõ Safari — 0 Link)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              ${['A', 'B', 'C'].map((k) => {
+                const s = stats[k];
+                const isBest = s.sent > 0 && s.views >= Math.max(stats.A.views, stats.B.views, stats.C.views) && s.views > 0;
+                return `
+                  <div class="rounded-xl border ${isBest ? 'border-emerald-300 bg-emerald-50/50' : 'border-[#e8decb] bg-white'} px-3 py-2 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-extrabold text-stone-900 truncate">${s.label}${isBest ? ' 🏆' : ''}</div>
+                      <div class="text-[10.5px] text-stone-500 mt-0.5">
+                        Gửi: <strong>${s.sent}</strong> • Rep: <strong class="text-emerald-700">${s.yes} (${pct(s.yes, s.sent)})</strong> • Mở Web: <strong class="text-[#96432b]">${s.views} (${pct(s.views, s.sent)})</strong>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
       function renderOutboundClients(list) {
+        const abBoardHtml = buildAbScoreboardHtml(clientsCache || list);
         if (!list.length) {
-          clientsContainer.innerHTML = `
+          clientsContainer.innerHTML = abBoardHtml + `
             <div class="bg-white rounded-3xl p-10 text-center text-sm text-stone-500 border border-[#e5dec9] space-y-2">
               <p class="font-bold text-stone-800 text-base">Chưa có khách hàng Outbound nào trong mục này.</p>
               <p>Hãy điền 4 ô ở khung <strong>"Tạo Nhanh Khách Chào Hàng"</strong> ngay phía trên để tạo link Demo kèm nút mua $599 AUD chỉ trong 5 giây!</p>
             </div>
           `;
+          const abSelEmpty = document.getElementById('ab-mode-select');
+          if (abSelEmpty) abSelEmpty.addEventListener('change', () => { localStorage.setItem('wynn_ab_mode', abSelEmpty.value); showToast(`🧪 Đã chọn chế độ A/B Bước 1: ${abSelEmpty.options[abSelEmpty.selectedIndex].text}`); });
           return;
         }
 
-        clientsContainer.innerHTML = list.map((c, index) => {
+        clientsContainer.innerHTML = abBoardHtml + list.map((c, index) => {
           const hasPhone = Boolean(c.phone && c.phone.trim());
           const hasValidDemo = Boolean(isValidUrl(c.demoUrl) || c.demoSlug || c.demoFilesCount);
           const resolvedLiveUrl = (c.liveUrl || '').trim();
@@ -3641,6 +3728,12 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                          </span>`
               : ''
             }
+                    ${c.smsAbVariant
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-50 text-indigo-800 border border-indigo-200 inline-flex items-center gap-1 leading-snug" title="Đã gửi theo kịch bản A/B Testing Mẫu ${escapeHtml(c.smsAbVariant)}">
+                           <span>🧪 Mẫu ${escapeHtml(c.smsAbVariant)}</span>
+                         </span>`
+              : ''
+            }
                     ${c.smsReplyStatus === 'yes'
               ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-600 text-white inline-flex items-center gap-1 shadow-2xs leading-snug" title="Khách nhắn: ${escapeHtml(c.smsLastReply || 'Y')}">
                            <span>🔥 Đã rep YES • Đã gửi Link</span>
@@ -3782,6 +3875,14 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
                         title="Tự động kéo thông tin mới nhất từ Google Maps (tên, SĐT, địa chỉ, rating, reviews thật, giờ mở cửa) và cập nhật thẳng lên Web Demo live — không cần mở Antigravity!"
                       >
                         <span>🔄 Sync Google → Web</span>
+                      </button>
+                      <button
+                        type="button"
+                        data-cid="${c.id}"
+                        class="btn-demo-snapshot px-2.5 py-1.5 rounded-xl bg-[#2C1E16] hover:bg-[#6E2C1A] text-[#F7E3B5] text-xs font-bold transition-colors inline-flex items-center gap-1 cursor-pointer shadow-2xs"
+                        title="Tạo ngay 1 ảnh chụp màn hình Demo độ nét cao (1080×1350) có sẵn tên tiệm & khu vực của khách — dùng gửi qua Facebook Messenger (Miễn phí) hoặc MMS mà khách 0% sợ link lừa đảo!"
+                      >
+                        <span>📸 Ảnh Demo (FB/MMS)</span>
                       </button>
                     </div>
 
@@ -4451,6 +4552,22 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
           });
         });
 
+        // A/B Testing mode switcher + 1-Click Branded Demo Preview Image Generator
+        const abModeSel = document.getElementById('ab-mode-select');
+        if (abModeSel) {
+          abModeSel.addEventListener('change', () => {
+            localStorage.setItem('wynn_ab_mode', abModeSel.value);
+            showToast(`🧪 Đã chọn chế độ A/B Bước 1: ${abModeSel.options[abModeSel.selectedIndex].text}`);
+          });
+        }
+        document.querySelectorAll('.btn-demo-snapshot').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cid = btn.getAttribute('data-cid');
+            const client = clientsCache.find(x => x.id === cid);
+            if (client) openDemoSnapshotModal(client);
+          });
+        });
+
         // 1-Click Direct 2-Way SMS Reply from Admin Tab 1
         document.querySelectorAll('.btn-send-direct-sms').forEach((btn) => {
           btn.addEventListener('click', async () => {
@@ -4848,18 +4965,24 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
               tplName = 'Bước 4: Cảnh Báo 24h Cuối (Ngày 9)';
               subHint = '\n• Báo khách bản Preview và mức giá ưu đãi sẽ đóng sau 24 giờ nữa.';
             }
-            if (!confirm(`Gửi ${tplName} tới ${targetDest} của "${biz}"?${subHint}`)) {
+            const abModeVal = localStorage.getItem('wynn_ab_mode') || 'auto';
+            const abHint = (tpl === 'aussie_pitch' || tpl === 'pitch')
+              ? `\n• Kịch bản A/B Testing: ${abModeVal === 'auto' ? 'Tự động chia đều Mẫu A / B / C' : 'Mẫu ' + abModeVal}`
+              : '';
+            if (!confirm(`Gửi ${tplName} tới ${targetDest} của "${biz}"?${subHint}${abHint}`)) {
               return;
             }
             const res = await runAdminAction({
               action: 'send_nurture_sms',
               customerId: cid,
-              templateKey: tpl
+              templateKey: tpl,
+              abVariant: abModeVal
             }, { busyText: `Đang gửi ${tplName}...`, skipReload: true });
             if (res && res.client) {
               upsertClientInCache(res.client);
               applyFiltersAndRender();
-              showToast(`📩 Đã gửi ${tplName} tới ${targetDest}! Đang mở khung Gửi Kèm Facebook...`);
+              const vTag = res.abVariant ? ` [Mẫu ${res.abVariant}]` : '';
+              showToast(`📩 Đã gửi ${tplName}${vTag} tới ${targetDest}! Đang mở khung Gửi Kèm Facebook...`);
               const fbStepMap = { aussie_pitch: 'day1', day3_reminder: 'day3', day9_warning: 'day9' };
               const demoUrl = res.client.brandedDemoUrl || `https://${res.client.demoSlug || res.client.id}.wynnpages.com.au`;
               openFacebookPitchModal(res.client, res.client.facebookUrl || '', demoUrl, fbStepMap[tpl] || 'day1', { fromSmsCombo: true });
@@ -9383,6 +9506,253 @@ Mandatory Artwork Directive (Cách 2: AI Fine-Art Translation):
             });
         });
       }
+
+      // ================================================================
+      // 1-CLICK BRANDED DEMO SCREENSHOT GENERATOR (1080x1350 FB / MMS)
+      // ================================================================
+      let _snapCurrentClient = null;
+      let _snapCanvasDataUrl = '';
+      let _snapHeroImgCache = null;
+
+      function loadSnapHeroImage() {
+        if (_snapHeroImgCache) return Promise.resolve(_snapHeroImgCache);
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => { _snapHeroImgCache = img; resolve(img); };
+          img.onerror = reject;
+          img.src = 'https://wynnpages.com.au/assets/atelier/tradie-landscaping/hero-pergola-clean.webp?v=20261214';
+        });
+      }
+
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        const rr = typeof r === 'number' ? { tl: r, tr: r, br: r, bl: r } : r;
+        ctx.beginPath();
+        ctx.moveTo(x + rr.tl, y);
+        ctx.lineTo(x + w - rr.tr, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rr.tr);
+        ctx.lineTo(x + w, y + h - rr.br);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rr.br, y + h);
+        ctx.lineTo(x + rr.bl, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rr.bl);
+        ctx.lineTo(x, y + rr.tl);
+        ctx.quadraticCurveTo(x, y, x + rr.tl, y);
+        ctx.closePath();
+      }
+
+      async function openDemoSnapshotModal(client) {
+        _snapCurrentClient = client;
+        const modal = document.getElementById('demo-shot-modal');
+        const canvas = document.getElementById('demo-shot-canvas');
+        const titleEl = document.getElementById('demo-shot-title');
+        const msgBox = document.getElementById('demo-shot-fb-msg');
+        const fbLinkBtn = document.getElementById('demo-shot-open-fb');
+        if (!modal || !canvas) return;
+
+        const rawBiz = (client.businessName || client.name || 'Your Business').trim();
+        const shortBiz = rawBiz.replace(/\s*\b(?:Pty\.?\s*Ltd\.?|Ltd\.?|Limited)\b\.?/gi, '').replace(/\s{2,}/g, ' ').trim() || rawBiz;
+        const slug = client.demoSlug || 'demo';
+        const host = `${slug}.wynnpages.com.au`;
+        const phoneRaw = (client.displayPhone || client.phone || '').trim();
+        const digits = phoneRaw.replace(/\D/g, '');
+        const phone = (digits.length === 10 && digits.startsWith('04')) ? `${digits.slice(0,4)} ${digits.slice(4,7)} ${digits.slice(7)}` : (phoneRaw || 'Direct Site Walk');
+        const subRaw = (client.suburb || client.businessAddress || 'Australia').replace(/,\s*Australia$/i, '').trim();
+        const suburbLine = subRaw.split(',').slice(0, 2).join(', ').toUpperCase().slice(0, 34) || 'AUSTRALIA';
+        const rating = Number(client.googleRating || 0);
+        const revCount = Number(client.googleReviewCount || 0);
+        const trustLabel = rating >= 4.0
+          ? `★★★★★  ${rating.toFixed(1)} Google Rating${revCount > 0 ? ` (${revCount} Reviews)` : ''}`
+          : `★★★★★  Local Architectural Landscaping`;
+
+        if (titleEl) titleEl.textContent = `Ảnh Demo cho ${shortBiz} (1080×1350 — Chuẩn FB Messenger & MMS)`;
+        if (msgBox) {
+          msgBox.value = `Hey mate! Wynn here (local Aussie web designer). Spotted ${shortBiz} on Google with no website linked yet, so I put together this quick sample layout with your real reviews & number already on it.\n\nNo dodgy links — just sent you this screenshot so you can see how it looks! If you want to scroll the live version on your phone, it's up at ${host}. Happy to swap in your real project photos & domain ($599 flat, $0/mth forever). No pressure at all, cheers!`;
+        }
+        if (fbLinkBtn) {
+          if (client.facebookUrl) {
+            fbLinkBtn.href = client.facebookUrl;
+            fbLinkBtn.classList.remove('hidden');
+          } else {
+            fbLinkBtn.classList.add('hidden');
+          }
+        }
+
+        modal.classList.remove('hidden');
+
+        // Render high-res 1080x1350 bespoke editorial preview card on HTML5 Canvas
+        const W = 1080, H = 1350;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // 1. Warm Sand/Cream Luxury Background + Subtle Golden Radial Glow
+        ctx.fillStyle = '#F7F3EC';
+        ctx.fillRect(0, 0, W, H);
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.25, 40, W * 0.5, H * 0.45, 760);
+        bgGrad.addColorStop(0, 'rgba(226, 190, 116, 0.16)');
+        bgGrad.addColorStop(1, 'rgba(247, 243, 236, 0)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer hairline brushed-gold editorial frame
+        ctx.strokeStyle = 'rgba(197, 160, 89, 0.42)';
+        ctx.lineWidth = 2;
+        drawRoundedRectPath(ctx, 26, 26, W - 52, H - 52, 34);
+        ctx.stroke();
+
+        // 2. Top Floating Glassmorphic Nav Pill
+        drawRoundedRectPath(ctx, 64, 62, W - 128, 102, 51);
+        ctx.fillStyle = 'rgba(252, 249, 244, 0.96)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(197, 160, 89, 0.48)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Crest Monogram Box
+        drawRoundedRectPath(ctx, 88, 82, 62, 62, 18);
+        ctx.fillStyle = '#231710';
+        ctx.fill();
+        ctx.strokeStyle = '#C5A059';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#E6C67E';
+        ctx.font = '700 32px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((shortBiz.replace(/[^A-Za-z]/g, '').charAt(0) || 'A').toUpperCase(), 119, 114);
+
+        // Business Name & Suburb inside Nav Pill
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#2C1E16';
+        const navFontSize = shortBiz.length > 26 ? 26 : (shortBiz.length > 18 ? 30 : 34);
+        ctx.font = `600 ${navFontSize}px Georgia, "Times New Roman", serif`;
+        const navBizDraw = shortBiz.length > 30 ? shortBiz.slice(0, 29) + '…' : shortBiz;
+        ctx.fillText(navBizDraw, 168, 104);
+
+        ctx.fillStyle = '#8B5A3C';
+        ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(`✦  ${suburbLine}`, 168, 134);
+
+        // Book Site Walk CTA inside Nav Pill
+        drawRoundedRectPath(ctx, W - 310, 84, 224, 58, 29);
+        ctx.fillStyle = '#6E2C1A';
+        ctx.fill();
+        ctx.fillStyle = '#FCF9F4';
+        ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Book Site Walk', W - 198, 114);
+
+        // 3. Editorial Hero Headline
+        ctx.fillStyle = '#2C1E16';
+        ctx.font = '500 62px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Outdoor sanctuaries', W / 2, 238);
+        ctx.fillStyle = '#2C1E16';
+        const part1 = 'crafted in ';
+        const part2 = 'stone & timber.';
+        ctx.font = '500 62px Georgia, "Times New Roman", serif';
+        const w1 = ctx.measureText(part1).width;
+        ctx.font = 'italic 500 62px Georgia, "Times New Roman", serif';
+        const w2 = ctx.measureText(part2).width;
+        const startX = (W - (w1 + w2)) / 2;
+        ctx.textAlign = 'left';
+        ctx.font = '500 62px Georgia, "Times New Roman", serif';
+        ctx.fillStyle = '#2C1E16';
+        ctx.fillText(part1, startX, 306);
+        ctx.font = 'italic 500 62px Georgia, "Times New Roman", serif';
+        ctx.fillStyle = '#6E2C1A';
+        ctx.fillText(part2, startX + w1, 306);
+
+        // 4. Sunlit Arched Hero Pergola Artwork
+        const archW = 610, archH = 710;
+        const archX = (W - archW) / 2, archY = 346;
+        const archRadii = { tl: 305, tr: 305, br: 32, bl: 32 };
+        try {
+          const heroImg = await loadSnapHeroImage();
+          ctx.save();
+          drawRoundedRectPath(ctx, archX, archY, archW, archH, archRadii);
+          ctx.clip();
+          const scale = Math.max(archW / heroImg.width, archH / heroImg.height);
+          const dw = heroImg.width * scale;
+          const dh = heroImg.height * scale;
+          ctx.drawImage(heroImg, archX + (archW - dw) / 2, archY + (archH - dh) / 2, dw, dh);
+          ctx.restore();
+        } catch (_) {
+          drawRoundedRectPath(ctx, archX, archY, archW, archH, archRadii);
+          ctx.fillStyle = '#E7DCCB';
+          ctx.fill();
+        }
+        // Brushed-gold double inner arch border
+        ctx.strokeStyle = 'rgba(235, 206, 148, 0.78)';
+        ctx.lineWidth = 2.5;
+        drawRoundedRectPath(ctx, archX + 14, archY + 14, archW - 28, archH - 28, { tl: 291, tr: 291, br: 24, bl: 24 });
+        ctx.stroke();
+
+        // 5. Dual Hero CTAs
+        drawRoundedRectPath(ctx, 180, 1086, 404, 68, 34);
+        ctx.fillStyle = '#6E2C1A';
+        ctx.fill();
+        ctx.fillStyle = '#FCF9F4';
+        ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Book Free Site Walk  →', 382, 1121);
+
+        drawRoundedRectPath(ctx, 602, 1086, 298, 68, 34);
+        ctx.fillStyle = '#FCF9F4';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(44, 30, 22, 0.16)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#2C1E16';
+        ctx.fillText('Estimate Scope', 751, 1121);
+
+        // 6. Trust Rating + Phone Strip
+        ctx.fillStyle = '#B8893A';
+        ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(`${trustLabel}   •   ${phone}`, W / 2, 1196);
+
+        // 7. Bottom Dark Espresso Studio Preview URL Bar
+        drawRoundedRectPath(ctx, 64, 1236, W - 128, 72, 22);
+        ctx.fillStyle = '#1E130D';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(212, 175, 106, 0.52)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#E6C67E';
+        ctx.font = '700 22px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(`Live Preview:  ${host}`, W / 2, 1273);
+
+        _snapCanvasDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+      }
+
+      document.getElementById('btn-close-demo-shot')?.addEventListener('click', () => {
+        document.getElementById('demo-shot-modal')?.classList.add('hidden');
+      });
+      document.getElementById('btn-download-demo-shot')?.addEventListener('click', () => {
+        if (!_snapCanvasDataUrl) return;
+        const a = document.createElement('a');
+        a.href = _snapCanvasDataUrl;
+        a.download = `${(_snapCurrentClient && _snapCurrentClient.demoSlug) || 'demo'}-preview.jpg`;
+        a.click();
+        showToast('⬇️ Đã tải ảnh Demo (.jpg) sẵn sàng gửi Facebook Messenger hoặc MMS!');
+      });
+      document.getElementById('btn-copy-demo-shot')?.addEventListener('click', async () => {
+        const canvas = document.getElementById('demo-shot-canvas');
+        if (!canvas) return;
+        try {
+          const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+          if (navigator.clipboard && window.ClipboardItem && blob) {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            showToast('📋 Đã Copy Ảnh! Mở Facebook Messenger của khách bấm Cmd+V (Dán) gửi ngay!');
+            return;
+          }
+        } catch (_) {}
+        showToast('Trình duyệt không hỗ trợ copy ảnh trực tiếp — hãy bấm "⬇️ Tải Ảnh (.jpg)" nhé!', true);
+      });
+      document.getElementById('btn-copy-demo-shot-msg')?.addEventListener('click', () => {
+        const txt = document.getElementById('demo-shot-fb-msg')?.value || '';
+        if (txt) copyToClipboard(txt, '📋 Đã copy lời nhắn kèm ảnh chuẩn Úc — dán thẳng vào Messenger nhé!');
+      });
 
       // Auto-authenticate via Cloudflare Zero Trust (or saved admin key)
       loadClients().catch(() => {
